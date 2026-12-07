@@ -1,0 +1,53 @@
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Datasets & large media (not redistributable / too large) ----
+# DEAM raw + processed tables
+data/
+# OASIS / SMID images and ratings
+eval/**/datasets/
+# catalog MP3s (packed into the Docker image at build time)
+catalog/audio/
+# runtime uploads and rendered works
+media/
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+*.mp4
+*.zip
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# ---- Docker / local runtime ----
+docker-data/
+*.log
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Course handout (kept locally only) ----
+Description_of_Coursework.pdf
