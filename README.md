@@ -1,6 +1,8 @@
-# Visual-to-Score
+# Visual-to-Soundtrack
 
-An emotion-aware soundtrack assistant. Upload an image, describe the mood and how the work will be used, and Visual-to-Score recommends background music whose **predicted emotion** matches the image. It checks whether each track's Creative Commons license allows that use, explains the decision with cited license text, and renders the image and chosen track into an MP4 with an attribution file.
+*Emotion-aware soundtrack recommendation for visuals*
+
+Upload an image, describe the mood and how the work will be used, and Visual-to-Soundtrack recommends background music whose **predicted emotion** matches the image. It checks whether each track's Creative Commons license allows that use, explains the decision with cited license text, and renders the image and chosen track into an MP4 with an attribution file.
 
 Course project for **SWE402 Data Mining**.
 
