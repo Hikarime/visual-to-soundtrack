@@ -12,6 +12,8 @@ nbconvert==7.18.0
 nbformat==5.11.1
 ipykernel==7.4.0
 requests==2.34.2
+# RAG index build (rag/build_index.py)
+trafilatura==2.4.0
 # Environment checks (scripts/)
 google-genai==3.7.0
 python-dotenv==1.2.4

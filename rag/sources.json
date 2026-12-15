@@ -1,0 +1,19 @@
+{
+  "note": "Official Creative Commons pages. License legal code is dedicated to the public domain (CC0); other creativecommons.org content is CC BY 4.0.",
+  "documents": [
+    {"doc_id": "by-deed", "title": "CC BY 4.0 — Deed", "license": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+    {"doc_id": "by-legalcode", "title": "CC BY 4.0 — Legal Code", "license": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en"},
+    {"doc_id": "by-nc-deed", "title": "CC BY-NC 4.0 — Deed", "license": "CC-BY-NC-4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/"},
+    {"doc_id": "by-nc-legalcode", "title": "CC BY-NC 4.0 — Legal Code", "license": "CC-BY-NC-4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en"},
+    {"doc_id": "by-sa-deed", "title": "CC BY-SA 4.0 — Deed", "license": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+    {"doc_id": "by-sa-legalcode", "title": "CC BY-SA 4.0 — Legal Code", "license": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"},
+    {"doc_id": "by-nd-deed", "title": "CC BY-ND 4.0 — Deed", "license": "CC-BY-ND-4.0", "url": "https://creativecommons.org/licenses/by-nd/4.0/"},
+    {"doc_id": "by-nd-legalcode", "title": "CC BY-ND 4.0 — Legal Code", "license": "CC-BY-ND-4.0", "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en"},
+    {"doc_id": "cc0-deed", "title": "CC0 1.0 — Deed", "license": "CC0-1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/"},
+    {"doc_id": "cc0-legalcode", "title": "CC0 1.0 — Legal Code", "license": "CC0-1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"},
+    {"doc_id": "about-licenses", "title": "About CC Licenses", "license": null, "url": "https://creativecommons.org/about/cclicenses/"},
+    {"doc_id": "faq", "title": "Creative Commons FAQ", "license": null, "url": "https://creativecommons.org/faq/"},
+    {"doc_id": "attribution", "title": "Recommended Practices for Attribution", "license": null, "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"},
+    {"doc_id": "music-for-videos", "title": "Legal Music for Videos", "license": null, "url": "https://creativecommons.org/legalmusicforvideos/"}
+  ]
+}

@@ -1,0 +1,132 @@
+"""API and service tests. They need no running database or Gemini key: storage failures are
+logged and ignored by design, and the RAG call is replaced with a stub."""
+
+from __future__ import annotations
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+from app.services import catalog, db, emotion_model, licensing, rag
+from app.services.recommend import recommend
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+def first_track() -> dict:
+    return next(iter(catalog.tracks().values()))
+
+
+def test_predict_by_track_id(client):
+    tid = first_track()["track_id"]
+    r = client.post("/api/predict", json={"track_ids": [tid]})
+    assert r.status_code == 200
+    p = r.json()["predictions"][0]
+    assert p["track_id"] == tid
+    assert -1 <= p["valence"] <= 1 and -1 <= p["arousal"] <= 1
+    assert p["valence_1to9"] == pytest.approx(p["valence"] * 4 + 5, abs=0.01)
+
+
+def test_predict_raw_features_order_does_not_matter(client):
+    feats = first_track()["features"]
+    a = client.post("/api/predict", json={"features": feats}).json()["predictions"][0]
+    b = client.post("/api/predict", json={"features": dict(reversed(list(feats.items())))}).json()["predictions"][0]
+    assert a == b
+
+
+@pytest.mark.parametrize("body, status", [
+    ({}, 422),                                   # neither field
+    ({"track_ids": ["x"], "features": {}}, 422),  # both fields
+    ({"track_ids": []}, 422),                     # empty list
+    ({"track_ids": ["no_such_track"]}, 404),
+])
+def test_predict_rejects_bad_input(client, body, status):
+    assert client.post("/api/predict", json=body).status_code == status
+
+
+def test_predict_still_answers_when_database_is_down(client, monkeypatch):
+    def broken():
+        raise ConnectionError("database down")
+    monkeypatch.setattr(db, "database", broken)
+    r = client.post("/api/predict", json={"track_ids": [first_track()["track_id"]]})
+    assert r.status_code == 200
+
+
+def test_qa_returns_502_when_llm_unavailable(client, monkeypatch):
+    def fail(q):
+        raise rag.llm.LLMUnavailable("all models failed")
+    monkeypatch.setattr(rag, "answer", fail)
+    assert client.post("/api/qa", json={"question": "Is CC0 public domain?"}).status_code == 502
+
+
+def test_predict_rejects_missing_features(client):
+    feats = dict(list(first_track()["features"].items())[:80])
+    r = client.post("/api/predict", json={"features": feats})
+    assert r.status_code == 422 and "missing" in r.json()["detail"]
+
+
+@pytest.mark.parametrize("license_code, use, allowed", [
+    ("CC-BY-4.0", "commercial", True),
+    ("CC0-1.0", "commercial", True),
+    ("CC-BY-NC-4.0", "noncommercial", True),
+    ("CC-BY-NC-4.0", "personal", True),
+    ("CC-BY-NC-4.0", "commercial", False),
+    ("CC-BY-SA-4.0", "personal", False),
+    ("CC-BY-ND-4.0", "noncommercial", False),
+])
+def test_license_rules(license_code, use, allowed):
+    assert licensing.check(license_code, use)["allowed"] is allowed
+
+
+def _local_predict(ids):
+    return emotion_model.predict([catalog.get(i)["features"] for i in ids])
+
+
+def test_recommend_filters_by_license_and_sorts_by_distance():
+    res = recommend(-0.4, -0.5, "commercial", _local_predict, k=5)
+    recs = res["recommendations"]
+    assert len(recs) == 5
+    assert all(r["license"]["code"] != "CC-BY-NC-4.0" for r in recs)
+    assert {e["license"] for e in res["excluded"]} == {"CC-BY-NC-4.0"}
+    assert [r["distance"] for r in recs] == sorted(r["distance"] for r in recs)
+
+
+def test_recommend_ranking_follows_the_predictions():
+    """Swap two tracks' predictions: their positions in the ranking must swap too."""
+    base = recommend(0.0, 0.0, "personal", _local_predict, k=50)["recommendations"]
+    first, last = base[0]["track_id"], base[-1]["track_id"]
+
+    def swapped(ids):
+        preds = _local_predict(ids)
+        i, j = ids.index(first), ids.index(last)
+        preds[i], preds[j] = preds[j], preds[i]
+        return preds
+
+    after = recommend(0.0, 0.0, "personal", swapped, k=50)["recommendations"]
+    assert after[0]["track_id"] == last and after[-1]["track_id"] == first
+
+
+def test_qa_returns_answer_with_citations(client, monkeypatch):
+    fake = {"answer": "NC forbids commercial use [1].", "insufficient_context": False, "model": "stub",
+            "citations": [{"ref": 1, "title": "CC BY-NC 4.0 — Deed", "section": "Under the following terms:",
+                           "url": "https://creativecommons.org/licenses/by-nc/4.0/"}],
+            "retrieved": [{"ref": 1, "chunk_id": "by-nc-deed#2", "title": "CC BY-NC 4.0 — Deed",
+                           "section": "Under the following terms:", "score": 0.8}]}
+    monkeypatch.setattr(rag, "answer", lambda q: fake)
+    r = client.post("/api/qa", json={"question": "Can I use NC music commercially?"})
+    assert r.status_code == 200 and r.json()["citations"][0]["ref"] == 1
+
+
+def test_qa_returns_503_when_knowledge_base_unavailable(client, monkeypatch):
+    def fail(q):
+        raise rag.RAGUnavailable("qdrant down")
+    monkeypatch.setattr(rag, "answer", fail)
+    assert client.post("/api/qa", json={"question": "Is CC0 public domain?"}).status_code == 503
+
+
+def test_qa_validates_question(client):
+    assert client.post("/api/qa", json={"question": "x"}).status_code == 422

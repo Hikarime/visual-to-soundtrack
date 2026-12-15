@@ -1,0 +1,52 @@
+"""Prediction endpoints: the trained music-emotion model served over HTTP."""
+
+from __future__ import annotations
+
+import logging
+
+from fastapi import APIRouter, HTTPException
+
+from app.schemas import PredictRequest, PredictResponse
+from app.services import catalog, db, emotion_model
+
+router = APIRouter(prefix="/api", tags=["prediction"])
+log = logging.getLogger(__name__)
+
+
+@router.post("/predict", response_model=PredictResponse, summary="Predict music valence and arousal")
+async def predict(req: PredictRequest) -> PredictResponse:
+    """Predict perceived **valence** (negative → positive) and **arousal** (calm → energetic).
+
+    Send either catalog `track_ids` (their 88 precomputed eGeMAPSv02 features are used) or one
+    `features` object with all 88 feature values by name. Values are clipped to [-1, 1]; the raw
+    model output and DEAM's 1–9 scale are also returned.
+    """
+    if req.track_ids is not None:
+        unknown = [t for t in req.track_ids if catalog.get(t) is None]
+        if unknown:
+            raise HTTPException(404, f"unknown track_ids: {unknown}")
+        rows = [catalog.get(t)["features"] for t in req.track_ids]
+        ids: list[str | None] = list(req.track_ids)
+    else:
+        rows, ids = [req.features], [None]
+
+    try:
+        preds = emotion_model.predict(rows)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+
+    items = [{"track_id": i, **p} for i, p in zip(ids, preds)]
+    try:
+        await db.database().predictions.insert_one({
+            "created_at": db.now(),
+            "input": {"track_ids": req.track_ids} if req.track_ids else {"features": "raw vector"},
+            "predictions": items,
+        })
+    except Exception as e:  # prediction still succeeds if the database is down
+        log.warning("could not store prediction: %s", e)
+    return PredictResponse(model=emotion_model.bundle()["algorithms"], predictions=items)
+
+
+@router.get("/model/info", summary="Model details and held-out test metrics")
+async def model_info() -> dict:
+    return emotion_model.info()

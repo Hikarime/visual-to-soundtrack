@@ -63,16 +63,17 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 |---|---|---|
 | M0 Environment | Toolchain; opensmile and Gemini capability checks; Docker | ✅ Done |
 | M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ✅ Done (the `/api/predict` example is added in M2) |
-| M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ⏳ Next |
-| M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ☐ |
+| M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ✅ Done |
+| M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ⏳ Next |
 | M4 Frontend | Single Studio page with a license Q&A panel | ☐ |
 | M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
 | M6 Evaluation & report | RAG and agent evaluation, report, demo video | ☐ |
 
 Verified so far:
 - opensmile 2.6.0 extracts 88 eGeMAPS features, with identical results across runs.
-- `gemini-3.5-flash` and `gemini-3.5-flash-lite` handle image input and tool calling, and `gemini-3.1-flash-lite` handles tool calling. All three sometimes return HTTP 503 (high demand). To reduce failures, the backend will retry with backoff and then move to the next model (planned for M2).
-- `gemini-embedding-001` returns 3072-dimension vectors.
+- `gemini-3.5-flash` and `gemini-3.5-flash-lite` handle image input and tool calling, and `gemini-3.1-flash-lite` handles tool calling. All three sometimes return HTTP 503 (high demand). To reduce failures, the backend retries with backoff and then moves to the next model.
+- `gemini-embedding-001` returns 3072-dimension vectors; the RAG index stores 768-dimension vectors (264 chunks from 14 Creative Commons pages). The free tier allows about 100 embedded texts per minute, so the index is built offline and only loaded at start-up.
+- A request for `gemini-3.5-flash` may be served by a newer model version (for example `gemini-3.6-flash`); the served version is recorded with each answer.
 - Docker Engine 29.10 and Compose v5.8 run containers.
 
 Model results (DEAM, 1,744 clips; test set = about 20% of artist groups, never used for training, tuning or model selection; scale [-1, 1]):
@@ -93,8 +94,8 @@ Full analysis: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSou
 ```
 notebooks/   data preparation, EDA and model development (Task 2a/2b)
 ml/          shared feature extraction and catalog build scripts
-catalog/     catalog metadata (audio files are not committed)
-rag/         license documents and index builder
+catalog/     track sources and licenses (sources.json) and the built catalog with features (catalog.json); audio is not committed
+rag/         Creative Commons pages, index builder and precomputed chunk embeddings
 backend/     FastAPI app, agent, tests
 frontend/    React app
 scripts/     environment check scripts
@@ -118,12 +119,22 @@ Copy-Item .env.example .env   # then set GEMINI_API_KEY
 .\.venv\Scripts\python.exe scripts\m0_check_gemini.py
 ```
 
-Reproduce the data mining work (needs the DEAM audio, annotations and metadata from the official site, extracted under `data/raw/deam/`):
+Reproduce the data mining work (needs the DEAM audio, annotations and metadata from the official site, extracted under `data/raw/deam/`). The notebook's last cell (B.5) calls the running backend, so start the backend (next section) before executing the notebook:
 
 ```powershell
 .\.venv\Scripts\python.exe ml\extract_deam_features.py data\raw\deam data\processed\deam_egemaps.csv
 .\.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace notebooks\VisualToSoundtrack_DEAM.ipynb
 ```
+
+Run the backend locally (databases in Docker, API on the host):
+
+```powershell
+docker compose -f docker-compose.dev.yml up -d
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+cd backend; ..\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
+
+Then open <http://localhost:8000/docs>. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`.
 
 A single-command Docker Compose deployment will be added in milestone M5.
 
