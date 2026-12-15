@@ -17,6 +17,7 @@ Course project for **SWE402 Data Mining**.
 └────────────┘         │   /api/qa       RAG ───────────────► qdrant  │
                        │   /api/agent    LangGraph agent ─► Gemini API│
                        │   /api/projects /api/tracks /api/videos      │
+                       │   /api/health                                │
                        │   FFmpeg (image + music → MP4)               │
                        └───────────────────────┬──────────────────────┘
                                                ▼
@@ -38,8 +39,8 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 
 1. **Music emotion model (data mining core).** We train regression models on the DEAM dataset (about 1,744 45-second clips with human-rated static *valence* and *arousal*). Features are 88 openSMILE eGeMAPSv02 functionals. DEAM audio and catalog audio both go through the same extraction function, so training and inference use identical features. Data is split by artist, and Dummy, Ridge and Random Forest regressors are compared with cross-validation and tuning.
 2. **Image → target emotion.** Gemini analyses the image and picks mood words from a fixed vocabulary. Each word has a preset valence/arousal coordinate, and their average is the target. A mood the user states explicitly overrides the image.
-3. **Recommendation.** The model predicts valence and arousal for each catalog track: 15–20 CC BY 4.0 tracks plus 2–3 CC BY-NC tracks, each represented by a fixed 45-second excerpt. Tracks are ranked by Euclidean distance to the target and filtered by license and intended use (personal / non-commercial / commercial). For commercial use, BY-NC tracks are excluded.
-4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks, embedded with Gemini and stored in Qdrant. Answers are based only on the retrieved passages and cite their sources.
+3. **Recommendation.** The catalog has 15–20 CC BY 4.0 tracks plus 2–3 CC BY-NC 4.0 tracks, each represented by a fixed 45-second excerpt. Tracks whose license does not allow the intended use (personal / non-commercial / commercial) are filtered out first, so BY-NC tracks are excluded for commercial use. The model then predicts valence and arousal for the remaining tracks, the predictions are clipped to [-1, 1], and tracks are ranked by Euclidean distance to the target.
+4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks and embedded offline with Gemini. The precomputed vectors ship with the image and are loaded into Qdrant on first start. Statements about what a license allows cite retrieved CC passages. Statements about what this app lets you export cite the app's own export rules, which are labelled separately.
 5. **Agent.** A LangGraph agent with four tools:
    - `recommend_music` (prediction; calls `/api/predict` over HTTP)
    - `search_license_knowledge` (retrieval)
@@ -62,15 +63,15 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 |---|---|---|
 | M0 Environment | Toolchain; opensmile and Gemini capability checks; Docker | ✅ Done |
 | M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ⏳ Next |
-| M2 Backend core | `/predict`, catalog, recommendation, `/qa` (RAG), MongoDB | ☐ |
+| M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ☐ |
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ☐ |
-| M4 Frontend | Studio (with saved-projects sidebar) and License pages | ☐ |
+| M4 Frontend | Single Studio page with a license Q&A panel | ☐ |
 | M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
 | M6 Evaluation & report | RAG and agent evaluation, report, demo video | ☐ |
 
 Verified so far:
 - opensmile 2.6.0 extracts 88 eGeMAPS features, with identical results across runs.
-- `gemini-3.5-flash` and its fallback `gemini-3.5-flash-lite` both handle image input and tool calling.
+- `gemini-3.5-flash` and `gemini-3.5-flash-lite` handle image input and tool calling, and `gemini-3.1-flash-lite` handles tool calling. All three sometimes return HTTP 503 (high demand). To reduce failures, the backend will retry with backoff and then move to the next model (planned for M2).
 - `gemini-embedding-001` returns 3072-dimension vectors.
 - Docker Engine 29.10 and Compose v5.8 run containers.
 
@@ -114,7 +115,7 @@ A single-command Docker Compose deployment will be added in milestone M5.
 |---|---|---|
 | `GEMINI_API_KEY` | — | Required. Gemini API key |
 | `GEMINI_MODEL` | `gemini-3.5-flash` | Chat, vision and tool-calling model |
-| `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | Used when the main model is overloaded (HTTP 503) |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite,gemini-3.1-flash-lite` | Tried in order when the main model stays overloaded (HTTP 503) after retries |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` | RAG embeddings |
 
 ---
@@ -122,6 +123,6 @@ A single-command Docker Compose deployment will be added in milestone M5.
 ## Data and licensing
 
 - **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. It is not included in this repository or in the Docker images; download it from the official site.
-- **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC tracks used to demonstrate license filtering. Per-track credits will be listed in `ATTRIBUTION.md`.
+- **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits will be listed in `ATTRIBUTION.md`.
 - **Creative Commons documents** (RAG): the license legal code is dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0.
 - License checks in this app are an aid only, **not legal advice**.
