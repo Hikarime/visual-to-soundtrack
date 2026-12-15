@@ -1,0 +1,7 @@
+target,model,best params,CV mae,CV rmse,CV r2
+valence,Dummy,-,0.240 ± 0.007,0.292 ± 0.007,-0.008 ± 0.009
+valence,Ridge,{'alpha': 100},0.165 ± 0.005,0.206 ± 0.005,0.497 ± 0.034
+valence,RandomForest,"{'max_depth': 12, 'min_samples_leaf': 5}",0.160 ± 0.006,0.200 ± 0.006,0.526 ± 0.032
+arousal,Dummy,-,0.269 ± 0.015,0.321 ± 0.015,-0.008 ± 0.009
+arousal,Ridge,{'alpha': 30},0.182 ± 0.010,0.232 ± 0.017,0.465 ± 0.104
+arousal,RandomForest,"{'max_depth': None, 'min_samples_leaf': 1}",0.179 ± 0.007,0.224 ± 0.012,0.506 ± 0.084

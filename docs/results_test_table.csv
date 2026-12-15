@@ -1,0 +1,5 @@
+target,model,MAE,RMSE,R²,Pearson r
+valence,RandomForest (selected),0.171,0.22,0.462,0.68
+valence,Dummy (dev mean),0.249,0.301,-0.007,
+arousal,RandomForest (selected),0.176,0.23,0.503,0.709
+arousal,Dummy (dev mean),0.28,0.326,-0.005,

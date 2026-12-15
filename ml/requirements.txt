@@ -1,0 +1,18 @@
+# Offline data mining environment: feature extraction, notebook, model training.
+# The backend image pins the same scikit-learn version so the saved model loads identically.
+opensmile==2.6.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+nbconvert==7.18.0
+nbformat==5.11.1
+ipykernel==7.4.0
+requests==2.34.2
+# Environment checks (scripts/)
+google-genai==3.7.0
+python-dotenv==1.2.4
+pillow==13.0.0

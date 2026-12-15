@@ -62,8 +62,8 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 Environment | Toolchain; opensmile and Gemini capability checks; Docker | ✅ Done |
-| M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ⏳ Next |
-| M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ☐ |
+| M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ✅ Done (the `/api/predict` example is added in M2) |
+| M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ⏳ Next |
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ☐ |
 | M4 Frontend | Single Studio page with a license Q&A panel | ☐ |
 | M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
@@ -74,6 +74,17 @@ Verified so far:
 - `gemini-3.5-flash` and `gemini-3.5-flash-lite` handle image input and tool calling, and `gemini-3.1-flash-lite` handles tool calling. All three sometimes return HTTP 503 (high demand). To reduce failures, the backend will retry with backoff and then move to the next model (planned for M2).
 - `gemini-embedding-001` returns 3072-dimension vectors.
 - Docker Engine 29.10 and Compose v5.8 run containers.
+
+Model results (DEAM, 1,744 clips; test set = about 20% of artist groups, never used for training, tuning or model selection; scale [-1, 1]):
+
+| Target | Selected model | Test MAE | Test R² | Pearson r | Mean-baseline MAE |
+|---|---|---|---|---|---|
+| Valence | Random Forest | 0.171 | 0.462 | 0.680 | 0.249 |
+| Arousal | Random Forest | 0.176 | 0.503 | 0.709 | 0.280 |
+
+All 19 clips by Kevin MacLeod, the catalog's main composer, are in the test set: MAE 0.144 for valence and 0.239 for arousal.
+
+Full analysis: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Figures and result tables: `docs/`.
 
 ---
 
@@ -88,7 +99,7 @@ backend/     FastAPI app, agent, tests
 frontend/    React app
 scripts/     environment check scripts
 eval/        RAG and agent evaluation
-docs/        planned extensions beyond the current scope
+docs/        figures and result tables, planned extensions beyond the current scope
 ```
 
 The implementation plan is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
@@ -101,10 +112,17 @@ Requirements: Python 3.13, Node 24, FFmpeg, Docker Desktop.
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install google-genai python-dotenv opensmile pillow
+.\.venv\Scripts\python.exe -m pip install -r ml\requirements.txt
 Copy-Item .env.example .env   # then set GEMINI_API_KEY
 .\.venv\Scripts\python.exe scripts\m0_check_opensmile.py
 .\.venv\Scripts\python.exe scripts\m0_check_gemini.py
+```
+
+Reproduce the data mining work (needs the DEAM audio, annotations and metadata from the official site, extracted under `data/raw/deam/`):
+
+```powershell
+.\.venv\Scripts\python.exe ml\extract_deam_features.py data\raw\deam data\processed\deam_egemaps.csv
+.\.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace notebooks\VisualToSoundtrack_DEAM.ipynb
 ```
 
 A single-command Docker Compose deployment will be added in milestone M5.
