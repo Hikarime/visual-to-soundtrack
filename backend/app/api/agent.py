@@ -19,6 +19,8 @@ class AgentRequest(BaseModel):
     message: str = Field(min_length=2, max_length=1000,
                          examples=["Find a calm, melancholic soundtrack for my photo. It may be published publicly."])
     project_id: str | None = Field(default=None, description="Project created via POST /api/projects")
+    image_rights_confirmed: bool = Field(default=False, description="The user confirms they may use the image; "
+                                         "create_video refuses without it")
 
 
 @router.post("/agent", summary="Ask the soundtrack agent")
@@ -32,7 +34,7 @@ async def ask_agent(req: AgentRequest) -> dict:
         if project is None:
             raise HTTPException(404, "unknown project")
     try:
-        result = await run_in_threadpool(agent.run, req.message, project)
+        result = await run_in_threadpool(agent.run, req.message, project, req.image_rights_confirmed)
     except RuntimeError as e:
         raise HTTPException(502, str(e)[:500]) from e
     run_id = str(uuid.uuid4())

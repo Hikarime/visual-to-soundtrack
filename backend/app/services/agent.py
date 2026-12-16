@@ -42,7 +42,8 @@ How to work:
     once with license_code set to that license and a question about using it for the intended use in a video.
     Then call save_project with a short summary and the recommended track ids.
   * Call create_video only when the user's message explicitly chooses one of the recommended tracks.
-- When recommending, explain each pick by comparing its predicted valence/arousal with the target. Describe a
+- When recommending, explain each pick by comparing its predicted valence/arousal with the target, writing both
+  predicted numbers with two decimals (for example: valence -0.34, arousal -0.48). Describe a
   track's character only with its source_description (the publisher's own tags or description); if that
   description clearly conflicts with the prediction, say so briefly.
 - State the conditions of every license among the picks, citing the exact citation numbers returned by
@@ -86,7 +87,7 @@ def _recommended_ids(project: dict | None, state: dict) -> set[str]:
 
 
 def build_tools(project: dict | None, trace: list[dict], state: dict,
-                predict_fn: Callable[[list[str]], list[dict]] | None = None) -> list:
+                predict_fn: Callable[[list[str]], list[dict]] | None = None, image_rights: bool = True) -> list:
     predict_fn = predict_fn or _http_predict
     def traced(name: str, args: dict, fn):
         start = time.perf_counter()
@@ -161,6 +162,9 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
         def run():
             if project is None:
                 raise ValueError("no project image: upload an image first")
+            if not image_rights:
+                raise ValueError("the user has not confirmed they have the right to use this image; "
+                                 "ask them to tick the confirmation under Export the video")
             track = catalog.get(track_id)
             if track is None:
                 raise ValueError(f"unknown track_id {track_id}")
@@ -272,7 +276,7 @@ def _result(reply: str, trace: list, state: dict, model: str) -> dict:
             "license_answers": state.get("citations", []), "video": state.get("video"), "model": model}
 
 
-def run(message: str, project: dict | None) -> dict:
+def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
     """Run the agent on one request.
 
     A failing model is replaced by the next configured one, but only while no action tool has run:
@@ -284,7 +288,7 @@ def run(message: str, project: dict | None) -> dict:
         trace: list[dict] = []
         state: dict = {}
         try:
-            agent = create_agent(_chat_model(model), tools=build_tools(project, trace, state),
+            agent = create_agent(_chat_model(model), tools=build_tools(project, trace, state, image_rights=image_rights),
                                  system_prompt=SYSTEM.format(context=project_context(project)))
             out = agent.invoke({"messages": [{"role": "user", "content": message}]},
                                config={"recursion_limit": 20})

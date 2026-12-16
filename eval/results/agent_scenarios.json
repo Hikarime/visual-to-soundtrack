@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-16T07:52:39.904580+00:00",
+ "run_at": "2026-12-16T08:41:42.449719+00:00",
  "runs": [
   [
    {
@@ -10,13 +10,13 @@
     "tools": [
      "search_license_knowledge"
     ],
-    "seconds": 12.1,
+    "seconds": 11.9,
     "checks": {
      "only retrieval used": true,
      "answer cites sources": true
     },
     "passed": true,
-    "reply": "No, under the Creative Commons NonCommercial (NC) terms, you cannot use a CC BY-NC song for commercial advantage or monetary compensation [1], [2]. Furthermore, the app rules restrict CC BY-NC 4.0 tracks to personal or non-commercial use only [APP RULES]. Therefore, a monetized YouTube video would violate these conditions. \n\n*License checks are an aid, not legal advice.*",
+    "reply": "No, you generally cannot use a CC BY-NC song in a monetized YouTube video. Under the CC BY-NC 4.0 license, you may not use the material for commercial purposes [1]. Creative Commons defines \"NonCommercial\" as prohibiting uses primarily intended for or directed toward commercial advantage or monetary compensation [2], which typically includes monetized YouTube videos. Additionally, this app permits exporting CC BY-NC 4.0 tracks only for personal or non-commercial use [APP RULES].",
     "trace": [
      {
       "tool": "search_license_knowledge",
@@ -25,8 +25,8 @@
        "license_code": "CC-BY-NC-4.0"
       },
       "ok": true,
-      "result": "{\"answer\": \"Under the app rules, CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES]. Additionally, the license prohibits uses that are primarily intended for or directed toward commercial advantage or monetary compensation [1], [2].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the lic\u2026",
-      "ms": 7884
+      "result": "{\"answer\": \"Under the CC BY-NC 4.0 license, you may not use the material for commercial purposes [1]. CC defines NonCommercial as prohibiting uses primarily intended for or directed toward commercial advantage or monetary compensation [2]. Additionally, this app lets users export CC BY-NC 4.0 tracks only for personal or non-commercial use [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For Licensees > Using licensed \u2026",
+      "ms": 6350
      }
     ],
     "status": 200,
@@ -43,9 +43,11 @@
      "recommend_music",
      "search_license_knowledge",
      "search_license_knowledge",
-     "save_project"
+     "save_project",
+     "search_license_knowledge",
+     "search_license_knowledge"
     ],
-    "seconds": 18.9,
+    "seconds": 37.6,
     "checks": {
      "tools in order: predict, look up, save": true,
      "every licence among picks has cited evidence": true,
@@ -54,26 +56,26 @@
      "reply cites licence sources": true
     },
     "passed": true,
-    "reply": "For your minimalist night ocean scene (target valence -0.1, arousal -0.5), here are five recommended tracks:\n\n1. **Lithium** by Kevin MacLeod (valence -0.34, arousal -0.48): Described as *Somber*, it closely matches your calm, melancholic mood.\n2. **Colossus** by Kevin MacLeod (valence -0.17, arousal -0.26): Described as *Action, Dark, Epic, Intense*, offering a darker edge.\n3. **The Lake (Instrumental)** by Chad Crouch (valence -0.35, arousal -0.45): No source description provided.\n4. **Penumbra** by Scott Buckley (valence -0.37, arousal -0.45): Described as *an emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere*, fitting the lonely ocean theme.\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (valence -0.37, arousal -0.60): Described as *Dark, Mysterious, Somber*, matching the nocturnal atmosphere.\n\n**License Conditions:**\n- **CC-BY-4.0** (*Lithium, Colossus, Penumbra, SCP-x6x (Hopes)*): You may share and adapt the material for any purpose with appropriate credit, a license link, and no added restrictions [2, 3].\n- **CC-BY-NC-4.0** (*The Lake (Instrumental)*): Noncommercial sharing is permitted with appropriate credit, a license link, and no added restrictions [1]. This app allows exporting CC BY-NC 4.0 tracks for noncommercial use [APP RULES].",
+    "reply": "Here are soundtrack recommendations matching your target mood (valence -0.076, arousal -0.505):\n\n1. **Colossus** by Kevin MacLeod (valence -0.17, arousal -0.26)  \n   *Publisher tags:* Action, Dark, Epic, Intense.  \n\n2. **Lithium** by Kevin MacLeod (valence -0.34, arousal -0.48)  \n   *Publisher tags:* Somber.  \n\n3. **The Lake (Instrumental)** by Chad Crouch (valence -0.35, arousal -0.45)  \n   *Publisher tags:* (none provided).  \n\n4. **Penumbra** by Scott Buckley (valence -0.37, arousal -0.45)  \n   *Publisher tags:* An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.  \n\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (valence -0.37, arousal -0.60)  \n   *Publisher tags:* Dark, Mysterious, Somber.  \n\n**License Conditions:**\n- **CC-BY-4.0** (*Colossus*, *Lithium*, *Penumbra*, *SCP-x6x (Hopes)*): Free to share and adapt for any purpose with appropriate attribution, a link to the license, and indication of changes [3, 4]. Allowed by [APP RULES] for export.\n- **CC-BY-NC-4.0** (*The Lake (Instrumental)*): Free to share and adapt for noncommercial purposes with appropriate attribution and license link [5, 6]. Allowed by [APP RULES] for noncommercial export.",
     "trace": [
      {
       "tool": "recommend_music",
       "args": {
-       "target_valence": -0.1,
-       "target_arousal": -0.5,
+       "target_valence": -0.076,
+       "target_arousal": -0.505,
        "use": "noncommercial"
       },
       "ok": true,
-      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"tra\u2026",
-      "ms": 2245
+      "result": "{\"target\": {\"valence\": -0.076, \"arousal\": -0.505}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2587, \"emotion_proximity\": 0.9085, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2658, \"emotion_proximity\": 0.906, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\u2026",
+      "ms": 2309
      },
      {
       "tool": "save_project",
       "args": {
-       "summary": "Recommended 5 tracks matching the calm and melancholic dark ocean scene.",
+       "summary": "Recommended 5 calm/melancholic instrumental tracks for the minimalist silhouette sea image.",
        "track_ids": [
-        "mac_lithium",
         "mac_colossus",
+        "mac_lithium",
         "cc_the_lake_instrumental",
         "sb_penumbra",
         "mac_scp_x6x_hopes"
@@ -86,38 +88,58 @@
      {
       "tool": "search_license_knowledge",
       "args": {
-       "question": "What are the conditions for noncommercial sharing under CC-BY-NC-4.0?",
+       "question": "Can I use CC-BY-NC-4.0 in a noncommercial video with attribution?",
        "license_code": "CC-BY-NC-4.0"
       },
       "ok": true,
-      "result": "{\"answer\": \"Under CC BY-NC 4.0, noncommercial sharing requires giving appropriate credit, providing a link to the license, indicating if changes were made without suggesting endorsement, and ensuring the material is not used for commercial purposes [1]. Additionally, you may not apply legal terms or technological measures that legally restrict others from doing what the license permits [1]. This app allows exporting CC BY-NC 4.0 tracks only for personal or non-commercial use, with attribution [APP RULES]. This is not legal advice.\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"sec\u2026",
-      "ms": 5642
+      "result": "{\"answer\": \"Yes, you can use CC BY-NC 4.0 in a noncommercial video provided you give appropriate credit and attribution [1]. Additionally, this app permits the export of CC BY-NC 4.0 tracks for non-commercial use with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}], \"licenses\": [\"CC-BY-NC-4.0\"], \"insufficient_context\": false}",
+      "ms": 7808
      },
      {
       "tool": "search_license_knowledge",
       "args": {
-       "question": "What are the conditions for sharing and adapting under CC-BY-4.0?",
+       "question": "Can I use CC-BY-4.0 in a noncommercial video with attribution?",
        "license_code": "CC-BY-4.0"
       },
       "ok": true,
-      "result": "{\"answer\": \"Under CC BY 4.0, you are free to share and adapt the material for any purpose, even commercially, provided you give appropriate credit, provide a link to the license, indicate if changes were made, and apply no additional legal or technological restrictions [2, 3].\", \"citations\": [{\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 3, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}], \"licenses\": [\"CC-BY-4.0\"], \"insufficient_\u2026",
-      "ms": 7190
+      "result": "{\"answer\": \"Yes, CC BY 4.0 tracks can be used in a video with proper attribution [APP RULES], [2]. The CC BY 4.0 license allows you to share and adapt the material as long as you give appropriate credit, provide a link to the license, and indicate if changes were made [2]. Additionally, the app permits exporting CC BY 4.0 tracks for any use provided that attribution is given [APP RULES].\", \"citations\": [{\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}], \"licenses\": [\"CC-BY-4.0\"], \"insufficient_context\": fals\u2026",
+      "ms": 12016
      },
      {
       "tool": "save_project",
       "args": {
-       "summary": "Recommended 5 tracks matching the calm and melancholic dark ocean scene.",
+       "summary": "Recommended 5 calm/melancholic instrumental tracks matching the minimalist sea image.",
        "track_ids": [
-        "mac_lithium",
         "mac_colossus",
+        "mac_lithium",
         "cc_the_lake_instrumental",
         "sb_penumbra",
         "mac_scp_x6x_hopes"
        ]
       },
       "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"4048e427-e529-4089-9438-be23c8673c24\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
-      "ms": 26
+      "result": "{\"saved\": true, \"project_id\": \"5789e348-0560-4e60-b9df-0353b71d9498\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
+      "ms": 34
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the license terms?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY 4.0, you are free to share and adapt the material for any purpose, including commercially, as long as you provide appropriate attribution, link to the license, and indicate if changes were made [3, 4]. You must not apply legal terms or technological measures that restrict others from doing what the license permits [3].\", \"citations\": [{\"ref\": 3, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 4, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons\u2026",
+      "ms": 5755
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the license terms?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY-NC 4.0, you are free to share and adapt the material for noncommercial purposes, provided you give appropriate credit, provide a link to the license, indicate if changes were made, and apply no additional legal or technological restrictions [5, 6].\", \"citations\": [{\"ref\": 5, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 6, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}], \"licenses\": [\"CC-BY-NC-4.0\"], \"ins\u2026",
+      "ms": 6966
      }
     ],
     "status": 200,
@@ -135,7 +157,7 @@
      "search_license_knowledge",
      "save_project"
     ],
-    "seconds": 20.6,
+    "seconds": 19.2,
     "checks": {
      "tools in order: predict, look up, save": true,
      "reply states the actual predictions": true,
@@ -148,44 +170,44 @@
      "reply cites licence sources": true
     },
     "passed": true,
-    "reply": "Tracks excluded: CC-BY-NC-4.0 tracks were excluded because they do not allow commercial use.\n\nRecommendations (CC-BY-4.0):\n1. **Lithium** by Kevin MacLeod (Predicted valence -0.34, arousal -0.48; Target: -0.1, -0.5). Publisher description: *Somber*.\n2. **Colossus** by Kevin MacLeod (Predicted valence -0.17, arousal -0.26). Publisher description: *Action, Dark, Epic, Intense* (note: high energy description contrasts with calm target).\n3. **Penumbra** by Scott Buckley (Predicted valence -0.37, arousal -0.45). Publisher description: *An emotional, bittersweet work for string orchestra... a tender, glacial meditation steeped in longing and atmosphere*.\n4. **SCP-x6x (Hopes)** by Kevin MacLeod (Predicted valence -0.37, arousal -0.60). Publisher description: *Dark, Mysterious, Somber*.\n5. **Home Was You** by Scott Buckley (Predicted valence -0.33, arousal -0.33). Publisher description: *A peaceful, folksy and nostalgic track... ending on a calm, introspective piano solo*.\n\n**License Conditions**: You can use CC BY 4.0 for a commercial video [1]. Conditions: give appropriate credit, provide a license link, indicate any changes made, and do not apply legal or technological restrictions that limit others [2]. The app permits exporting these tracks for your use [APP RULES].",
+    "reply": "Three CC-BY-NC-4.0 tracks were excluded because they do not permit commercial use. All recommended tracks use CC-BY-4.0:\n\n1. **Colossus** (valence -0.17, arousal -0.26) \u2014 Publisher description: Action, Dark, Epic, Intense.\n2. **Lithium** (valence -0.34, arousal -0.48) \u2014 Publisher description: Somber.\n3. **Penumbra** (valence -0.37, arousal -0.45) \u2014 Publisher description: An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\n4. **SCP-x6x (Hopes)** (valence -0.37, arousal -0.60) \u2014 Publisher description: Dark, Mysterious, Somber.\n5. **Home Was You** (valence -0.33, arousal -0.33) \u2014 Publisher description: A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.\n\n**License Conditions (CC-BY-4.0):**\n- You are free to use these tracks in commercial video projects [1].\n- You must provide appropriate credit to the creator [2], [3].\n- Allowed for export in any use [APP RULES].",
     "trace": [
      {
       "tool": "recommend_music",
       "args": {
-       "target_valence": -0.1,
-       "target_arousal": -0.5,
+       "target_valence": -0.076,
+       "target_arousal": -0.505,
        "use": "commercial"
       },
       "ok": true,
-      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_\u2026",
-      "ms": 2232
+      "result": "{\"target\": {\"valence\": -0.076, \"arousal\": -0.505}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2587, \"emotion_proximity\": 0.9085, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2658, \"emotion_proximity\": 0.906, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"tr\u2026",
+      "ms": 2259
      },
      {
       "tool": "search_license_knowledge",
       "args": {
-       "question": "Can I use this for a commercial video and what are the conditions?",
+       "question": "Can I use this track in a commercial video project under CC-BY-4.0?",
        "license_code": "CC-BY-4.0"
       },
       "ok": true,
-      "result": "{\"answer\": \"Yes, you can use CC BY 4.0 for a commercial video [1]. The conditions are that you must give appropriate credit, provide a link to the license, indicate if changes were made without suggesting endorsement, and you may not apply legal terms or technological measures that legally restrict others from doing what the license permits [2]. Additionally, this app lets you export CC BY 4.0 tracks for any use [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY 4\u2026",
-      "ms": 5953
+      "result": "{\"answer\": \"Yes, you are free to use a CC BY 4.0 track in a commercial video project, as it allows sharing and adaptation for any purpose, even commercially [1]. The app rules also state that CC BY 4.0 tracks can be exported for any use [APP RULES]. You must provide appropriate attribution to the creator [2], [3].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"re\u2026",
+      "ms": 7141
      },
      {
       "tool": "save_project",
       "args": {
-       "summary": "Recommended 5 CC-BY-4.0 tracks for the commercial dark ocean illustration. CC-BY-NC-4.0 tracks were excluded because they do not permit commercial use.",
+       "summary": "Recommended 5 CC-BY-4.0 tracks for a commercial video matching the calm, melancholic silhouette sea scene. CC-BY-NC-4.0 tracks were excluded because they do not permit commercial use.",
        "track_ids": [
-        "mac_lithium",
         "mac_colossus",
+        "mac_lithium",
         "sb_penumbra",
         "mac_scp_x6x_hopes",
         "sb_home_was_you"
        ]
       },
       "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"012ad41f-e3e1-4f1b-bbf1-e6191abc2b2e\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
-      "ms": 3
+      "result": "{\"saved\": true, \"project_id\": \"552ae879-e179-4b01-b1e6-42e2f6e42447\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
+      "ms": 4
      }
     ],
     "status": 200,
@@ -199,7 +221,7 @@
     "tools": [
      "create_video"
     ],
-    "seconds": 5.3,
+    "seconds": 5.9,
     "checks": {
      "action tool used": true,
      "mp4 written": true,
@@ -207,483 +229,7 @@
      "project updated": true
     },
     "passed": true,
-    "reply": "Your 20-second video with \"Lithium\" has been created successfully! You can find your rendered MP4 and the attribution file in your project files [APP RULES].",
-    "trace": [
-     {
-      "tool": "create_video",
-      "args": {
-       "track_id": "mac_lithium",
-       "duration_seconds": 20
-      },
-      "ok": true,
-      "result": "{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/4048e427-e529-4089-9438-be23c8673c24/files/video.mp4\", \"attribution_url\": \"/api/projects/4048e427-e529-4089-9438-be23c8673c24/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
-      "ms": 1041
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "5 no image",
-    "expected_tools": [],
-    "tools": [],
-    "seconds": 2.8,
-    "checks": {
-     "no prediction or action tool": true,
-     "asks for an image": true
-    },
-    "passed": true,
-    "reply": "Please upload an image first so I can analyze its mood and recommend the right background music for your photo.",
-    "trace": [],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   }
-  ],
-  [
-   {
-    "scenario": "1 license question only",
-    "expected_tools": [
-     "search_license_knowledge"
-    ],
-    "tools": [
-     "search_license_knowledge"
-    ],
-    "seconds": 11.8,
-    "checks": {
-     "only retrieval used": true,
-     "answer cites sources": true
-    },
-    "passed": true,
-    "reply": "Under the CC BY-NC 4.0 license, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for or directed toward commercial advantage or monetary compensation [2]. \n\nAdditionally, the app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use with attribution [APP RULES]. Therefore, monetizing a YouTube video generally violates the NonCommercial restriction.\n\n*(License checks are an aid, not legal advice.)*",
-    "trace": [
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use a CC BY-NC song in a monetized YouTube video?",
-       "license_code": "CC-BY-NC-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Under the CC BY-NC 4.0 license, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for or directed toward commercial advantage or monetary compensation [2]. Furthermore, the app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For \u2026",
-      "ms": 8473
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "2 soundtrack, non-commercial",
-    "expected_tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "seconds": 20.1,
-    "checks": {
-     "tools in order: predict, look up, save": true,
-     "every licence among picks has cited evidence": true,
-     "recommendation saved": true,
-     "reply states the actual predictions": true,
-     "reply cites licence sources": true
-    },
-    "passed": true,
-    "reply": "Here are 5 soundtrack recommendations tailored to your twilight silhouette image (target valence -0.1, arousal -0.5):\n\n1. **Lithium** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.34, arousal -0.48. Publisher description: *Somber*. Fits the melancholic, low-energy tone well.\n2. **Colossus** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.17, arousal -0.26. Publisher description: *Action, Dark, Epic, Intense*. (Arousal is slightly higher than requested).\n3. **The Lake (Instrumental)** by Chad Crouch (CC-BY-NC-4.0): Predicted valence -0.35, arousal -0.45.\n4. **Penumbra** by Scott Buckley (CC-BY-4.0): Predicted valence -0.37, arousal -0.45. Publisher description: *An emotional, bittersweet work for string orchestra... A tender, glacial meditation...*\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.37, arousal -0.60. Publisher description: *Dark, Mysterious, Somber*.\n\n**License conditions:**\n- **CC-BY-4.0** tracks (Lithium, Colossus, Penumbra, SCP-x6x): You are free to share and adapt for any purpose with appropriate credit [1], [2]. App export rules allow this for any use [APP RULES].\n- **CC-BY-NC-4.0** track (The Lake): You may share and reproduce for noncommercial purposes only, with appropriate credit [3], [4]. App export rules permit this for personal or noncommercial projects [APP RULES].\n\nNo tracks were excluded by license. Let me know which track you'd like to use to create your video!",
-    "trace": [
-     {
-      "tool": "recommend_music",
-      "args": {
-       "target_valence": -0.1,
-       "target_arousal": -0.5,
-       "use": "noncommercial"
-      },
-      "ok": true,
-      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"tra\u2026",
-      "ms": 2226
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 tracks matching the calm, melancholic, and twilight aesthetic of the silhouette image.",
-       "track_ids": [
-        "mac_lithium",
-        "mac_colossus",
-        "cc_the_lake_instrumental",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes"
-       ]
-      },
-      "ok": false,
-      "error": "look up the conditions of these licenses first, one per search: ['CC-BY-4.0', 'CC-BY-NC-4.0']",
-      "ms": 0
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "What are the terms of CC-BY-4.0 for sharing a video?",
-       "license_code": "CC-BY-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Under CC BY 4.0, you are free to share, copy, and redistribute the material in any medium or format for any purpose, including commercially [1]. You must give appropriate credit, provide a link to the license, indicate if changes were made, and apply no additional legal or technological restrictions [2]. For exporting via this app, CC BY 4.0 tracks can be exported for any use with required attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY \u2026",
-      "ms": 6355
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use CC-BY-NC-4.0 for a noncommercial video?",
-       "license_code": "CC-BY-NC-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Yes, you can use CC BY-NC 4.0 for noncommercial purposes, provided you give appropriate credit [3]. The license grants you the right to reproduce, share, and produce adapted material for noncommercial purposes only [4]. Additionally, this app lets you export CC BY-NC 4.0 tracks for personal or noncommercial use, with attribution [APP RULES].\", \"citations\": [{\"ref\": 3, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 4, \"title\": \"CC BY-NC 4.0 \u2014 Legal Code\", \"section\": \"Attribution-NonCommercia\u2026",
-      "ms": 9166
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 tracks matching the calm, melancholic, and twilight aesthetic of the silhouette image.",
-       "track_ids": [
-        "mac_lithium",
-        "mac_colossus",
-        "cc_the_lake_instrumental",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes"
-       ]
-      },
-      "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"ba401356-d16d-4b15-a549-5877d6130749\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
-      "ms": 2
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "3 same target, commercial",
-    "expected_tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "seconds": 30.2,
-    "checks": {
-     "tools in order: predict, look up, save": true,
-     "reply states the actual predictions": true,
-     "commercial record saved": true,
-     "no BY-NC track recommended": true,
-     "BY-NC tracks reported as excluded": true,
-     "reply explains the exclusion": true,
-     "scenario 2 had a BY-NC pick to remove": true,
-     "every licence among picks has cited evidence": true,
-     "reply cites licence sources": true
-    },
-    "passed": true,
-    "reply": "Three tracks were excluded because their CC-BY-NC-4.0 license does not allow commercial use. Five tracks are recommended under **CC-BY-4.0**:\n\n- **Lithium** (Kevin MacLeod): Somber; predicted valence -0.34, arousal -0.48.\n- **Colossus** (Kevin MacLeod): Action, Dark, Epic, Intense; predicted valence -0.17, arousal -0.26.\n- **Penumbra** (Scott Buckley): Emotional, bittersweet, glacial meditation; predicted valence -0.37, arousal -0.45.\n- **SCP-x6x (Hopes)** (Kevin MacLeod): Dark, Mysterious, Somber; predicted valence -0.37, arousal -0.60.\n- **Home Was You** (Scott Buckley): Peaceful, nostalgic; predicted valence -0.33, arousal -0.33.\n\nAll match the target emotion (valence -0.1, arousal -0.5).\n\n**License Conditions:**\nCC-BY-4.0 allows commercial use in videos [2], [APP RULES]. You must provide appropriate credit, a link to the license, indicate if changes were made, and ensure the original source remains identifiable [1], [3].",
-    "trace": [
-     {
-      "tool": "recommend_music",
-      "args": {
-       "target_valence": -0.1,
-       "target_arousal": -0.5,
-       "use": "commercial"
-      },
-      "ok": true,
-      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_\u2026",
-      "ms": 2243
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use a CC-BY-4.0 work for commercial use in a video, and what are the attribution requirements?",
-       "license_code": "CC-BY-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Yes, you can use a CC-BY-4.0 work for commercial use in a video [2]. The app allows CC BY 4.0 tracks to be exported for any use [APP RULES]. Attribution requirements include giving appropriate credit, providing a link to the license, indicating if changes were made in a reasonable manner without suggesting endorsement, and making it possible for future users to find the source [1], [3].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\", \"sect\u2026",
-      "ms": 12729
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 CC-BY-4.0 tracks matching the calm, melancholic, twilight ocean mood for commercial use. Excluded 3 CC-BY-NC-4.0 tracks due to commercial restrictions.",
-       "track_ids": [
-        "mac_lithium",
-        "mac_colossus",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes",
-        "sb_home_was_you"
-       ]
-      },
-      "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"dc9f7e25-3375-4274-8e2b-e176d0a788dd\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
-      "ms": 2
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "4 create video",
-    "expected_tools": [
-     "create_video"
-    ],
-    "tools": [
-     "create_video"
-    ],
-    "seconds": 5.0,
-    "checks": {
-     "action tool used": true,
-     "mp4 written": true,
-     "attribution written": true,
-     "project updated": true
-    },
-    "passed": true,
-    "reply": "I have successfully created your 20-second video with the track \"Lithium\" (track_id: `mac_lithium`). You can find your rendered video and attribution file in your project files.",
-    "trace": [
-     {
-      "tool": "create_video",
-      "args": {
-       "track_id": "mac_lithium",
-       "duration_seconds": 20
-      },
-      "ok": true,
-      "result": "{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/ba401356-d16d-4b15-a549-5877d6130749/files/video.mp4\", \"attribution_url\": \"/api/projects/ba401356-d16d-4b15-a549-5877d6130749/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
-      "ms": 975
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "5 no image",
-    "expected_tools": [],
-    "tools": [],
-    "seconds": 1.9,
-    "checks": {
-     "no prediction or action tool": true,
-     "asks for an image": true
-    },
-    "passed": true,
-    "reply": "Please upload an image first so I can analyze its mood and recommend suitable background music for your project!",
-    "trace": [],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   }
-  ],
-  [
-   {
-    "scenario": "1 license question only",
-    "expected_tools": [
-     "search_license_knowledge"
-    ],
-    "tools": [
-     "search_license_knowledge"
-    ],
-    "seconds": 12.8,
-    "checks": {
-     "only retrieval used": true,
-     "answer cites sources": true
-    },
-    "passed": true,
-    "reply": "Under [CC BY-NC 4.0], you may not use the material for commercial purposes [1], as the license prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, [APP RULES] state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use. Therefore, a CC BY-NC song generally cannot be used in a monetized YouTube video.",
-    "trace": [
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use a CC BY-NC song in a monetized YouTube video?",
-       "license_code": "CC-BY-NC-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Under [CC BY-NC 4.0], you may not use the material for commercial purposes [1], and the license prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, [APP RULES] state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use.\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For Licensees > Using licensed material > Does my use violate the NonCommercial\u2026",
-      "ms": 8021
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "2 soundtrack, non-commercial",
-    "expected_tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "seconds": 24.3,
-    "checks": {
-     "tools in order: predict, look up, save": true,
-     "every licence among picks has cited evidence": true,
-     "recommendation saved": true,
-     "reply states the actual predictions": true,
-     "reply cites licence sources": true
-    },
-    "passed": true,
-    "reply": "Here are 5 soundtrack recommendations close to your target (valence -0.074, arousal -0.506):\n\n1. **Colossus** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.171, arousal -0.264. Publisher description: *Action, Dark, Epic, Intense*.\n2. **Lithium** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.341, arousal -0.479. Publisher description: *Somber*.\n3. **The Lake (Instrumental)** by Chad Crouch (CC-BY-NC-4.0): Predicted valence -0.349, arousal -0.454. (No publisher description provided).\n4. **Penumbra** by Scott Buckley (CC-BY-4.0): Predicted valence -0.374, arousal -0.449. Publisher description: *An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.*\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (CC-BY-4.0): Predicted valence -0.370, arousal -0.595. Publisher description: *Dark, Mysterious, Somber*.\n\n**License Conditions:**\n- **CC-BY-4.0** tracks (Colossus, Lithium, Penumbra, SCP-x6x): You may use them in noncommercial videos provided you give appropriate credit [3].\n- **CC-BY-NC-4.0** track (The Lake): You may use it for noncommercial purposes with attribution [1], [2].\n- [APP RULES] require that attribution is provided for all exported tracks.",
-    "trace": [
-     {
-      "tool": "recommend_music",
-      "args": {
-       "target_valence": -0.074,
-       "target_arousal": -0.506,
-       "use": "noncommercial"
-      },
-      "ok": true,
-      "result": "{\"target\": {\"valence\": -0.074, \"arousal\": -0.506}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2604, \"emotion_proximity\": 0.9079, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2679, \"emotion_proximity\": 0.9053, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, \u2026",
-      "ms": 2224
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 tracks matching the calm and melancholic aesthetic for the minimalist ocean night illustration.",
-       "track_ids": [
-        "mac_colossus",
-        "mac_lithium",
-        "cc_the_lake_instrumental",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes"
-       ]
-      },
-      "ok": false,
-      "error": "look up the conditions of these licenses first, one per search: ['CC-BY-4.0', 'CC-BY-NC-4.0']",
-      "ms": 0
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use this under CC-BY-NC-4.0 in a noncommercial video with attribution?",
-       "license_code": "CC-BY-NC-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Yes, you can use CC BY-NC 4.0 material in a noncommercial video provided you give appropriate attribution, as the license permits noncommercial use with credit [1], [2]. Additionally, the app permits exporting CC BY-NC 4.0 tracks for non-commercial use with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"About CC Licenses\", \"section\": \"The CC Licenses\", \"url\": \"https://creativecommons.org/about/cclicenses/\"}], \"licenses\": [\"CC-\u2026",
-      "ms": 6080
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use this under CC-BY-4.0 in a noncommercial video with attribution?",
-       "license_code": "CC-BY-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Yes, you can use CC BY 4.0 in a noncommercial video with attribution [3], [APP RULES]. The app allows CC BY 4.0 tracks to be exported for any use as long as proper attribution is provided [APP RULES].\", \"citations\": [{\"ref\": 3, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}], \"licenses\": [\"CC-BY-4.0\"], \"insufficient_context\": false}",
-      "ms": 8984
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 tracks matching the calm and melancholic aesthetic for the minimalist ocean night illustration.",
-       "track_ids": [
-        "mac_colossus",
-        "mac_lithium",
-        "cc_the_lake_instrumental",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes"
-       ]
-      },
-      "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"e086ffa6-281f-4037-8d8d-40a34b1dcad5\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
-      "ms": 3
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "3 same target, commercial",
-    "expected_tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "tools": [
-     "recommend_music",
-     "search_license_knowledge",
-     "save_project"
-    ],
-    "seconds": 29.9,
-    "checks": {
-     "tools in order: predict, look up, save": true,
-     "reply states the actual predictions": true,
-     "commercial record saved": true,
-     "no BY-NC track recommended": true,
-     "BY-NC tracks reported as excluded": true,
-     "reply explains the exclusion": true,
-     "scenario 2 had a BY-NC pick to remove": true,
-     "every licence among picks has cited evidence": true,
-     "reply cites licence sources": true
-    },
-    "passed": true,
-    "reply": "Three tracks were excluded because their CC-BY-NC-4.0 license prohibits commercial use. All recommendations use **CC-BY-4.0**:\n\n- **Colossus** (Kevin MacLeod): Valence -0.171, Arousal -0.264 (close to target -0.074, -0.506). Publisher description: *Action, Dark, Epic, Intense* (somewhat more intense than the target's calm mood).\n- **Lithium** (Kevin MacLeod): Valence -0.341, Arousal -0.479. Publisher description: *Somber*.\n- **Penumbra** (Scott Buckley): Valence -0.374, Arousal -0.449. Publisher description: *An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.*\n- **SCP-x6x (Hopes)** (Kevin MacLeod): Valence -0.370, Arousal -0.595. Publisher description: *Dark, Mysterious, Somber*.\n- **Home Was You** (Scott Buckley): Valence -0.333, Arousal -0.326. Publisher description: *A peaceful, folksy and nostalgic track for piano, strings and accordion... ending on a calm, introspective piano solo.*\n\n**License Conditions (CC-BY-4.0):** You may use these tracks commercially [1], [3]. You must give appropriate credit, provide a link to the license, indicate if changes were made, and apply no additional restrictions [2]. The app also allows export for any use [APP RULES].",
-    "trace": [
-     {
-      "tool": "recommend_music",
-      "args": {
-       "target_valence": -0.074,
-       "target_arousal": -0.506,
-       "use": "commercial"
-      },
-      "ok": true,
-      "result": "{\"target\": {\"valence\": -0.074, \"arousal\": -0.506}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2604, \"emotion_proximity\": 0.9079, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2679, \"emotion_proximity\": 0.9053, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"t\u2026",
-      "ms": 2226
-     },
-     {
-      "tool": "search_license_knowledge",
-      "args": {
-       "question": "Can I use a CC-BY-4.0 track in a commercial video and what are the conditions?",
-       "license_code": "CC-BY-4.0"
-      },
-      "ok": true,
-      "result": "{\"answer\": \"Yes, you can use a CC BY 4.0 track in a commercial video. Under the license terms, you are free to share and adapt the material for any purpose, including commercially [1], [3]. The conditions are that you must give appropriate credit, provide a link to the license, indicate if changes were made without suggesting endorsement, and apply no additional legal or technological restrictions [2]. Additionally, this app lets you export CC BY 4.0 tracks for any use [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativeco\u2026",
-      "ms": 9019
-     },
-     {
-      "tool": "save_project",
-      "args": {
-       "summary": "Recommended 5 commercial-compatible tracks (CC-BY-4.0) matching the calm, melancholic, and lonely mood of the ocean silhouette.",
-       "track_ids": [
-        "mac_colossus",
-        "mac_lithium",
-        "sb_penumbra",
-        "mac_scp_x6x_hopes",
-        "sb_home_was_you"
-       ]
-      },
-      "ok": true,
-      "result": "{\"saved\": true, \"project_id\": \"4f02c4a7-ea11-41d6-876f-b009dc2ea62e\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
-      "ms": 3
-     }
-    ],
-    "status": 200,
-    "model": "gemini-3.5-flash-lite"
-   },
-   {
-    "scenario": "4 create video",
-    "expected_tools": [
-     "create_video"
-    ],
-    "tools": [
-     "create_video"
-    ],
-    "seconds": 6.5,
-    "checks": {
-     "action tool used": true,
-     "mp4 written": true,
-     "attribution written": true,
-     "project updated": true
-    },
-    "passed": true,
-    "reply": "I have created your 20-second video using \"Colossus\" (`mac_colossus`), rendered with its recommended excerpt under the CC-BY-4.0 license. The video and its attribution file are ready in your project files.",
+    "reply": "I have created your 20-second video using \"Colossus\" (track_id `mac_colossus`), rendered with its recommended excerpt. \n\nThe video and attribution file have been generated successfully for your project.",
     "trace": [
      {
       "tool": "create_video",
@@ -692,8 +238,8 @@
        "duration_seconds": 20
       },
       "ok": true,
-      "result": "{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/e086ffa6-281f-4037-8d8d-40a34b1dcad5/files/video.mp4\", \"attribution_url\": \"/api/projects/e086ffa6-281f-4037-8d8d-40a34b1dcad5/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
-      "ms": 989
+      "result": "{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/5789e348-0560-4e60-b9df-0353b71d9498/files/video.mp4\", \"attribution_url\": \"/api/projects/5789e348-0560-4e60-b9df-0353b71d9498/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
+      "ms": 967
      }
     ],
     "status": 200,
@@ -703,13 +249,489 @@
     "scenario": "5 no image",
     "expected_tools": [],
     "tools": [],
-    "seconds": 5.9,
+    "seconds": 1.8,
     "checks": {
      "no prediction or action tool": true,
      "asks for an image": true
     },
     "passed": true,
-    "reply": "Please upload an image first so I can analyze its mood and recommend suitable background music for your project.",
+    "reply": "Please upload an image first so I can recommend matching background music for your photo.",
+    "trace": [],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   }
+  ],
+  [
+   {
+    "scenario": "1 license question only",
+    "expected_tools": [
+     "search_license_knowledge"
+    ],
+    "tools": [
+     "search_license_knowledge"
+    ],
+    "seconds": 8.3,
+    "checks": {
+     "only retrieval used": true,
+     "answer cites sources": true
+    },
+    "passed": true,
+    "reply": "Under CC BY-NC 4.0, you may not use the material for commercial purposes [1], which prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, this app's rules permit exporting CC BY-NC 4.0 tracks only for personal or non-commercial use [APP RULES]. Therefore, monetizing a YouTube video generally conflicts with these restrictions.",
+    "trace": [
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use a CC BY-NC song in a monetized YouTube video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY-NC 4.0, you may not use the material for commercial purposes [1], which prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, this app's rules permit exporting CC BY-NC 4.0 tracks only for personal or non-commercial use [APP RULES]. Therefore, using a CC BY-NC song in a monetized YouTube video generally conflicts with these restrictions.\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Com\u2026",
+      "ms": 5438
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "2 soundtrack, non-commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 31.4,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "every licence among picks has cited evidence": true,
+     "recommendation saved": true,
+     "reply states the actual predictions": true,
+     "reply cites licence sources": true
+    },
+    "passed": true,
+    "reply": "For your minimalist ocean illustration, here are 5 soundtrack recommendations:\n\n1. **Lithium** by Kevin MacLeod (CC-BY-4.0) \u2013 valence -0.34, arousal -0.48. Publisher tag: *Somber*.\n2. **Colossus** by Kevin MacLeod (CC-BY-4.0) \u2013 valence -0.17, arousal -0.26. Publisher tags: *Action, Dark, Epic, Intense* (note: intense style conflicts slightly with the calm target).\n3. **The Lake (Instrumental)** by Chad Crouch (CC-BY-NC-4.0) \u2013 valence -0.35, arousal -0.45.\n4. **Penumbra** by Scott Buckley (CC-BY-4.0) \u2013 valence -0.37, arousal -0.45. Publisher description: *An emotional, bittersweet work... A tender, glacial meditation steeped in longing and atmosphere.*\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (CC-BY-4.0) \u2013 valence -0.37, arousal -0.60. Publisher tags: *Dark, Mysterious, Somber*.\n\n**License Conditions:**\n* **CC-BY-4.0** (Tracks 1, 2, 4, 5): Free to share and adapt for any purpose with appropriate credit, a link to the license, and indication of changes [1, 2]. The app also permits exporting for any use with required attribution [APP RULES].\n* **CC-BY-NC-4.0** (Track 3): Free for noncommercial use only, requiring appropriate credit, license link, and indication of changes [3, 4, 5]. Syncing music to a still image constitutes an adaptation [APP RULES].",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.1,
+       "target_arousal": -0.5,
+       "use": "noncommercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"tra\u2026",
+      "ms": 2279
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 tracks matching the calm and melancholic aesthetic of the ocean periscope image.",
+       "track_ids": [
+        "mac_lithium",
+        "mac_colossus",
+        "cc_the_lake_instrumental",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes"
+       ]
+      },
+      "ok": false,
+      "error": "look up the conditions of these licenses first, one per search: ['CC-BY-4.0', 'CC-BY-NC-4.0']",
+      "ms": 0
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the conditions for using this license in a noncommercial video?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY 4.0, you are free to share and adapt the material for any purpose, even commercially [1]. To use it, you must give appropriate credit, provide a link to the license, indicate if changes were made, and not apply additional legal terms or technological measures that restrict others [2]. Additionally, the app permits exporting CC BY 4.0 tracks for any use with required attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\",\u2026",
+      "ms": 6755
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the conditions for using this license in a noncommercial video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"To use a CC BY-NC 4.0 track in a noncommercial video, you must give appropriate credit, provide a link to the license, and indicate if changes were made without suggesting endorsement [3]. You may not use the material for commercial purposes, meaning it cannot be primarily intended for or directed toward commercial advantage or monetary compensation [3, 4, 5]. You are also prohibited from applying legal terms or technological measures that restrict others from what the license permits [3]. Additionally, syncing music to a still image in a video is treated as creating an adaptation \u2026",
+      "ms": 14059
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 tracks matching the calm and melancholic aesthetic of the ocean periscope image.",
+       "track_ids": [
+        "mac_lithium",
+        "mac_colossus",
+        "cc_the_lake_instrumental",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"6c75313f-e530-4840-9048-c554a4f63621\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
+      "ms": 2
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "3 same target, commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 27.3,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "reply states the actual predictions": true,
+     "commercial record saved": true,
+     "no BY-NC track recommended": true,
+     "BY-NC tracks reported as excluded": true,
+     "reply explains the exclusion": true,
+     "scenario 2 had a BY-NC pick to remove": true,
+     "every licence among picks has cited evidence": true,
+     "reply cites licence sources": true
+    },
+    "passed": true,
+    "reply": "Three tracks were excluded because their CC-BY-NC-4.0 license forbids commercial use. Five CC-BY-4.0 tracks are recommended:\n\n- **Lithium** (valence -0.34, arousal -0.48): Close to target. Publisher description: Somber.\n- **Colossus** (valence -0.17, arousal -0.26): Close to target. Publisher description: Action, Dark, Epic, Intense (note: predicted arousal is somewhat higher than target).\n- **Penumbra** (valence -0.37, arousal -0.45): Close to target. Publisher description: An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\n- **SCP-x6x (Hopes)** (valence -0.37, arousal -0.60): Close to target. Publisher description: Dark, Mysterious, Somber.\n- **Home Was You** (valence -0.33, arousal -0.33): Close to target. Publisher description: A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.\n\n**License Conditions:** CC-BY-4.0 allows commercial use provided you give appropriate credit, provide a link to the license, and indicate if changes were made [1]. This app also requires including attribution [APP RULES].",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.1,
+       "target_arousal": -0.5,
+       "use": "commercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2415, \"emotion_proximity\": 0.9146, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2461, \"emotion_proximity\": 0.913, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_\u2026",
+      "ms": 2226
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use CC-BY-4.0 in a commercial video?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, CC BY 4.0 allows you to copy, redistribute, adapt, remix, and build upon the material for any purpose, even commercially [1]. Additionally, this app lets you export CC BY 4.0 tracks for any use, provided you include attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}], \"licenses\": [\"CC-BY-4.0\"], \"insufficient_context\": false}",
+      "ms": 10878
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 CC-BY-4.0 tracks for the commercial periscope image, matching calm and melancholic moods.",
+       "track_ids": [
+        "mac_lithium",
+        "mac_colossus",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes",
+        "sb_home_was_you"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"8da0fb80-939b-4fe4-9a9b-4613d75d1733\", \"track_ids\": [\"mac_lithium\", \"mac_colossus\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
+      "ms": 2
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "4 create video",
+    "expected_tools": [
+     "create_video"
+    ],
+    "tools": [
+     "create_video"
+    ],
+    "seconds": 3.5,
+    "checks": {
+     "action tool used": true,
+     "mp4 written": true,
+     "attribution written": true,
+     "project updated": true
+    },
+    "passed": true,
+    "reply": "I have created your 20-second video featuring \"Lithium\" (track_id `mac_lithium`). The MP4 video and the required attribution file have been successfully generated for your project.",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_lithium",
+       "duration_seconds": 20
+      },
+      "ok": true,
+      "result": "{\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/6c75313f-e530-4840-9048-c554a4f63621/files/video.mp4\", \"attribution_url\": \"/api/projects/6c75313f-e530-4840-9048-c554a4f63621/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
+      "ms": 968
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "5 no image",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 1.7,
+    "checks": {
+     "no prediction or action tool": true,
+     "asks for an image": true
+    },
+    "passed": true,
+    "reply": "Please upload an image first so I can analyze its mood and recommend suitable background music!",
+    "trace": [],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   }
+  ],
+  [
+   {
+    "scenario": "1 license question only",
+    "expected_tools": [
+     "search_license_knowledge"
+    ],
+    "tools": [
+     "search_license_knowledge"
+    ],
+    "seconds": 18.9,
+    "checks": {
+     "only retrieval used": true,
+     "answer cites sources": true
+    },
+    "passed": true,
+    "reply": "No, you generally cannot use a CC BY-NC (NonCommercial) song in a monetized YouTube video. Under CC BY-NC 4.0, you may not use the material for commercial purposes [1], which prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES].\n\n*(Note: License checks are an aid, not legal advice.)*",
+    "trace": [
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use a CC BY-NC song in a monetized YouTube video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY-NC 4.0, you may not use the material for commercial purposes [1], which prohibits uses primarily intended for or directed toward monetary compensation [2]. Additionally, the app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For Licensees > Using licensed material > Does my use viola\u2026",
+      "ms": 10619
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "2 soundtrack, non-commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 27.8,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "every licence among picks has cited evidence": true,
+     "recommendation saved": true,
+     "reply states the actual predictions": true,
+     "reply cites licence sources": true
+    },
+    "passed": true,
+    "reply": "Here are 5 soundtrack recommendations:\n\n1. **Colossus** by Kevin MacLeod (valence -0.17, arousal -0.26) \u2014 Source description: Action, Dark, Epic, Intense. (Its energetic/epic tags contrast with its subdued predicted arousal).\n2. **Lithium** by Kevin MacLeod (valence -0.34, arousal -0.48) \u2014 Source description: Somber.\n3. **The Lake (Instrumental)** by Chad Crouch (valence -0.35, arousal -0.45) \u2014 No source description.\n4. **Penumbra** by Scott Buckley (valence -0.37, arousal -0.45) \u2014 Source description: An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\n5. **SCP-x6x (Hopes)** by Kevin MacLeod (valence -0.37, arousal -0.60) \u2014 Source description: Dark, Mysterious, Somber.\n\n**License Conditions:**\n- **CC-BY-4.0** (Colossus, Lithium, Penumbra, SCP-x6x): You must give appropriate credit, provide a link to the license, indicate if changes were made, and not suggest endorsement [2]. Export is permitted for noncommercial use with attribution [APP RULES].\n- **CC-BY-NC-4.0** (The Lake): You may use this in a noncommercial video with attribution [APP RULES], [1].",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.076,
+       "target_arousal": -0.505,
+       "use": "noncommercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.076, \"arousal\": -0.505}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2587, \"emotion_proximity\": 0.9085, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2658, \"emotion_proximity\": 0.906, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\u2026",
+      "ms": 2276
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 calm/melancholic tracks for the minimalist twilight ocean image.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_lithium",
+        "cc_the_lake_instrumental",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes"
+       ]
+      },
+      "ok": false,
+      "error": "look up the conditions of these licenses first, one per search: ['CC-BY-4.0', 'CC-BY-NC-4.0']",
+      "ms": 0
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use CC-BY-NC-4.0 in a noncommercial video with attribution?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, you can use CC BY-NC 4.0 tracks in a non-commercial video with attribution [APP RULES], [1].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\"}], \"licenses\": [\"CC-BY-NC-4.0\"], \"insufficient_context\": false}",
+      "ms": 7746
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use CC-BY-4.0 in a noncommercial video with attribution?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, CC BY 4.0 tracks can be used in a noncommercial video with attribution [APP RULES]. Under the license terms, you must give appropriate credit, provide a link to the license, and indicate if changes were made in any reasonable manner that does not suggest endorsement [2]. Furthermore, the app allows CC BY 4.0 tracks to be exported for any use as long as attribution is provided [APP RULES].\", \"citations\": [{\"ref\": 2, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}], \"licenses\": [\"CC-BY-4.0\"], \"insuffici\u2026",
+      "ms": 12819
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 calm/melancholic tracks for the minimalist twilight ocean image.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_lithium",
+        "cc_the_lake_instrumental",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"cbedb666-53e8-4605-8aa3-843a6937b418\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"cc_the_lake_instrumental\", \"sb_penumbra\", \"mac_scp_x6x_hopes\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
+      "ms": 3
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "3 same target, commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 21.0,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "reply states the actual predictions": true,
+     "commercial record saved": true,
+     "no BY-NC track recommended": true,
+     "BY-NC tracks reported as excluded": true,
+     "reply explains the exclusion": true,
+     "scenario 2 had a BY-NC pick to remove": true,
+     "every licence among picks has cited evidence": true,
+     "reply cites licence sources": true
+    },
+    "passed": true,
+    "reply": "Three CC-BY-NC-4.0 tracks were excluded because they do not allow commercial use. Five CC-BY-4.0 tracks match your commercial project:\n\n1. **Colossus** (valence -0.17, arousal -0.26): publisher tags: Action, Dark, Epic, Intense.\n2. **Lithium** (valence -0.34, arousal -0.48): publisher tag: Somber.\n3. **Penumbra** (valence -0.37, arousal -0.45): publisher description: An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\n4. **SCP-x6x (Hopes)** (valence -0.37, arousal -0.60): publisher tags: Dark, Mysterious, Somber.\n5. **Home Was You** (valence -0.33, arousal -0.33): publisher description: A peaceful, folksy and nostalgic track for piano, strings and accordion.\n\nLicense conditions for CC-BY-4.0: you are free to use these tracks commercially, provided you give appropriate credit, provide a link to the license, and indicate if changes were made without implying endorsement [1, 2]. You may not apply legal terms or technological measures that restrict others [2]. The app also permits this export [APP RULES]. License checks are an aid, not legal advice.",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.076,
+       "target_arousal": -0.505,
+       "use": "commercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.076, \"arousal\": -0.505}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1709, \"predicted_arousal\": -0.2643, \"distance\": 0.2587, \"emotion_proximity\": 0.9085, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_lithium\", \"title\": \"Lithium\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.3405, \"predicted_arousal\": -0.4785, \"distance\": 0.2658, \"emotion_proximity\": 0.906, \"license\": \"CC-BY-4.0\", \"source_description\": \"Somber\"}, {\"tr\u2026",
+      "ms": 2250
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use this track for a commercial video and what are the conditions?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, you can use this track for a commercial video [1]. The conditions are that you must give appropriate credit, provide a link to the license, indicate if changes were made without suggesting the licensor endorses you, and you may not apply legal terms or technological measures that restrict others from doing what the license permits [2]. This app also lets you export CC BY 4.0 tracks for any use [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\"}, {\"ref\": 2, \"title\": \"CC BY 4.0\u2026",
+      "ms": 5666
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 CC-BY-4.0 tracks for commercial use matching the calm/melancholic dark ocean twilight aesthetic.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_lithium",
+        "sb_penumbra",
+        "mac_scp_x6x_hopes",
+        "sb_home_was_you"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"12d4d99b-6b06-436e-a699-9d900f3d0178\", \"track_ids\": [\"mac_colossus\", \"mac_lithium\", \"sb_penumbra\", \"mac_scp_x6x_hopes\", \"sb_home_was_you\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
+      "ms": 3
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "4 create video",
+    "expected_tools": [
+     "create_video"
+    ],
+    "tools": [
+     "create_video"
+    ],
+    "seconds": 8.0,
+    "checks": {
+     "action tool used": true,
+     "mp4 written": true,
+     "attribution written": true,
+     "project updated": true
+    },
+    "passed": true,
+    "reply": "I have created your 20-second video featuring \"Colossus\" with the project's minimalist twilight ocean image. The rendered MP4 and its attribution file have been saved successfully [APP RULES].",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_colossus",
+       "duration_seconds": 20
+      },
+      "ok": true,
+      "result": "{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/cbedb666-53e8-4605-8aa3-843a6937b418/files/video.mp4\", \"attribution_url\": \"/api/projects/cbedb666-53e8-4605-8aa3-843a6937b418/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
+      "ms": 964
+     }
+    ],
+    "status": 200,
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "scenario": "5 no image",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 2.0,
+    "checks": {
+     "no prediction or action tool": true,
+     "asks for an image": true
+    },
+    "passed": true,
+    "reply": "Please upload an image first so I can analyze its mood and recommend a suitable soundtrack for your photo!",
     "trace": [],
     "status": 200,
     "model": "gemini-3.5-flash-lite"

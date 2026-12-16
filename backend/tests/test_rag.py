@@ -136,3 +136,28 @@ def test_compound_licence_answer_is_marked_insufficient(monkeypatch):
     monkeypatch.setattr(llm, "generate", _fake_generate("NC-SA needs credit [1].", [1]))
     out = rag.answer("What does CC BY-NC-SA require?")
     assert out["insufficient_context"] is True and out["licenses"] == ["CC-BY-NC-4.0", "CC-BY-SA-4.0"]
+
+
+def test_uncited_answer_is_regenerated_once(monkeypatch):
+    replies = iter([rag._Answer(answer="Yes, with credit.", cited_passages=[], insufficient_context=False),
+                    rag._Answer(answer="Yes, with credit [1].", cited_passages=[1], insufficient_context=False)])
+    calls = []
+    monkeypatch.setattr(llm, "generate", lambda prompt, config: calls.append(prompt)
+                        or SimpleNamespace(parsed=next(replies), model_version="stub"))
+    out = rag.answer("What does CC BY require?")
+    assert len(calls) == 2 and "REMINDER" in calls[1]
+    assert out["insufficient_context"] is False and [c["ref"] for c in out["citations"]] == [1]
+
+
+def test_failed_citation_retry_keeps_first_answer(monkeypatch):
+    calls = []
+
+    def generate(prompt, config):
+        calls.append(prompt)
+        if len(calls) == 2:
+            raise llm.LLMUnavailable("quota")
+        return SimpleNamespace(parsed=rag._Answer(answer="Yes, with credit.", cited_passages=[],
+                                                  insufficient_context=False), model_version="stub")
+    monkeypatch.setattr(llm, "generate", generate)
+    out = rag.answer("What does CC BY require?")
+    assert len(calls) == 2 and out["answer"] == "Yes, with credit." and out["insufficient_context"] is True

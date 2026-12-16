@@ -1,0 +1,506 @@
+// The Studio: image + brief -> image analysis -> agent recommendation with license notes -> preview -> video.
+
+import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import {
+  api, explain, licenseLabel, signed, USES,
+  type AgentResult, type Citation, type Project, type Rec, type Track, type Use, type VA, type Video,
+} from './api'
+import { excerptPeaks } from './audio'
+import { EmotionMap } from './EmotionMap'
+import { Markdown } from './Markdown'
+import { applyTheme, DEFAULT_THEME, themeFromImage } from './palette'
+
+type Phase = 'idle' | 'reading' | 'choosing' | 'done' | 'rendering'
+
+const SAMPLES = [
+  { file: 'dusk.jpg', label: 'Sea at dusk', intent: 'A calm and melancholic instrumental soundtrack.' },
+  { file: 'meadow.jpg', label: 'Summer meadow', intent: 'Bright, joyful and full of energy.' },
+]
+
+const RECOMMEND = 'Please recommend a soundtrack for this image and explain the license conditions of your picks.'
+
+/** Whole seconds since `since` while running (shown during the slow model calls). */
+function useElapsed(running: boolean, since: number) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!running) return
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [running])
+  return running ? Math.max(0, Math.round((now - since) / 1000)) : 0
+}
+
+export function Studio({ projectId, onProject }: { projectId?: string; onProject: (id: string) => void }) {
+  // The project this page was opened for; later address updates (onProject) do not reload it.
+  const [openedProject] = useState(projectId)
+  // Catalog, its predicted emotions (from the prediction API) and the mood vocabulary.
+  const [tracks, setTracks] = useState<Track[]>([])
+  const [preds, setPreds] = useState<Record<string, VA>>({})
+  const [moods, setMoods] = useState<Record<string, VA>>({})
+
+  const [file, setFile] = useState<File | null>(null)
+  const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const [intent, setIntent] = useState('')
+  const [use, setUse] = useState<Use>('noncommercial')
+
+  const [phase, setPhaseState] = useState<Phase>('idle')
+  const [since, setSince] = useState(0)
+  const setPhase = (p: Phase) => { setPhaseState(p); setSince(Date.now()) }
+  const [error, setError] = useState<string | null>(null)
+  const [project, setProject] = useState<Project | null>(null)
+  const [run, setRun] = useState<AgentResult | null>(null)
+  const [recs, setRecs] = useState<Rec[]>([])
+  const [excluded, setExcluded] = useState<string[]>([])
+  const [selected, setSelected] = useState<string | null>(null)
+  const [video, setVideo] = useState<Video | null>(null)
+  const [duration, setDuration] = useState(20)
+  const [rights, setRights] = useState(false)
+  const [question, setQuestion] = useState('')
+
+  const elapsed = useElapsed(phase === 'reading' || phase === 'choosing' || phase === 'rendering', since)
+  // Each new image or request bumps this; a response from an older one is ignored.
+  const generation = useRef(0)
+
+  useEffect(() => {
+    Promise.all([api.tracks(), api.moods()])
+      .then(async ([t, m]) => {
+        setTracks(t)
+        setMoods(m)
+        const p = await api.predict(t.map((x) => x.track_id))
+        setPreds(Object.fromEntries(p.predictions.map((x) => [x.track_id, { valence: x.valence, arousal: x.arousal }])))
+      })
+      .catch((e) => setError(explain(e)))
+  }, [])
+
+  // Re-open a saved project.
+  useEffect(() => {
+    if (!openedProject) return
+    const gen = ++generation.current
+    api.project(openedProject).then(async (p) => {
+      const blob = await (await fetch(p.image)).blob()
+      if (gen !== generation.current) return
+      setFile(new File([blob], 'image.jpg', { type: 'image/jpeg' }))
+      setProject(p)
+      setImageUrl(p.image)
+      setIntent(p.intent)
+      setUse(p.use)
+      const r = p.recommendation
+      if (r) {
+        setRecs(r.recommendations.recommendations)
+        setExcluded(r.recommendations.excluded.map((x) => x.track_id))
+        setSelected(p.video?.track_id ?? r.highlighted[0] ?? r.track_ids[0] ?? null)
+        setRun({ run_id: '', reply: r.summary, trace: [], recommendations: r.recommendations, license_answers: [], video: null, model: '' })
+      }
+      setVideo(p.video ?? null)
+      if (p.video) setDuration(Math.round(p.video.duration_s))
+      setPhase('done')
+    }).catch((e) => setError(explain(e)))
+  }, [openedProject])
+
+  // The page takes its colours from the image.
+  useEffect(() => {
+    if (!imageUrl) { applyTheme(DEFAULT_THEME); return }
+    themeFromImage(imageUrl).then(applyTheme).catch(() => applyTheme(DEFAULT_THEME))
+  }, [imageUrl])
+  useEffect(() => {
+    const gen = generation
+    return () => { gen.current += 1; applyTheme(DEFAULT_THEME) }  // leaving the page drops pending responses
+  }, [])
+  useEffect(() => () => { if (imageUrl?.startsWith('blob:')) URL.revokeObjectURL(imageUrl) }, [imageUrl])
+
+  const busy = phase === 'reading' || phase === 'choosing' || phase === 'rendering'
+
+  const choose = (f: File) => {
+    if (busy) return
+    generation.current += 1
+    setFile(f)
+    setRights(false)
+    setImageUrl(URL.createObjectURL(f))
+    setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null); setError(null)
+    setPhase('idle')
+  }
+
+  const loadSample = async (s: (typeof SAMPLES)[number]) => {
+    if (busy) return
+    const gen = ++generation.current
+    const blob = await (await fetch(`/samples/${s.file}`)).blob()
+    if (gen !== generation.current) return
+    choose(new File([blob], s.file, { type: 'image/jpeg' }))
+    setIntent(s.intent)
+  }
+
+  const takeRun = (r: AgentResult) => {
+    setRun(r)
+    if (r.recommendations?.recommendations.length) {
+      setRecs(r.recommendations.recommendations)
+      setExcluded(r.recommendations.excluded.map((x) => x.track_id))
+      setSelected(r.recommendations.recommendations[0].track_id)
+    }
+    if (r.video) setVideo(r.video)
+  }
+
+  const findSoundtrack = async () => {
+    if (!file) { setError('Choose an image first: drop one on the left, or try a sample.'); return }
+    const gen = ++generation.current
+    setError(null); setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null)
+    try {
+      setPhase('reading')
+      const p = await api.createProject(file, intent.trim(), use)
+      if (gen !== generation.current) return
+      setProject(p)
+      onProject(p.project_id)  // the address now names this project, so a reload reopens it
+      setPhase('choosing')
+      const r = await api.agent(RECOMMEND, p.project_id)
+      if (gen !== generation.current) return
+      takeRun(r)
+      setPhase('done')
+    } catch (e) {
+      if (gen !== generation.current) return
+      setError(explain(e))
+      setPhase('done')
+    }
+  }
+
+  const selectedRec = recs.find((r) => r.track_id === selected) ?? null
+  // Matches and exports follow the saved brief; after the brief changes they must be found again.
+  const stale = Boolean(project && (use !== project.use || intent.trim() !== project.intent))
+
+  const createVideo = async () => {
+    if (!project || !selectedRec || stale) return
+    if (!rights) { setError('Confirm that you have the right to use this image before exporting.'); return }
+    const gen = generation.current
+    setError(null)
+    setPhase('rendering')
+    try {
+      const r = await api.agent(`I choose "${selectedRec.title}" (track_id ${selectedRec.track_id}). Please create a ${duration}-second video.`, project.project_id, rights)
+      if (gen !== generation.current) return
+      setRun(r)
+      if (r.video) setVideo(r.video)
+      else setError('The video was not created. The agent’s note below says why.')
+    } catch (e) {
+      setError(explain(e))
+    }
+    setPhase('done')
+  }
+
+  const askAgent = async () => {
+    if (question.trim().length < 2 || stale) return
+    const gen = generation.current
+    setError(null)
+    setPhase('choosing')
+    try {
+      const r = await api.agent(question.trim(), project?.project_id ?? null, rights)
+      if (gen !== generation.current) return
+      takeRun(r)
+      setQuestion('')
+    } catch (e) {
+      setError(explain(e))
+    }
+    setPhase('done')
+  }
+
+  const analysis = project?.analysis ?? null
+  const ranked = recs.map((r) => r.track_id)
+  const dots = useMemo(() => tracks.filter((t) => preds[t.track_id]).map((t) => ({
+    id: t.track_id, title: t.title, va: preds[t.track_id], allowed: !excluded.includes(t.track_id),
+  })), [tracks, preds, excluded])
+
+  const citations: Citation[] = useMemo(() => {
+    const seen = new Map<number, Citation>()
+    for (const a of run?.license_answers ?? []) for (const c of a.citations) seen.set(c.ref, c)
+    return [...seen.values()].sort((a, b) => a.ref - b.ref)
+  }, [run])
+
+  const status = phase === 'reading' ? 'Reading the image and your words'
+    : phase === 'choosing' ? 'The agent is predicting, ranking and checking licenses'
+    : phase === 'rendering' ? 'Rendering the video with FFmpeg' : ''
+
+  return (
+    <main id="studio" className="studio">
+      <section className="hero" aria-label="Your image and brief">
+        <Stage imageUrl={imageUrl} video={video} track={selectedRec} busy={busy} status={status} elapsed={elapsed}
+          onFile={choose} onSample={loadSample} />
+
+        <form className="brief" onSubmit={(e) => { e.preventDefault(); void findSoundtrack() }}>
+          <h1>What should it feel like?</h1>
+          <label className="field">
+            <span>In your own words (optional)</span>
+            <textarea id="intent" rows={3} maxLength={500} value={intent} onChange={(e) => setIntent(e.target.value)}
+              placeholder="For example: calm and a little sad, like the end of a long day." />
+          </label>
+          <fieldset className="field">
+            <legend>Where the video will be used</legend>
+            <div className="segmented">
+              {USES.map((u) => (
+                <button key={u.id} type="button" aria-pressed={use === u.id} onClick={() => setUse(u.id)}>{u.label}</button>
+              ))}
+            </div>
+            <span className="hint">{use === 'commercial' ? 'Only tracks whose license allows commercial use are considered.' : 'Non-commercial tracks are included.'}</span>
+          </fieldset>
+          <button className="primary" type="submit" disabled={busy || !file}>
+            {busy && phase !== 'rendering' ? `Working… ${elapsed} s` : project ? 'Find again' : 'Find a soundtrack'}
+          </button>
+          {stale && !busy && <p className="hint">You changed the brief. Press Find again to update the matches; export uses the brief they were found for.</p>}
+          {error && <p className="error" role="alert">{error}</p>}
+          {analysis && <MoodReading analysis={analysis} />}
+        </form>
+      </section>
+
+      <section className="matches" aria-label="Emotion map and matches">
+        <div className="map-col">
+          <h2>{analysis ? headlineFor(analysis.target) : 'Twenty-one licensed tracks, placed by the emotion model'}</h2>
+          <p className="lede">Each dot is a catalog track, placed where the emotion model predicts it from the audio. The faint words are the mood vocabulary that both the image and your text are mapped through.</p>
+          {dots.length > 0 ? (
+            <EmotionMap moods={moods} dots={dots} ranked={ranked} selected={selected}
+              target={analysis?.target ?? null} imageTarget={analysis?.image_target ?? null}
+              highlight={{ yours: analysis?.intent_moods.map((m) => m.word) ?? [], image: analysis?.image_moods.map((m) => m.word) ?? [] }}
+              onPick={setSelected} />
+          ) : <div className="map placeholder">Loading predictions…</div>}
+        </div>
+        <div className="list-col">
+          <div className="list-head">
+            <h2 className="h3">Closest matches</h2>
+            {excluded.length > 0 && <span className="hint">{excluded.length} set aside for this use</span>}
+          </div>
+          {recs.length === 0 && <p className="empty">{busy ? 'The ranked tracks appear here.' : 'Choose an image and press Find a soundtrack. The five tracks nearest your target appear here.'}</p>}
+          <ol className="tracklist">
+            {recs.map((r, i) => (
+              <li key={r.track_id}>
+                <button type="button" aria-pressed={r.track_id === selected} onClick={() => setSelected(r.track_id)}>
+                  <span className="rank">{i + 1}</span>
+                  <span className="track">
+                    <span className="title">{r.title}</span>
+                    <span className="artist">{r.artist}</span>
+                    <span className="va">valence {signed(r.predicted_valence)}, arousal {signed(r.predicted_arousal)}</span>
+                  </span>
+                  <span className="side">
+                    <span className="match">{Math.round(r.emotion_proximity * 100)}%</span>
+                    <span className={`badge ${r.license.code === 'CC-BY-NC-4.0' ? 'nc' : ''}`}>{licenseLabel(r.license.code)}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {recs.length > 0 && <p className="hint">Match is 100% at the target and falls with distance on the map.</p>}
+        </div>
+      </section>
+
+      {(run || project) && (
+        <section className="agent" aria-label="Agent and export">
+          <div className="note">
+            <h2>The agent’s note</h2>
+            {run ? <Markdown text={run.reply} sourcesId="sources" /> : <p className="empty">The agent’s explanation appears here.</p>}
+            {citations.length > 0 && (
+              <ul id="sources" className="sources">
+                {citations.map((c) => (
+                  <li key={c.ref}>[{c.ref}] <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.section}</li>
+                ))}
+                <li>License checks are an aid, not legal advice.</li>
+              </ul>
+            )}
+            {run && run.trace.length > 0 && <Trace steps={run.trace} />}
+            <form className="ask" onSubmit={(e) => { e.preventDefault(); void askAgent() }}>
+              <label htmlFor="ask">Ask the agent about this project</label>
+              <div className="row">
+                <input id="ask" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={1000}
+                  placeholder="Which of these suits a slower edit?" />
+                <button type="submit" disabled={busy || stale || question.trim().length < 2}>Ask</button>
+              </div>
+            </form>
+          </div>
+
+          <aside className="export" aria-label="Export the video">
+            <h2 className="h3">Export the video</h2>
+            {selectedRec ? <>
+              <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>, credited at the end and in a text file.</p>
+              <label className="field">
+                <span>Length: {duration} seconds</span>
+                <input id="duration" type="range" min={5} max={45} step={5} value={duration} onChange={(e) => setDuration(Number(e.target.value))} />
+              </label>
+              <label className="check">
+                <input id="rights" type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} />
+                <span>I own this image or have the right to use it.</span>
+              </label>
+              <button className="primary" type="button" onClick={() => void createVideo()} disabled={busy || stale}>
+                {phase === 'rendering' ? `Rendering… ${elapsed} s` : 'Create video'}
+              </button>
+              <span className="hint">MP4, 1920 × 1080, H.264 and AAC</span>
+            </> : <p className="empty">Pick one of the matches to export it.</p>}
+            {video && (
+              <div className="downloads">
+                <span className="hint">Exported: {video.title}, {Math.round(video.duration_s)} s</span>
+                <a className="secondary" href={video.video_url} download>Download video</a>
+                <a className="secondary" href={video.attribution_url} target="_blank" rel="noreferrer">Credits file</a>
+              </div>
+            )}
+          </aside>
+        </section>
+      )}
+    </main>
+  )
+}
+
+function headlineFor(t: VA) {
+  const feel = t.arousal < -0.2 ? (t.valence < 0.1 ? 'quiet, sad' : 'calm, gentle') : t.arousal > 0.2 ? (t.valence > 0.1 ? 'bright, energetic' : 'tense, dark') : 'even-tempered'
+  return `Your target sits among the ${feel} tracks`
+}
+
+function MoodReading({ analysis }: { analysis: NonNullable<Project['analysis']> }) {
+  const rows = [
+    ...analysis.intent_moods.map((m) => ({ src: 'Your words', ...m, yours: true })),
+    ...analysis.image_moods.map((m) => ({ src: 'Image', ...m, yours: false })),
+  ]
+  return (
+    <div className="reading">
+      <span className="label">How the mood was read</span>
+      <p className="scene">{analysis.scene_description}</p>
+      {rows.map((m, i) => (
+        <div className="mood-row" key={i}>
+          <span className={m.yours ? 'src yours' : 'src'}>{m.src}</span>
+          <span className="word">{m.word}</span>
+          <span className="bar"><span style={{ width: `${Math.round(m.weight * 100)}%` }} className={m.yours ? 'yours' : ''} /></span>
+          <span className="num">{m.weight.toFixed(2)}</span>
+        </div>
+      ))}
+      <p className="hint">
+        Target: valence {signed(analysis.target.valence)}, arousal {signed(analysis.target.arousal)}, from {analysis.target_source === 'intent' ? 'your words (they take priority over the image)' : analysis.target_source === 'image' ? 'the image' : 'a neutral default'}.
+      </p>
+    </div>
+  )
+}
+
+function Trace({ steps }: { steps: AgentResult['trace'] }) {
+  const total = steps.reduce((s, x) => s + x.ms, 0) || 1
+  const starts = steps.map((_, i) => steps.slice(0, i).reduce((s, x) => s + x.ms, 0))
+  return (
+    <div className="trace">
+      <span className="label">How it got there: {steps.length} tool {steps.length === 1 ? 'call' : 'calls'}, {(total / 1000).toFixed(1)} s</span>
+      {steps.map((s, i) => {
+        const left = (starts[i] / total) * 100
+        return (
+          <div className="step" key={i}>
+            <span className="tool"><b>{s.tool}</b>{!s.ok && <span className="failed">{s.error}</span>}</span>
+            <span className="lane"><span style={{ marginLeft: `${left}%`, width: `${Math.max((s.ms / total) * 100, 1.5)}%` }} className={s.ok ? '' : 'failed'} /></span>
+            <span className="num">{(s.ms / 1000).toFixed(1)} s</span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+type StageProps = {
+  imageUrl: string | null
+  video: Video | null
+  track: Rec | null
+  busy: boolean
+  status: string
+  elapsed: number
+  onFile: (f: File) => void
+  onSample: (s: (typeof SAMPLES)[number]) => void
+}
+
+/** The image is the preview of the finished video: track title and the excerpt's waveform over it. */
+function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample }: StageProps) {
+  const input = useRef<HTMLInputElement>(null)
+  const [dragging, setDragging] = useState(false)
+  const drop = (e: DragEvent) => {
+    e.preventDefault()
+    setDragging(false)
+    const f = e.dataTransfer.files[0]
+    if (f) onFile(f)
+  }
+  const showVideo = video && track && video.track_id === track.track_id
+
+  if (!imageUrl) {
+    return (
+      <div className={`stage empty-stage ${dragging ? 'dragging' : ''}`} onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
+        onDragLeave={() => setDragging(false)} onDrop={drop}>
+        <p className="stage-title">Start with an image</p>
+        <p>Drop a JPG, PNG or WebP here (up to 10 MB). It is sent to the Gemini API to read its mood.</p>
+        <button type="button" className="primary" onClick={() => input.current?.click()}>Choose an image</button>
+        <div className="samples">
+          <span>Or try a sample</span>
+          {SAMPLES.map((s) => (
+            <button key={s.file} type="button" onClick={() => void onSample(s)}>
+              <img src={`/samples/${s.file}`} alt="" />{s.label}
+            </button>
+          ))}
+        </div>
+        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+      </div>
+    )
+  }
+  return (
+    <div className="stage" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { if (busy) e.preventDefault(); else drop(e) }}>
+      {showVideo
+        ? <video key={video.video_url} src={`${video.video_url}?v=${video.track_id}-${video.duration_s}`} controls poster={imageUrl} />
+        : <img src={imageUrl} alt="Your image" />}
+      {!busy && <button type="button" className="replace" onClick={() => input.current?.click()}>Replace image</button>}
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+      {busy && <div className="caption"><span className="status">{status} <span className="num">({elapsed} s)</span></span></div>}
+      {!busy && track && !showVideo && <Caption key={track.track_id} track={track} />}
+    </div>
+  )
+}
+
+function Caption({ track }: { track: Rec }) {
+  const audio = useRef<HTMLAudioElement>(null)
+  const [peaks, setPeaks] = useState<number[]>([])
+  const [playing, setPlaying] = useState(false)
+  const [pos, setPos] = useState(0)
+  const url = api.audioUrl(track.track_id)
+
+  useEffect(() => {
+    excerptPeaks(url, track.segment_start_s, track.segment_seconds).then(setPeaks).catch(() => setPeaks([]))
+  }, [url, track.segment_start_s, track.segment_seconds])
+  useEffect(() => {
+    const a = audio.current
+    if (!a) return
+    a.src = url  // set here, not as a prop, so the cleanup below can release it (and StrictMode can re-run)
+    return () => { a.pause(); a.removeAttribute('src'); a.load() }
+  }, [url])
+
+  const toggle = () => {
+    const a = audio.current
+    if (!a) return
+    if (playing) { a.pause(); return }
+    if (a.currentTime < track.segment_start_s || a.currentTime >= track.segment_start_s + track.segment_seconds) a.currentTime = track.segment_start_s
+    void a.play()
+  }
+  const onTime = () => {
+    const a = audio.current
+    if (!a) return
+    const p = (a.currentTime - track.segment_start_s) / track.segment_seconds
+    if (p >= 1) { a.pause(); a.currentTime = track.segment_start_s; setPos(0); return }
+    setPos(Math.max(0, p))
+  }
+  const seek = (i: number) => {
+    const a = audio.current
+    if (!a) return
+    a.currentTime = track.segment_start_s + (i / Math.max(peaks.length, 1)) * track.segment_seconds
+    setPos(i / Math.max(peaks.length, 1))
+  }
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+  return (
+    <div className="caption">
+      <span className="caption-title">{track.title}</span>
+      <span className="caption-meta">{track.artist}, {licenseLabel(track.license.code)}, credited at the end of the video</span>
+      <div className="player">
+        <button type="button" className="play" aria-label={playing ? 'Pause preview' : 'Play preview'} onClick={toggle}>
+          {playing
+            ? <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" /></svg>
+            : <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" /></svg>}
+        </button>
+        <div className="wave" aria-hidden="true">
+          {(peaks.length ? peaks : Array.from({ length: 96 }, () => 0.08)).map((p, i, all) => (
+            <span key={i} onClick={() => seek(i)} className={i / all.length < pos ? 'played' : ''} style={{ height: `${Math.round(10 + p * 90)}%` }} />
+          ))}
+        </div>
+        <span className="num time">{fmt(pos * track.segment_seconds)} / {fmt(track.segment_seconds)}</span>
+      </div>
+      <audio ref={audio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={onTime} />
+    </div>
+  )
+}

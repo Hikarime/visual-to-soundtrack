@@ -48,6 +48,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
    - `save_project` (action; MongoDB)
 
    It picks only the tools a request needs. For a soundtrack request, its reply explains each pick with the model's predicted emotion and the retrieved license conditions. Every request, tool call and reply is stored.
+6. **Frontend.** One Studio page. The user's image is the preview of the finished video: the chosen track's title and the waveform of its analysed excerpt (decoded in the browser) sit over it. An emotion map shows the mood vocabulary, every catalog track at its predicted emotion (from `/api/predict`), how the image reads, and the target. The agent's reply is shown with its sources and a timeline of its tool calls. The page takes its colours from the image: K-Means (k = 4) over a downsampled copy of its pixels gives the ground and accent colours. A License assistant page and a Saved projects page complete the app.
 
 ---
 
@@ -65,8 +66,8 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 | M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ✅ Done (the `/api/predict` example is added in M2) |
 | M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ✅ Done |
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ✅ Done |
-| M4 Frontend | Single Studio page with a license Q&A panel | ⏳ Next |
-| M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
+| M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
+| M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ⏳ Next |
 | M6 Evaluation & report | RAG and agent evaluation, report, demo video | ☐ |
 
 Verified so far:
@@ -74,7 +75,7 @@ Verified so far:
 - The default chat model is `gemini-3.5-flash-lite`: it handles image input, tool calling and structured output, answers in about 2 seconds, and has a larger free-tier quota. `gemini-3.5-flash` took 15–110 seconds per answer in testing and quickly hit the free-tier limit (HTTP 429), so it is only the last fallback. On 429 or 5xx errors, direct Gemini calls (image analysis, RAG answers) retry with backoff and then move to the next model. A failed agent run is repeated with the next model only if no action tool has succeeded yet (and never after hitting the step limit); once a video or saved record exists, the run is not repeated and the completed steps are reported.
 - `gemini-embedding-001` returns 3072-dimension vectors; the RAG index stores 768-dimension vectors (264 chunks from 14 Creative Commons pages). The free tier allows about 100 embedded texts per minute, so the index is built offline and only loaded at start-up.
 - A request for a model may be served by a newer version (for example `gemini-3.5-flash` by `gemini-3.6-flash`); the served version is recorded with each answer.
-- Agent scenarios (`eval/agent_scenarios.py`): licence question only, soundtrack request (non-commercial), the same target for commercial use (BY-NC tracks excluded and explained), video export, and a request without an image. The script checks the tools used and their order, that every licence among the picks is backed by a cited lookup, the saved record and the video files; 15/15 runs passed (3 rounds). A full soundtrack request takes about 15–25 seconds.
+- Agent scenarios (`eval/agent_scenarios.py`): licence question only, soundtrack request (non-commercial), the same target for commercial use (BY-NC tracks excluded and explained), video export, and a request without an image. The script checks the tools used and their order, that every licence among the picks is backed by a cited lookup, the saved record and the video files; 15/15 runs passed (3 rounds). A full soundtrack request takes about 15–45 seconds.
 - Docker Engine 29.10 and Compose v5.8 run containers.
 
 Model results (DEAM, 1,744 clips; test set = about 20% of artist groups, never used for training, tuning or model selection; scale [-1, 1]):
@@ -135,7 +136,14 @@ docker compose -f docker-compose.dev.yml up -d
 cd backend; ..\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-Then open <http://localhost:8000/docs>. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the five agent scenarios against the live API and writes `eval/results/agent_scenarios.json`.
+Run the frontend (Vite proxies `/api` to port 8000):
+
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+
+Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the five agent scenarios against the live API and writes `eval/results/agent_scenarios.json`.
 
 A single-command Docker Compose deployment will be added in milestone M5.
 
@@ -154,5 +162,6 @@ A single-command Docker Compose deployment will be added in milestone M5.
 
 - **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. It is not included in this repository or in the Docker images; download it from the official site.
 - **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits will be listed in `ATTRIBUTION.md`.
+- **Fonts**: Instrument Serif and Instrument Sans (SIL Open Font License 1.1), self-hosted through Fontsource.
 - **Creative Commons documents** (RAG): the license legal code is dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0.
 - License checks in this app are an aid only, **not legal advice**.

@@ -130,3 +130,8 @@ def test_qa_returns_503_when_knowledge_base_unavailable(client, monkeypatch):
 
 def test_qa_validates_question(client):
     assert client.post("/api/qa", json={"question": "x"}).status_code == 422
+
+
+def test_moods_vocabulary(client):
+    out = client.get("/api/moods").json()
+    assert len(out) == 22 and out["calm"] == {"valence": 0.35, "arousal": -0.6}

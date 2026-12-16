@@ -304,7 +304,14 @@ def test_agent_endpoint_returns_reply_and_trace(monkeypatch):
     from app.main import app
     fake = {"reply": "Hi", "trace": [{"tool": "search_license_knowledge", "ok": True}], "recommendations": None,
             "license_answers": [], "video": None, "model": "stub"}
-    monkeypatch.setattr(agent, "run", lambda message, project: fake)
+    monkeypatch.setattr(agent, "run", lambda message, project, image_rights: fake)
     with TestClient(app) as c:
         r = c.post("/api/agent", json={"message": "Is CC0 public domain?"})
     assert r.status_code == 200 and r.json()["trace"][0]["tool"] == "search_license_knowledge"
+
+
+def test_create_video_refused_without_image_rights(fake_db):
+    tools = {t.name: t for t in agent.build_tools({"_id": "p7", "use": "personal"}, [], {},
+                                                  predict_fn=_local_predict, image_rights=False)}
+    out = tools["create_video"].invoke({"track_id": "mac_lithium", "duration_seconds": 10})
+    assert "right to use this image" in out["error"]

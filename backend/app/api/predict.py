@@ -7,7 +7,7 @@ import logging
 from fastapi import APIRouter, HTTPException
 
 from app.schemas import PredictRequest, PredictResponse
-from app.services import catalog, db, emotion_model
+from app.services import catalog, db, emotion_model, mood
 
 router = APIRouter(prefix="/api", tags=["prediction"])
 log = logging.getLogger(__name__)
@@ -45,6 +45,12 @@ async def predict(req: PredictRequest) -> PredictResponse:
     except Exception as e:  # prediction still succeeds if the database is down
         log.warning("could not store prediction: %s", e)
     return PredictResponse(model=emotion_model.bundle()["algorithms"], predictions=items)
+
+
+@router.get("/moods", summary="The mood vocabulary and each word's valence/arousal anchor")
+async def moods() -> dict[str, dict[str, float]]:
+    """Image analysis and the user's own words are both mapped through this table."""
+    return {w: {"valence": v, "arousal": a} for w, (v, a) in mood.MOODS.items()}
 
 
 @router.get("/model/info", summary="Model details and held-out test metrics")

@@ -184,10 +184,22 @@ def answer(question: str, license_code: str | None = None) -> dict:
         f"[{i}] {p['title']} — {p['section']}\n{p['text']}" for i, p in enumerate(passages, 1)
     )
     prompt = f"QUESTION: {question}\n\nPASSAGES:\n{context}\n\n[APP RULES]\n{licensing.APP_RULES}"
-    resp = llm.generate(prompt, types.GenerateContentConfig(
+    config = types.GenerateContentConfig(
         system_instruction=SYSTEM, response_mime_type="application/json", response_schema=_Answer, temperature=0.2,
-    ))
+    )
+    resp = llm.generate(prompt, config)
     parsed = resp.parsed
+    if (isinstance(parsed, _Answer) and parsed.answer.strip() and not parsed.insufficient_context
+            and not REF.search(parsed.answer)):
+        # The model sometimes answers from the passages but forgets the [n] markers: ask once more,
+        # keeping the first answer if the retry fails (it is then validated, and marked, as usual).
+        try:
+            retry = llm.generate(prompt + "\n\nREMINDER: mark every statement about a license with the number "
+                                 "of the passage it comes from, such as [1].", config)
+            if isinstance(retry.parsed, _Answer) and retry.parsed.answer.strip():
+                resp, parsed = retry, retry.parsed
+        except llm.LLMUnavailable:
+            pass
     if not isinstance(parsed, _Answer) or not parsed.answer.strip():
         raise llm.LLMUnavailable("the model returned no usable answer")
 

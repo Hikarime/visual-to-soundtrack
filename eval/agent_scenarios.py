@@ -69,7 +69,8 @@ def reply_uses_real_predictions(r: dict, min_tracks: int = 3) -> bool:
 
 def ask(message: str, project_id: str | None = None) -> tuple[dict, float]:
     start = time.time()
-    resp = client.post("/api/agent", json={"message": message, "project_id": project_id})
+    resp = client.post("/api/agent", json={"message": message, "project_id": project_id,
+                                           "image_rights_confirmed": True})
     return ({"status": resp.status_code, **resp.json()} if resp.status_code == 200
             else {"status": resp.status_code, "error": resp.text[:300]}), round(time.time() - start, 1)
 
