@@ -16,7 +16,7 @@ Course project for **SWE402 Data Mining**.
 │ React+nginx│         │   /api/predict  music-emotion model (joblib) │
 └────────────┘         │   /api/qa       RAG ───────────────► qdrant  │
                        │   /api/agent    LangGraph agent ─► Gemini API│
-                       │   /api/projects /api/tracks /api/videos      │
+                       │   /api/projects /api/tracks /api/moods       │
                        │   /api/health                                │
                        │   FFmpeg (image + music → MP4)               │
                        └───────────────────────┬──────────────────────┘
@@ -67,8 +67,9 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 | M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ✅ Done |
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ✅ Done |
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
-| M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ⏳ Next |
-| M6 Evaluation & report | RAG and agent evaluation, report, demo video | ☐ |
+| M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation | ⏳ Next |
+| M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
+| M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
 Verified so far:
 - opensmile 2.6.0 extracts 88 eGeMAPS features, with identical results across runs.
@@ -121,14 +122,14 @@ Copy-Item .env.example .env   # then set GEMINI_API_KEY
 .\.venv\Scripts\python.exe scripts\m0_check_gemini.py
 ```
 
-Reproduce the data mining work (needs the DEAM audio, annotations and metadata from the official site, extracted under `data/raw/deam/`). The notebook's last cell (B.5) calls the running backend, so start the backend (next section) before executing the notebook:
+Reproduce the data mining work (needs the DEAM audio, annotations and metadata from the official site, extracted under `data/raw/deam/`). The notebook's last cell (B.5) calls the running backend. The backend loads the model once at start-up, so when the notebook saves a new model (B.4), restart the backend before running B.5:
 
 ```powershell
 .\.venv\Scripts\python.exe ml\extract_deam_features.py data\raw\deam data\processed\deam_egemaps.csv
 .\.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace notebooks\VisualToSoundtrack_DEAM.ipynb
 ```
 
-Run the backend locally (databases in Docker, API on the host):
+Run the backend locally (databases in Docker, API on the host). Catalog audio is not stored in Git: after a fresh clone, run `.\.venv\Scripts\python.exe ml\build_catalog.py` once to download it (the Docker image already contains it):
 
 ```powershell
 docker compose -f docker-compose.dev.yml up -d
@@ -143,9 +144,9 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 ```
 
-Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the five agent scenarios against the live API and writes `eval/results/agent_scenarios.json`.
+Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the RAG index with `.\.venv\Scripts\python.exe rag\build_index.py` (needs `GEMINI_API_KEY`; the precomputed index is already in the repository). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the five agent scenarios against the live API and writes `eval/results/agent_scenarios.json`.
 
-A single-command Docker Compose deployment will be added in milestone M5.
+A single-command Docker Compose deployment will be added in milestone M6.
 
 ### Configuration
 

@@ -8,7 +8,9 @@ from pydantic import BaseModel, Field, model_validator
 class PredictRequest(BaseModel):
     """Either catalog track IDs or one raw 88-feature vector (eGeMAPSv02 functionals by name)."""
 
-    track_ids: list[str] | None = Field(default=None, max_length=200, examples=[["mac_simplex"]])
+    model_config = {"json_schema_extra": {"examples": [{"track_ids": ["mac_winter_chimes", "sb_penumbra"]}]}}
+
+    track_ids: list[str] | None = Field(default=None, max_length=200, examples=[["mac_winter_chimes"]])
     features: dict[str, float] | None = Field(
         default=None, description="All 88 eGeMAPSv02 functional values keyed by feature name"
     )
