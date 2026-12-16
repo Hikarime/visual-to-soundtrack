@@ -1,0 +1,89 @@
+"""Projects: upload an image with an intent and intended use; the image is analysed immediately."""
+
+from __future__ import annotations
+
+import uuid
+from pathlib import Path
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
+
+from app.config import get_settings
+from app.services import db, image_analysis, licensing, llm, media
+
+router = APIRouter(prefix="/api/projects", tags=["projects"])
+
+
+def _project_dir(project_id: str) -> Path:
+    try:
+        uuid.UUID(project_id)
+    except ValueError as e:
+        raise HTTPException(404, "unknown project") from e
+    return get_settings().media_dir / "projects" / project_id
+
+
+@router.post("", summary="Create a project: upload an image and analyse its mood")
+async def create_project(
+    image: UploadFile = File(..., description="JPG, PNG or WebP, up to 10 MB"),
+    intent: str = Form("", max_length=500, description="Optional: the mood or feeling you want"),
+    use: str = Form("personal", description="personal, noncommercial or commercial"),
+) -> dict:
+    """Stores the image (sent to the Gemini API for analysis) and returns the target emotion."""
+    if use not in licensing.USES:
+        raise HTTPException(422, f"use must be one of {licensing.USES}")
+    project_id = str(uuid.uuid4())
+    folder = _project_dir(project_id)
+    data = await image.read(media.MAX_IMAGE_BYTES + 1)  # never read more than the limit
+    try:
+        img_bytes, mime = await run_in_threadpool(media.save_image, data, folder / "image.jpg")
+    except media.MediaError as e:
+        raise HTTPException(422, str(e)) from e
+    try:
+        analysis = await run_in_threadpool(image_analysis.analyze, img_bytes, mime, intent)
+    except llm.LLMUnavailable as e:
+        raise HTTPException(502, f"LLM unavailable: {e}") from e
+    doc = {"_id": project_id, "created_at": db.now(), "intent": intent, "use": use,
+           "image": f"/api/projects/{project_id}/image", "analysis": analysis}
+    await db.database().projects.insert_one(doc)
+    return _public(doc)
+
+
+@router.get("", summary="List recent projects")
+async def list_projects(limit: int = 20) -> list[dict]:
+    cursor = db.database().projects.find({}, sort=[("created_at", -1)], limit=min(limit, 100))
+    return [_public(d) async for d in cursor]
+
+
+@router.get("/{project_id}", summary="Get a project with its analysis, recommendations and video")
+async def get_project(project_id: str) -> dict:
+    _project_dir(project_id)
+    doc = await db.database().projects.find_one({"_id": project_id})
+    if doc is None:
+        raise HTTPException(404, "unknown project")
+    return _public(doc)
+
+
+@router.get("/{project_id}/image", summary="The project's image")
+async def project_image(project_id: str) -> FileResponse:
+    path = _project_dir(project_id) / "image.jpg"
+    if not path.is_file():
+        raise HTTPException(404, "image missing")
+    return FileResponse(path, media_type="image/jpeg")
+
+
+@router.get("/{project_id}/files/{name}", summary="Download the rendered video or attribution file")
+async def project_file(project_id: str, name: str) -> FileResponse:
+    if name not in {"video.mp4", "attribution.txt"}:
+        raise HTTPException(404, "unknown file")
+    path = _project_dir(project_id) / name
+    if not path.is_file():
+        raise HTTPException(404, "file not created yet")
+    media_type = "video/mp4" if name.endswith(".mp4") else "text/plain; charset=utf-8"
+    return FileResponse(path, media_type=media_type, filename=name)
+
+
+def _public(doc: dict) -> dict:
+    out = {k: v for k, v in doc.items() if k != "_id"}
+    out["project_id"] = doc["_id"]
+    return out

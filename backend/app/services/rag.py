@@ -24,13 +24,19 @@ from app.services import licensing, llm
 
 log = logging.getLogger(__name__)
 TOP_K = 5
-REF = re.compile(r"\[(\d+)\]")
+REF = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")  # [1] or [1, 2]
+
+
+def _numbers(group: str) -> list[int]:
+    return [int(n) for n in group.split(",")]
 
 SYSTEM = (
     "You answer questions about Creative Commons licenses for a soundtrack app.\n"
     "Use ONLY the numbered passages and the APP RULES given below.\n"
     "- Statements about what a license itself allows must cite passages as [1], [2], ...\n"
     "- Statements about what this app lets users export must cite [APP RULES].\n"
+    "- If the question names a licence in [brackets], answer about that licence, relying first on its own "
+    "deed or legal code passages.\n"
     "- If the passages do not contain the answer, say so and set insufficient_context to true.\n"
     "- Be concise (at most 6 sentences). This is not legal advice."
 )
@@ -121,21 +127,59 @@ def ensure_index(attempts: int = 10, wait_s: float = 3.0) -> int:
     return 0
 
 
-def retrieve(question: str, k: int = TOP_K) -> list[dict]:
+# The legal codes of the CC licences are nearly identical, so a question about one licence must only
+# retrieve that licence's own documents (plus general documents such as the FAQ).
+LICENSE_PATTERNS = {
+    # NC-SA / NC-ND have no documents of their own here: they match both of their parts.
+    "CC-BY-NC-4.0": r"\bBY[ -]?NC\b|non-?commercial licen[cs]e",
+    "CC-BY-SA-4.0": r"\bBY[ -]?SA\b|\bNC[ -]?SA\b|share-?alike",
+    "CC-BY-ND-4.0": r"\bBY[ -]?ND\b|\bNC[ -]?ND\b|no-?deriv",
+    "CC0-1.0": r"\bCC[ -]?0\b|\bCC[ -]?zero\b",
+    "CC-BY-4.0": r"\bCC[ -]?BY\b(?![ -]?(NC|SA|ND))|\battribution 4\.0\b",
+}
+
+
+LICENSE_NAMES = {"CC-BY-4.0": "CC BY 4.0", "CC-BY-NC-4.0": "CC BY-NC 4.0", "CC-BY-SA-4.0": "CC BY-SA 4.0",
+                 "CC-BY-ND-4.0": "CC BY-ND 4.0", "CC0-1.0": "CC0 1.0"}
+OWN_DOCS_K = 3  # with a licence named: passages from its own deed/legal code, plus general guidance
+COMPOUND = re.compile(r"\bNC[ -]?(SA|ND)\b", re.I)  # licences without their own documents in this index
+
+
+def detect_licenses(text: str) -> set[str]:
+    """Licence codes named in a question or a licence string such as 'CC BY 4.0' or 'CC-BY-NC-4.0'."""
+    return {code for code, pattern in LICENSE_PATTERNS.items() if re.search(pattern, text, re.I)}
+
+
+def _search(vector: list[float], flt, limit: int) -> list[dict]:
     global _ready
-    if not _ready:
-        ensure_index(attempts=1)  # loads the index if Qdrant came up after the API
-    vector = llm.embed([question], task_type="RETRIEVAL_QUERY")[0]
     try:
-        hits = qdrant().query_points(collection_name(), query=vector, limit=k, with_payload=True).points
+        hits = qdrant().query_points(collection_name(), query=vector, query_filter=flt, limit=limit,
+                                     with_payload=True).points
     except Exception as e:
         _ready = False  # re-check (and reload if needed) on the next request
         raise RAGUnavailable(f"Qdrant query failed: {e}") from e
     return [{**h.payload, "score": round(h.score, 4)} for h in hits]
 
 
-def answer(question: str) -> dict:
-    passages = retrieve(question)
+def retrieve(question: str, k: int = TOP_K, licenses: set[str] | None = None) -> list[dict]:
+    """Top-k passages. With licences named, the first OWN_DOCS_K come from those licences' own documents
+    and the rest from general documents, so another licence's near-identical text is never used."""
+    if not _ready:
+        ensure_index(attempts=1)  # loads the index if Qdrant came up after the API
+    vector = llm.embed([question], task_type="RETRIEVAL_QUERY")[0]
+    if not licenses:
+        return _search(vector, None, k)
+    own = models.Filter(must=[models.FieldCondition(key="license", match=models.MatchAny(any=sorted(licenses)))])
+    general = models.Filter(must=[models.IsNullCondition(is_null=models.PayloadField(key="license"))])
+    return _search(vector, own, OWN_DOCS_K) + _search(vector, general, k - OWN_DOCS_K)
+
+
+def answer(question: str, license_code: str | None = None) -> dict:
+    """Answer from the CC documents. The licence is taken from license_code, else from the question."""
+    licenses = (detect_licenses(license_code) if license_code else set()) or detect_licenses(question)
+    if licenses:  # name the licence explicitly, so a vague question still targets it
+        question = f"[{', '.join(LICENSE_NAMES[c] for c in sorted(licenses))}] {question}"
+    passages = retrieve(question, licenses=licenses or None)
     context = "\n\n".join(
         f"[{i}] {p['title']} — {p['section']}\n{p['text']}" for i, p in enumerate(passages, 1)
     )
@@ -150,14 +194,20 @@ def answer(question: str) -> dict:
     # Citation integrity: the references in the text are the source of truth; drop any that do not
     # point to a retrieved passage, both from the text and from the citation list.
     valid = range(1, len(passages) + 1)
-    had_invalid = any(int(r) not in valid for r in REF.findall(parsed.answer))
-    text = REF.sub(lambda m: m.group(0) if int(m.group(1)) in valid else "", parsed.answer)
+    had_invalid = any(n not in valid for g in REF.findall(parsed.answer) for n in _numbers(g))
+
+    def keep_valid(m: re.Match) -> str:
+        nums = [n for n in _numbers(m.group(1)) if n in valid]
+        return "[" + ", ".join(map(str, nums)) + "]" if nums else ""
+
+    text = REF.sub(keep_valid, parsed.answer)
     text = re.sub(r"\s+([.,;])", r"\1", re.sub(r" {2,}", " ", text)).strip()
-    refs = sorted({int(r) for r in REF.findall(text)})
+    refs = sorted({n for g in REF.findall(text) for n in _numbers(g)})
     # A license claim with no valid passage behind it is not trusted.
     insufficient = (parsed.insufficient_context
                     or (not refs and "[APP RULES]" not in text)
-                    or (had_invalid and not refs))  # a license claim lost its only evidence
+                    or (had_invalid and not refs)  # a license claim lost its only evidence
+                    or bool(COMPOUND.search(f"{license_code or ''} {question}")))  # no own legal text here
     return {
         "answer": text,
         "citations": [{"ref": r, "title": passages[r - 1]["title"], "section": passages[r - 1]["section"],
@@ -166,4 +216,5 @@ def answer(question: str) -> dict:
         "retrieved": [{"ref": i, "chunk_id": p["chunk_id"], "title": p["title"], "section": p["section"],
                        "score": p["score"]} for i, p in enumerate(passages, 1)],
         "model": resp.model_version,
+        "licenses": sorted(licenses),
     }

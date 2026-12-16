@@ -40,7 +40,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 1. **Music emotion model (data mining core).** We train regression models on the DEAM dataset (about 1,744 45-second clips with human-rated static *valence* and *arousal*). Features are 88 openSMILE eGeMAPSv02 functionals. DEAM audio and catalog audio both go through the same extraction function, so training and inference use identical features. Data is split by artist, and Dummy, Ridge and Random Forest regressors are compared with cross-validation and tuning.
 2. **Image → target emotion.** Gemini analyses the image and picks mood words from a fixed vocabulary. Each word has a preset valence/arousal coordinate, and their average is the target. A mood the user states explicitly overrides the image.
 3. **Recommendation.** The catalog has 15–20 CC BY 4.0 tracks plus 2–3 CC BY-NC 4.0 tracks, each represented by a fixed 45-second excerpt. Tracks whose license does not allow the intended use (personal / non-commercial / commercial) are filtered out first, so BY-NC tracks are excluded for commercial use. The model then predicts valence and arousal for the remaining tracks, the predictions are clipped to [-1, 1], and tracks are ranked by Euclidean distance to the target.
-4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks and embedded offline with Gemini. The precomputed vectors ship with the image and are loaded into Qdrant on first start. Statements about what a license allows cite retrieved CC passages. Statements about what this app lets you export cite the app's own export rules, which are labelled separately.
+4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks and embedded offline with Gemini. The precomputed vectors ship with the image and are loaded into Qdrant on first start. The licence texts are nearly identical, so when a question names a licence, retrieval takes three passages from that licence's own deed and legal code and two from general guidance (FAQ, attribution guide); without this, a CC BY question retrieved three CC BY-NC passages out of five. Statements about what a license allows cite retrieved CC passages. Statements about what this app lets you export cite the app's own export rules, which are labelled separately.
 5. **Agent.** A LangGraph agent with four tools:
    - `recommend_music` (prediction; calls `/api/predict` over HTTP)
    - `search_license_knowledge` (retrieval)
@@ -53,7 +53,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 
 ## Tech stack
 
-Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-google-genai` · Gemini API (`gemini-3.5-flash`, `gemini-embedding-001`) · Qdrant · MongoDB · FFmpeg · React + Vite + TypeScript · Docker Compose
+Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-google-genai` · Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-001`) · Qdrant · MongoDB · FFmpeg · React + Vite + TypeScript · Docker Compose
 
 ---
 
@@ -64,16 +64,17 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 | M0 Environment | Toolchain; opensmile and Gemini capability checks; Docker | ✅ Done |
 | M1 Data & model | DEAM preparation, EDA, model comparison and tuning (notebook) | ✅ Done (the `/api/predict` example is added in M2) |
 | M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ✅ Done |
-| M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ⏳ Next |
-| M4 Frontend | Single Studio page with a license Q&A panel | ☐ |
+| M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ✅ Done |
+| M4 Frontend | Single Studio page with a license Q&A panel | ⏳ Next |
 | M5 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
 | M6 Evaluation & report | RAG and agent evaluation, report, demo video | ☐ |
 
 Verified so far:
 - opensmile 2.6.0 extracts 88 eGeMAPS features, with identical results across runs.
-- `gemini-3.5-flash` and `gemini-3.5-flash-lite` handle image input and tool calling, and `gemini-3.1-flash-lite` handles tool calling. All three sometimes return HTTP 503 (high demand). To reduce failures, the backend retries with backoff and then moves to the next model.
+- The default chat model is `gemini-3.5-flash-lite`: it handles image input, tool calling and structured output, answers in about 2 seconds, and has a larger free-tier quota. `gemini-3.5-flash` took 15–110 seconds per answer in testing and quickly hit the free-tier limit (HTTP 429), so it is only the last fallback. On 429 or 5xx errors, direct Gemini calls (image analysis, RAG answers) retry with backoff and then move to the next model. A failed agent run is repeated with the next model only if no action tool has succeeded yet (and never after hitting the step limit); once a video or saved record exists, the run is not repeated and the completed steps are reported.
 - `gemini-embedding-001` returns 3072-dimension vectors; the RAG index stores 768-dimension vectors (264 chunks from 14 Creative Commons pages). The free tier allows about 100 embedded texts per minute, so the index is built offline and only loaded at start-up.
-- A request for `gemini-3.5-flash` may be served by a newer model version (for example `gemini-3.6-flash`); the served version is recorded with each answer.
+- A request for a model may be served by a newer version (for example `gemini-3.5-flash` by `gemini-3.6-flash`); the served version is recorded with each answer.
+- Agent scenarios (`eval/agent_scenarios.py`): licence question only, soundtrack request (non-commercial), the same target for commercial use (BY-NC tracks excluded and explained), video export, and a request without an image. The script checks the tools used and their order, that every licence among the picks is backed by a cited lookup, the saved record and the video files; 15/15 runs passed (3 rounds). A full soundtrack request takes about 15–25 seconds.
 - Docker Engine 29.10 and Compose v5.8 run containers.
 
 Model results (DEAM, 1,744 clips; test set = about 20% of artist groups, never used for training, tuning or model selection; scale [-1, 1]):
@@ -134,7 +135,7 @@ docker compose -f docker-compose.dev.yml up -d
 cd backend; ..\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-Then open <http://localhost:8000/docs>. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`.
+Then open <http://localhost:8000/docs>. From the repository root, rebuild the catalog or the RAG index with `.\.venv\Scripts\python.exe ml\build_catalog.py` and `.\.venv\Scripts\python.exe rag\build_index.py` (the index build needs `GEMINI_API_KEY`). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the five agent scenarios against the live API and writes `eval/results/agent_scenarios.json`.
 
 A single-command Docker Compose deployment will be added in milestone M5.
 
@@ -143,8 +144,8 @@ A single-command Docker Compose deployment will be added in milestone M5.
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | — | Required. Gemini API key |
-| `GEMINI_MODEL` | `gemini-3.5-flash` | Chat, vision and tool-calling model |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite,gemini-3.1-flash-lite` | Tried in order when the main model stays overloaded (HTTP 503) after retries |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Chat, vision and tool-calling model |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-3.5-flash` | Tried in order when a model keeps failing (HTTP 429/5xx) after retries |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` | RAG embeddings |
 
 ---

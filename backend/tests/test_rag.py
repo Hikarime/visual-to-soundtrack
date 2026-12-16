@@ -22,7 +22,7 @@ def _fake_generate(answer_text, cited, insufficient=False):
 
 @pytest.fixture(autouse=True)
 def _retrieval(monkeypatch):
-    monkeypatch.setattr(rag, "retrieve", lambda q, k=rag.TOP_K: PASSAGES)
+    monkeypatch.setattr(rag, "retrieve", lambda q, k=rag.TOP_K, licenses=None: PASSAGES)
 
 
 def test_answer_cites_retrieved_passages(monkeypatch):
@@ -38,6 +38,13 @@ def test_invalid_reference_is_removed_from_text_and_citations(monkeypatch):
     out = rag.answer("question?")
     assert "[99]" not in out["answer"]
     assert [c["ref"] for c in out["citations"]] == [1]
+
+
+def test_grouped_references_are_parsed_and_filtered(monkeypatch):
+    monkeypatch.setattr(llm, "generate", _fake_generate("Credit is needed [1, 3]; see also [2, 99].", [1, 2, 3]))
+    out = rag.answer("question?")
+    assert out["answer"] == "Credit is needed [1, 3]; see also [2]."
+    assert [c["ref"] for c in out["citations"]] == [1, 2, 3] and out["insufficient_context"] is False
 
 
 def test_app_rules_reference_is_kept(monkeypatch):
@@ -91,3 +98,41 @@ def test_empty_model_output_raises_llm_unavailable(monkeypatch):
     monkeypatch.setattr(llm, "generate", lambda p, c: SimpleNamespace(parsed=None, model_version="stub"))
     with pytest.raises(llm.LLMUnavailable):
         rag.answer("question?")
+
+
+@pytest.mark.parametrize("text, codes", [
+    ("CC BY 4.0", {"CC-BY-4.0"}), ("CC-BY-NC-4.0", {"CC-BY-NC-4.0"}), ("Can I use CC BY-ND music?", {"CC-BY-ND-4.0"}),
+    ("CC BY-SA vs CC BY", {"CC-BY-SA-4.0", "CC-BY-4.0"}), ("a CC0 track", {"CC0-1.0"}), ("What is fair use?", set()),
+    ("CC BY-NC-SA 4.0", {"CC-BY-NC-4.0", "CC-BY-SA-4.0"}), ("CC BY-NC-ND", {"CC-BY-NC-4.0", "CC-BY-ND-4.0"}),
+])
+def test_detect_licenses(text, codes):
+    assert rag.detect_licenses(text) == codes
+
+
+def test_retrieve_filters_by_licence_but_keeps_general_documents(monkeypatch):
+    monkeypatch.undo()  # the real retrieve()
+    monkeypatch.setattr(rag, "_ready", True)
+    monkeypatch.setattr(rag, "collection_name", lambda: "x")
+    monkeypatch.setattr(llm, "embed", lambda texts, task_type=None: [[0.0] * 768])
+    filters = []
+    monkeypatch.setattr(rag, "_search", lambda vector, flt, limit: filters.append((flt, limit)) or [])
+    rag.retrieve("conditions?", licenses={"CC-BY-4.0"})
+    (own, k_own), (general, k_general) = filters
+    assert own.must[0].match.any == ["CC-BY-4.0"] and k_own == rag.OWN_DOCS_K
+    assert general.must[0].is_null.key == "license" and k_own + k_general == rag.TOP_K
+    filters.clear()
+    rag.retrieve("conditions?")
+    assert filters == [(None, rag.TOP_K)]
+
+
+def test_answer_reports_the_licence_it_searched(monkeypatch):
+    monkeypatch.setattr(llm, "generate", _fake_generate("Credit is needed [1].", [1]))
+    assert rag.answer("What does it require?", "CC-BY-NC-4.0")["licenses"] == ["CC-BY-NC-4.0"]
+    assert rag.answer("What does CC BY require?")["licenses"] == ["CC-BY-4.0"]
+    assert rag.answer("What does CC BY require?", "not-a-licence")["licenses"] == ["CC-BY-4.0"]
+
+
+def test_compound_licence_answer_is_marked_insufficient(monkeypatch):
+    monkeypatch.setattr(llm, "generate", _fake_generate("NC-SA needs credit [1].", [1]))
+    out = rag.answer("What does CC BY-NC-SA require?")
+    assert out["insufficient_context"] is True and out["licenses"] == ["CC-BY-NC-4.0", "CC-BY-SA-4.0"]

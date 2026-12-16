@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import predict, qa, tracks
+from app.api import agent, predict, projects, qa, tracks
 from app.services import catalog, db, emotion_model, rag
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -36,6 +36,8 @@ app = FastAPI(
 app.include_router(predict.router)
 app.include_router(tracks.router)
 app.include_router(qa.router)
+app.include_router(projects.router)
+app.include_router(agent.router)
 
 
 @app.get("/api/health", tags=["system"])
