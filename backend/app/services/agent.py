@@ -44,8 +44,9 @@ How to work:
   * Call create_video only when the user's message explicitly chooses one of the recommended tracks.
 - When recommending, explain each pick by comparing its predicted valence/arousal with the target, writing both
   predicted numbers with two decimals (for example: valence -0.34, arousal -0.48). Describe a
-  track's character only with its source_description (the publisher's own tags or description); if that
-  description clearly conflicts with the prediction, say so briefly.
+  track's character only with its source_description (the publisher's own tags or description). When the tags
+  clearly contradict the prediction (for example tagged Action or Intense but predicted calm, or Bright but
+  predicted sad), add one short clause saying so and suggest listening first.
 - State the conditions of every license among the picks, citing the exact citation numbers returned by
   search_license_knowledge for that license, e.g. [3]. Citation numbers are unique across the whole
   conversation, so copy them as given. If the search for a license returned no citations or
@@ -168,11 +169,12 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
             track = catalog.get(track_id)
             if track is None:
                 raise ValueError(f"unknown track_id {track_id}")
-            if track_id not in _recommended_ids(project, state):
-                raise ValueError("choose one of the tracks recommended for this project first")
+            # The licence is checked first, so a refusal for licence reasons says so.
             verdict = licensing.check(track["license"]["code"], project["use"])
             if not verdict["allowed"]:
                 raise ValueError(f"export refused: {verdict['reason']}")
+            if track_id not in _recommended_ids(project, state):
+                raise ValueError("choose one of the tracks recommended for this project first")
             s = get_settings()
             folder = s.media_dir / "projects" / project["_id"]
             duration = float(min(max(duration_seconds, media.MIN_SECONDS), media.MAX_SECONDS,
@@ -248,6 +250,14 @@ def project_context(project: dict | None) -> str:
         f"target emotion ({a.get('target_source')}): valence {a['target']['valence']}, "
         f"arousal {a['target']['arousal']}" if a.get("target") else "target emotion: unknown",
     ]
+    saved = (project.get("recommendation") or {}).get("recommendations", {}).get("recommendations", [])
+    if saved:
+        lines.append("saved recommendation from an earlier request (predicted by the emotion model):")
+        for r in saved:
+            tags = ", ".join(r.get("source_tags") or []) or r.get("description", "") or "none"
+            lines.append(f"- {r['title']} by {r['artist']} (track_id {r['track_id']}, {r['license']['code']}): "
+                         f"predicted valence {r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}, "
+                         f"distance to target {r['distance']:.2f}; publisher tags: {tags}")
     if project.get("video"):
         lines.append(f"existing video: {project['video']['title']}")
     return "\n".join(lines)
@@ -271,9 +281,49 @@ def _chat_model(model: str):
     return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
 
 
+def _keep_supported_citations(reply: str, state: dict) -> str:
+    """Remove citation markers that do not match a citation returned by a search in this run."""
+    valid = {c["ref"] for a in state.get("citations", []) for c in a["citations"]}
+
+    def keep(m: re.Match) -> str:
+        nums = [n for n in rag._numbers(m.group(1)) if n in valid]
+        return "[" + ", ".join(map(str, nums)) + "]" if nums else ""
+
+    text = rag.REF.sub(keep, rag.split_mixed_markers(reply))
+    return re.sub(r"\s+([.,;])", r"\1", re.sub(r"(?<=\S) {2,}", " ", text))
+
+
 def _result(reply: str, trace: list, state: dict, model: str) -> dict:
+    reply = _keep_supported_citations(reply, state)
     return {"reply": reply, "trace": trace, "recommendations": state.get("recommendations"),
             "license_answers": state.get("citations", []), "video": state.get("video"), "model": model}
+
+
+def _finish_reply(trace: list[dict], state: dict) -> str:
+    """The final reply when the model fails after an action succeeded (for example a rate limit while writing).
+
+    Built only from the tool results that already exist, without calling the model or any tool again, so it
+    cannot invent tracks, numbers or outcomes."""
+    lines = ["The model stopped before writing its answer. These steps completed: "
+             + ", ".join(t["tool"] for t in trace if t["ok"]) + "."]
+    recs = (state.get("recommendations") or {}).get("recommendations", [])
+    if recs:
+        lines.append("Recommended tracks (predicted by the emotion model):")
+        lines += [f"- {r['title']} by {r['artist']} ({r['license']['code']}): predicted valence "
+                  f"{r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}, distance to target "
+                  f"{r['distance']:.2f}" for r in recs]
+    for a in state.get("citations", []):
+        name = ", ".join(a["licenses"]) or "general"
+        if a["citations"] and not a["insufficient_context"]:
+            lines.append(f"Licence conditions ({name}): {a['answer']}")
+        else:
+            lines.append(f"Licence conditions ({name}): the documents did not confirm them; check the licence "
+                         "page before using the track.")
+    if any(t["ok"] and t["tool"] == "save_project" for t in trace):
+        lines.append("The recommendation was saved to the project.")
+    if state.get("video"):
+        lines.append(f"Video created with \"{state['video']['title']}\" ({state['video']['duration_s']:.0f} s).")
+    return "\n".join(lines)
 
 
 def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
@@ -303,6 +353,8 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
             log.warning("agent run with %s failed: %s", model, str(e)[:200])
             done = [t["tool"] for t in trace if t["ok"] and t["tool"] in ACTION_TOOLS]
             if done or isinstance(e, GraphRecursionError):
+                if done:
+                    return _result(_finish_reply(trace, state), trace, state, model)
                 reason = "it took too many steps" if isinstance(e, GraphRecursionError) else "the model failed"
                 note = f" Completed before stopping: {', '.join(done)}." if done else ""
                 return _result(f"The request could not be finished because {reason}.{note} Please try again.",

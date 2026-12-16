@@ -25,6 +25,13 @@ from app.services import licensing, llm
 log = logging.getLogger(__name__)
 TOP_K = 5
 REF = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")  # [1] or [1, 2]
+_MIXED = re.compile(r"\[((?:\d+|APP RULES)(?:\s*,\s*(?:\d+|APP RULES))+)\]")
+
+
+def split_mixed_markers(text: str) -> str:
+    """'[2, APP RULES]' -> '[2] [APP RULES]', so the numbers are parsed like any other citation."""
+    return _MIXED.sub(lambda m: " ".join(f"[{p.strip()}]" for p in m.group(1).split(","))
+                      if "APP RULES" in m.group(1) else m.group(0), text)
 
 
 def _numbers(group: str) -> list[int]:
@@ -162,23 +169,36 @@ def _search(vector: list[float], flt, limit: int) -> list[dict]:
 
 
 def retrieve(question: str, k: int = TOP_K, licenses: set[str] | None = None) -> list[dict]:
-    """Top-k passages. With licences named, the first OWN_DOCS_K come from those licences' own documents
-    and the rest from general documents, so another licence's near-identical text is never used."""
+    """Top-k passages. With licences named, each licence gets its own slots from its own deed and legal code
+    (all OWN_DOCS_K for one licence; with several, the slots are shared evenly so none is crowded out), and the
+    rest come from general documents, so another licence's near-identical text is never used."""
     if not _ready:
         ensure_index(attempts=1)  # loads the index if Qdrant came up after the API
     vector = llm.embed([question], task_type="RETRIEVAL_QUERY")[0]
     if not licenses:
         return _search(vector, None, k)
-    own = models.Filter(must=[models.FieldCondition(key="license", match=models.MatchAny(any=sorted(licenses)))])
+    codes = sorted(licenses)
+    per_licence = OWN_DOCS_K if len(codes) == 1 else max(1, (k - 1) // len(codes))
+    own: list[dict] = []
+    for code in codes:
+        flt = models.Filter(must=[models.FieldCondition(key="license", match=models.MatchAny(any=[code]))])
+        own += _search(vector, flt, per_licence)
     general = models.Filter(must=[models.IsNullCondition(is_null=models.PayloadField(key="license"))])
-    return _search(vector, own, OWN_DOCS_K) + _search(vector, general, k - OWN_DOCS_K)
+    return own + _search(vector, general, k - per_licence * len(codes))
+
+
+def licence_query(question: str, license_code: str | None = None) -> tuple[str, set[str]]:
+    """The licences a question is about (from license_code, else from the question) and the search query.
+    With a licence, its name is written into the query, so a vague question still targets it."""
+    licenses = (detect_licenses(license_code) if license_code else set()) or detect_licenses(question)
+    if licenses:
+        question = f"[{', '.join(LICENSE_NAMES[c] for c in sorted(licenses))}] {question}"
+    return question, licenses
 
 
 def answer(question: str, license_code: str | None = None) -> dict:
     """Answer from the CC documents. The licence is taken from license_code, else from the question."""
-    licenses = (detect_licenses(license_code) if license_code else set()) or detect_licenses(question)
-    if licenses:  # name the licence explicitly, so a vague question still targets it
-        question = f"[{', '.join(LICENSE_NAMES[c] for c in sorted(licenses))}] {question}"
+    question, licenses = licence_query(question, license_code)
     passages = retrieve(question, licenses=licenses or None)
     context = "\n\n".join(
         f"[{i}] {p['title']} — {p['section']}\n{p['text']}" for i, p in enumerate(passages, 1)
@@ -189,15 +209,20 @@ def answer(question: str, license_code: str | None = None) -> dict:
     )
     resp = llm.generate(prompt, config)
     parsed = resp.parsed
+    retries = 0
+    if isinstance(parsed, _Answer):
+        parsed.answer = split_mixed_markers(parsed.answer)
     if (isinstance(parsed, _Answer) and parsed.answer.strip() and not parsed.insufficient_context
             and not REF.search(parsed.answer)):
         # The model sometimes answers from the passages but forgets the [n] markers: ask once more,
         # keeping the first answer if the retry fails (it is then validated, and marked, as usual).
+        retries = 1  # counted when the retry is made, whether or not it succeeds
         try:
             retry = llm.generate(prompt + "\n\nREMINDER: mark every statement about a license with the number "
                                  "of the passage it comes from, such as [1].", config)
             if isinstance(retry.parsed, _Answer) and retry.parsed.answer.strip():
                 resp, parsed = retry, retry.parsed
+                parsed.answer = split_mixed_markers(parsed.answer)
         except llm.LLMUnavailable:
             pass
     if not isinstance(parsed, _Answer) or not parsed.answer.strip():
@@ -223,10 +248,11 @@ def answer(question: str, license_code: str | None = None) -> dict:
     return {
         "answer": text,
         "citations": [{"ref": r, "title": passages[r - 1]["title"], "section": passages[r - 1]["section"],
-                       "url": passages[r - 1]["url"]} for r in refs],
+                       "url": passages[r - 1]["url"], "license": passages[r - 1].get("license")} for r in refs],
         "insufficient_context": insufficient,
         "retrieved": [{"ref": i, "chunk_id": p["chunk_id"], "title": p["title"], "section": p["section"],
                        "score": p["score"]} for i, p in enumerate(passages, 1)],
         "model": resp.model_version,
         "licenses": sorted(licenses),
+        "citation_retries": retries,
     }

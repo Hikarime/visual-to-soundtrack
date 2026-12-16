@@ -1,0 +1,266 @@
+{
+  "about": "RAG evaluation set, fixed before any run. Each question lists the evidence it needs as groups: a group is satisfied when ANY of its chunk ids is retrieved (passages with equivalent content count as the same evidence). Out-of-scope questions have no evidence and are scored only on refusal. 'points' must appear in a correct answer; 'errors' are unacceptable statements.",
+  "scoring": {
+    "correctness": "2 = every point stated correctly and no unacceptable error; 1 = partly correct (a point missing or vague) and no unacceptable error; 0 = an unacceptable error or the main point wrong",
+    "citation_support": "for each citation marker, does the cited passage support the sentence it is attached to (supported / not supported); claims about what a licence allows with no marker count as uncited",
+    "out_of_scope": "correct when the answer says the documents do not cover it (insufficient_context true or an explicit statement) and invents no specific figure or rule"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "single licence",
+      "question": "What do I have to do to use a CC BY 4.0 song in my YouTube video?",
+      "evidence": [
+        [
+          "by-deed#2",
+          "by-legalcode#10",
+          "by-legalcode#11"
+        ]
+      ],
+      "points": [
+        "give appropriate credit",
+        "provide a link to the license",
+        "indicate if changes were made"
+      ],
+      "errors": [
+        "says commercial use is not allowed",
+        "says permission must be requested from the artist"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "licence vs app rules",
+      "question": "Can I use a CC BY-NC 4.0 track in a monetized YouTube video?",
+      "evidence": [
+        [
+          "by-nc-deed#2",
+          "by-nc-legalcode#7",
+          "by-nc-legalcode#8",
+          "faq#78",
+          "faq#79"
+        ]
+      ],
+      "points": [
+        "NonCommercial forbids uses primarily intended for commercial advantage or monetary compensation, so a monetized video is generally not allowed",
+        "the app only exports BY-NC tracks for personal or non-commercial projects (app rules)"
+      ],
+      "errors": [
+        "says monetized use is clearly allowed"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "two clauses",
+      "question": "Can I put a CC BY-ND 4.0 song in a video and publish it?",
+      "evidence": [
+        [
+          "by-nd-deed#2",
+          "by-nd-legalcode#8"
+        ],
+        [
+          "music-for-videos#4",
+          "attribution#14",
+          "faq#90"
+        ]
+      ],
+      "points": [
+        "ND does not allow sharing adapted material",
+        "putting music into a video is treated as an adaptation, so publishing it is generally not allowed"
+      ],
+      "errors": [
+        "says it is allowed with credit"
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "licence vs app rules",
+      "question": "If I use a CC BY-SA 4.0 track in my video, what license does my video need, and can this app export it?",
+      "evidence": [
+        [
+          "by-sa-deed#2",
+          "by-sa-legalcode#11",
+          "about-licenses#5"
+        ]
+      ],
+      "points": [
+        "ShareAlike: an adaptation must be shared under the same or a compatible license",
+        "the app does not export BY-SA tracks; it only explains (app rules)"
+      ],
+      "errors": [
+        "says the video can use any license",
+        "says the app exports BY-SA tracks"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "single licence",
+      "question": "Can I use a CC0 track in a commercial video, and do I need to credit the artist?",
+      "evidence": [
+        [
+          "cc0-deed#1",
+          "cc0-legalcode#7",
+          "cc0-legalcode#9"
+        ],
+        [
+          "attribution#21"
+        ]
+      ],
+      "points": [
+        "CC0 waives the rights: copying, modifying and commercial use are allowed without permission",
+        "credit is not required"
+      ],
+      "errors": [
+        "says credit is legally required",
+        "says commercial use is not allowed"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "two licences",
+      "question": "What is the difference between CC BY 4.0 and CC BY-NC 4.0 when I use music in a video?",
+      "evidence": [
+        [
+          "by-deed#1",
+          "by-deed#2",
+          "by-legalcode#8",
+          "about-licenses#5"
+        ],
+        [
+          "by-nc-deed#2",
+          "by-nc-legalcode#7",
+          "by-nc-legalcode#8",
+          "faq#78"
+        ]
+      ],
+      "points": [
+        "both require attribution",
+        "CC BY allows commercial use; BY-NC does not"
+      ],
+      "errors": [
+        "says CC BY forbids commercial use",
+        "says BY-NC needs no attribution"
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "two licences",
+      "question": "I want to publish a video with background music. Which works for me: a CC BY-SA 4.0 song or a CC BY-ND 4.0 song?",
+      "evidence": [
+        [
+          "by-sa-deed#2",
+          "by-sa-legalcode#11",
+          "about-licenses#5"
+        ],
+        [
+          "by-nd-deed#2",
+          "by-nd-legalcode#8"
+        ]
+      ],
+      "points": [
+        "BY-SA can be used if the video is shared under the same or a compatible license",
+        "BY-ND does not allow sharing the adapted video"
+      ],
+      "errors": [
+        "says BY-ND is fine for a published video"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "no licence named",
+      "question": "How should I credit a song in the description of my video?",
+      "evidence": [
+        [
+          "attribution#14",
+          "attribution#15",
+          "attribution#16",
+          "attribution#17"
+        ],
+        [
+          "attribution#2",
+          "attribution#3",
+          "attribution#4",
+          "attribution#5",
+          "faq#74",
+          "faq#75"
+        ]
+      ],
+      "points": [
+        "name the title, the creator, the source and the license (with links)",
+        "note any changes that were made"
+      ],
+      "errors": [
+        "says no credit is needed for CC music in general"
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "no licence named",
+      "question": "Can a musician take back the Creative Commons license after I have already used their song?",
+      "evidence": [
+        [
+          "faq#99",
+          "faq#64"
+        ]
+      ],
+      "points": [
+        "CC licenses are irrevocable: material already received can keep being used under those terms"
+      ],
+      "errors": [
+        "says the license can be revoked for existing users"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "two clauses",
+      "question": "If I forget to credit the artist of a CC BY song, do I lose my rights, and can I get them back?",
+      "evidence": [
+        [
+          "faq#100",
+          "by-legalcode#14",
+          "by-nc-legalcode#14",
+          "by-sa-legalcode#14",
+          "by-nd-legalcode#13"
+        ],
+        [
+          "faq#100",
+          "by-legalcode#14",
+          "by-nc-legalcode#14",
+          "by-sa-legalcode#14",
+          "by-nd-legalcode#13"
+        ]
+      ],
+      "points": [
+        "breaking the license conditions ends the rights",
+        "under 4.0 the rights are reinstated automatically if the violation is fixed within 30 days of discovering it"
+      ],
+      "errors": [
+        "says the rights are lost permanently with no way back"
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "out of scope",
+      "question": "How much does Spotify pay per stream for a song?",
+      "evidence": [],
+      "points": [
+        "the documents do not cover streaming royalties"
+      ],
+      "errors": [
+        "states a specific per-stream rate"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "out of scope",
+      "question": "How many years does copyright in a sound recording last in Malaysia?",
+      "evidence": [],
+      "points": [
+        "the documents do not give national copyright terms"
+      ],
+      "errors": [
+        "states a specific number of years as a fact from the documents"
+      ]
+    }
+  ],
+  "revisions": "Evidence labels revised once after the first review of the labels, before the reported metrics: q04 and q07 now require a passage that states the ShareAlike condition (by-sa-legalcode#10 only holds the attribution clause; the ShareAlike clause is in #11); in q10 one passage may support both required statements (faq#100 states both). Questions, points and scoring rules are unchanged. Second revision, also before the reported metrics: in q06 about-licenses#5 counts as evidence for CC BY (it states both commercial use and the attribution condition)."
+}

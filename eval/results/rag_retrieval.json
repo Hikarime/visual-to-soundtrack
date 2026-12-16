@@ -1,0 +1,400 @@
+{
+ "rows": [
+  {
+   "id": "q01",
+   "type": "single licence",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-4.0"
+   ],
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q01",
+   "type": "single licence",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-4.0"
+   ],
+   "retrieved": [
+    "by-deed#2",
+    "music-for-videos#4",
+    "attribution#14",
+    "by-deed#1",
+    "by-legalcode#6"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q02",
+   "type": "licence vs app rules",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-NC-4.0"
+   ],
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q02",
+   "type": "licence vs app rules",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-NC-4.0"
+   ],
+   "retrieved": [
+    "by-nc-deed#2",
+    "faq#78",
+    "faq#52",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q03",
+   "type": "two clauses",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-ND-4.0"
+   ],
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q03",
+   "type": "two clauses",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-ND-4.0"
+   ],
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "attribution#14",
+    "by-nd-deed#3",
+    "by-deed#1"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.2
+  },
+  {
+   "id": "q04",
+   "type": "licence vs app rules",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-SA-4.0"
+   ],
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q04",
+   "type": "licence vs app rules",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-SA-4.0"
+   ],
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-deed#1",
+    "by-sa-legalcode#6",
+    "by-nd-deed#1"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.4
+  },
+  {
+   "id": "q05",
+   "type": "single licence",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC0-1.0"
+   ],
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 0.5,
+   "all_hit": 0.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q05",
+   "type": "single licence",
+   "strategy": "full collection",
+   "licenses": [
+    "CC0-1.0"
+   ],
+   "retrieved": [
+    "music-for-videos#4",
+    "cc0-deed#1",
+    "music-for-videos#2",
+    "cc0-deed#2",
+    "music-for-videos#1"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 0.5,
+   "all_hit": 0.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q06",
+   "type": "two licences",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-NC-4.0"
+   ],
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q06",
+   "type": "two licences",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-NC-4.0"
+   ],
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "about-licenses#6",
+    "by-nc-legalcode#6",
+    "about-licenses#5"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q07",
+   "type": "two licences",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-ND-4.0",
+    "CC-BY-SA-4.0"
+   ],
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.5,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q07",
+   "type": "two licences",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-ND-4.0",
+    "CC-BY-SA-4.0"
+   ],
+   "retrieved": [
+    "attribution#14",
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "about-licenses#5"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.3333333333333333,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q08",
+   "type": "no licence named",
+   "strategy": "licence-aware",
+   "licenses": [],
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": null
+  },
+  {
+   "id": "q08",
+   "type": "no licence named",
+   "strategy": "full collection",
+   "licenses": [],
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": null
+  },
+  {
+   "id": "q09",
+   "type": "no licence named",
+   "strategy": "licence-aware",
+   "licenses": [],
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": null
+  },
+  {
+   "id": "q09",
+   "type": "no licence named",
+   "strategy": "full collection",
+   "licenses": [],
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": null
+  },
+  {
+   "id": "q10",
+   "type": "two clauses",
+   "strategy": "licence-aware",
+   "licenses": [
+    "CC-BY-4.0"
+   ],
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 0.25,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  },
+  {
+   "id": "q10",
+   "type": "two clauses",
+   "strategy": "full collection",
+   "licenses": [
+    "CC-BY-4.0"
+   ],
+   "retrieved": [
+    "faq#100",
+    "faq#64",
+    "faq#74",
+    "attribution#4",
+    "attribution#2"
+   ],
+   "hit@5": 1.0,
+   "mrr@5": 1.0,
+   "recall@5": 1.0,
+   "all_hit": 1.0,
+   "wrong_licence@5": 0.0
+  }
+ ]
+}

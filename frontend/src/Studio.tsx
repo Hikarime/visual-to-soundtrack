@@ -248,7 +248,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
       <section className="matches" aria-label="Emotion map and matches">
         <div className="map-col">
-          <h2>{analysis ? headlineFor(analysis.target) : 'Twenty-one licensed tracks, placed by the emotion model'}</h2>
+          <h2>{analysis ? headlineFor(analysis.target) : `${tracks.length || 'The'} licensed tracks, placed by the emotion model`}</h2>
           <p className="lede">Each dot is a catalog track, placed where the emotion model predicts it from the audio. The faint words are the mood vocabulary that both the image and your text are mapped through.</p>
           {dots.length > 0 ? (
             <EmotionMap moods={moods} dots={dots} ranked={ranked} selected={selected}

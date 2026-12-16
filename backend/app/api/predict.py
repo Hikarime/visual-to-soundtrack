@@ -17,8 +17,9 @@ log = logging.getLogger(__name__)
 async def predict(req: PredictRequest) -> PredictResponse:
     """Predict perceived **valence** (negative → positive) and **arousal** (calm → energetic).
 
-    Send either catalog `track_ids` (their 88 precomputed eGeMAPSv02 features are used) or one
-    `features` object with all 88 feature values by name. Values are clipped to [-1, 1]; the raw
+    Send either catalog `track_ids` (their precomputed features are used) or one `features` object with
+    every model feature by name: 88 eGeMAPSv02 functionals plus 768 MERT layer values
+    (`GET /api/model/info` lists the names). Values are clipped to [-1, 1]; the raw
     model output and DEAM's 1–9 scale are also returned.
     """
     if req.track_ids is not None:

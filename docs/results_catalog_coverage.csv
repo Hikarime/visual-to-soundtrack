@@ -1,0 +1,5 @@
+catalog,use,tracks,"nearest, negative / calm targets","nearest, negative / energetic targets","nearest, positive / calm targets","nearest, positive / energetic targets",different tracks in all top-5 lists
+21 tracks,non-commercial,21,0.106,0.621,0.495,0.423,19
+21 tracks,commercial,18,0.106,0.621,0.495,0.423,17
+37 tracks,non-commercial,37,0.106,0.609,0.488,0.3,31
+37 tracks,commercial,34,0.106,0.609,0.488,0.3,30

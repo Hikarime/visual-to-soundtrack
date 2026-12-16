@@ -6,13 +6,13 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class PredictRequest(BaseModel):
-    """Either catalog track IDs or one raw 88-feature vector (eGeMAPSv02 functionals by name)."""
+    """Either catalog track IDs or one raw feature vector (88 eGeMAPSv02 functionals + 768 MERT values, by name)."""
 
     model_config = {"json_schema_extra": {"examples": [{"track_ids": ["mac_winter_chimes", "sb_penumbra"]}]}}
 
     track_ids: list[str] | None = Field(default=None, max_length=200, examples=[["mac_winter_chimes"]])
     features: dict[str, float] | None = Field(
-        default=None, description="All 88 eGeMAPSv02 functional values keyed by feature name"
+        default=None, description="All model feature values keyed by feature name (see GET /api/model/info)"
     )
 
     @model_validator(mode="after")
@@ -50,6 +50,7 @@ class Citation(BaseModel):
     title: str
     section: str
     url: str
+    license: str | None = Field(default=None, description="The licence the passage belongs to; null for general documents")
 
 
 class QAResponse(BaseModel):

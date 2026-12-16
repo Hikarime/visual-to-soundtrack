@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from functools import lru_cache
 
 import joblib
@@ -58,6 +59,10 @@ def info() -> dict:
         "test_metrics": b["test_metrics"],
         "label_mapping": b["label_mapping"],
         "feature_extraction": b["feature_extraction"],
+        "trained_on": b.get("trained_on"),
         "n_features": len(b["feature_names"]),
+        # lets a client check that it sends the features in the model's order and set
+        "feature_names_sha256": hashlib.sha256("\n".join(b["feature_names"]).encode()).hexdigest(),
+        "feature_names": b["feature_names"],
         "sklearn_version": b["sklearn_version"],
     }

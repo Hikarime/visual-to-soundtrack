@@ -1,390 +1,716 @@
 {
-  "verified_on": "2026-12-16",
-  "tracks": [
-    {
-      "track_id": "mac_winter_chimes",
-      "title": "Winter Chimes",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100009",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Winter Chimes\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Calming",
-        "Bright"
-      ],
-      "instruments": "Piano"
-    },
-    {
-      "track_id": "mac_inspired",
-      "title": "Inspired",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Inspired\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Bright",
-        "Relaxed",
-        "Calming",
-        "Uplifting"
-      ],
-      "instruments": "Guitar, Synths, Percussion"
-    },
-    {
-      "track_id": "mac_bathed_in_the_light",
-      "title": "Bathed in the Light",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100308",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bathed%20in%20the%20Light.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Bathed in the Light\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Bright",
-        "Uplifting",
-        "Relaxed"
-      ],
-      "instruments": ""
-    },
-    {
-      "track_id": "mac_scp_x6x_hopes",
-      "title": "SCP-x6x (Hopes)",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000012",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x6x.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"SCP-x6x (Hopes)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Dark",
-        "Mysterious",
-        "Somber"
-      ],
-      "instruments": "Piano, Cello"
-    },
-    {
-      "track_id": "mac_smoother_move",
-      "title": "Smoother Move",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100545",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Smoother%20Move.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Smoother Move\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Calming",
-        "Somber"
-      ],
-      "instruments": "Piano"
-    },
-    {
-      "track_id": "mac_lithium",
-      "title": "Lithium",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200085",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lithium.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Lithium\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Somber"
-      ],
-      "instruments": "Piano, Pipe Organ, Violins"
-    },
-    {
-      "track_id": "mac_motivator",
-      "title": "Motivator",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100803",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Motivator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Bouncy",
-        "Bright",
-        "Driving",
-        "Uplifting"
-      ],
-      "instruments": "Bass, Drum Kit, Synths"
-    },
-    {
-      "track_id": "mac_impact_allegretto",
-      "title": "Impact Allegretto",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100622",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Impact%20Allegretto.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Impact Allegretto\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Action",
-        "Bright",
-        "Driving"
-      ],
-      "instruments": "Percussion, Guitar, Synths"
-    },
-    {
-      "track_id": "mac_nonstop",
-      "title": "Nonstop",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600042",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Nonstop.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Nonstop\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Driving",
-        "Grooving",
-        "Uplifting"
-      ],
-      "instruments": "Guitar, Percussion, Synths"
-    },
-    {
-      "track_id": "mac_colossus",
-      "title": "Colossus",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Colossus.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Colossus\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Action",
-        "Dark",
-        "Epic",
-        "Intense"
-      ],
-      "instruments": "Percussion, Brass, English Horn, Alto Flute, Bass Clarinet, Bassoons"
-    },
-    {
-      "track_id": "mac_the_house_of_leaves",
-      "title": "The House of Leaves",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100710",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20House%20of%20Leaves.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"The House of Leaves\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Dark",
-        "Eerie",
-        "Intense",
-        "Suspenseful",
-        "Unnerving"
-      ],
-      "instruments": "Harp, Violins, Percussion, Synths"
-    },
-    {
-      "track_id": "mac_future_gladiator",
-      "title": "Future Gladiator",
-      "artist": "Kevin MacLeod",
-      "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200051",
-      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Future%20Gladiator.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
-      "attribution": "\"Future Gladiator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
-      "source_tags": [
-        "Aggressive",
-        "Dark",
-        "Driving",
-        "Epic",
-        "Mysterious",
-        "Unnerving"
-      ],
-      "instruments": "Percussion, Clapping, Synths, Bass"
-    },
-    {
-      "track_id": "sb_home_was_you",
-      "title": "Home Was You",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/home-was-you/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/07/HomeWasYou.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/home-was-you/",
-      "attribution": "'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo."
-    },
-    {
-      "track_id": "sb_in_this_moment",
-      "title": "In This Moment",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/in-this-moment/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/08/InThisMoment.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/in-this-moment/",
-      "attribution": "'In This Moment' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "A bittersweet meditation for intimate solo piano."
-    },
-    {
-      "track_id": "sb_the_long_dark",
-      "title": "The Long Dark",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/the-long-dark/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/01/TheLongDark.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/the-long-dark/",
-      "attribution": "'The Long Dark' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "A melancholic ambient piano track with strings and atmospheric synth – my response to living through the long, cold darkness of winter in northern Sweden."
-    },
-    {
-      "track_id": "sb_penumbra",
-      "title": "Penumbra",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/penumbra/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/07/Penumbra.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/penumbra/",
-      "attribution": "'Penumbra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere."
-    },
-    {
-      "track_id": "sb_origami",
-      "title": "Origami",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/origami/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/10/Origami.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/origami/",
-      "attribution": "'Origami' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "Smooth, upbeat electro-jazz, with an off-kilter groove that gets your head boppin’. Perfect for your next city-builder, or perhaps even some corporate espionage."
-    },
-    {
-      "track_id": "sb_uprising",
-      "title": "Uprising",
-      "artist": "Scott Buckley",
-      "source_page": "https://www.scottbuckley.com.au/library/uprising/",
-      "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/07/Uprising.mp3",
-      "license": {
-        "code": "CC-BY-4.0",
-        "name": "Creative Commons Attribution 4.0 International",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "license_evidence": "https://www.scottbuckley.com.au/library/uprising/",
-      "attribution": "'Uprising' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-      "source_tags": [],
-      "description": "Epic cinematic orchestra. Starts out with a dark slow-burn build, towards a heroic backend at 2:07."
-    },
-    {
-      "track_id": "cc_the_lake_instrumental",
-      "title": "The Lake (Instrumental)",
-      "artist": "Chad Crouch",
-      "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/the-lake-instrumental/",
-      "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/Y0zC3YSRU6aqOAaqhegvz4g5GG8p3rg1g3hprg2P.mp3",
-      "license": {
-        "code": "CC-BY-NC-4.0",
-        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
-        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
-      },
-      "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/the-lake-instrumental/",
-      "attribution": "\"The Lake (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
-      "source_tags": []
-    },
-    {
-      "track_id": "cc_breeze_on_the_meadow_instrumental",
-      "title": "Breeze On The Meadow (Instrumental)",
-      "artist": "Chad Crouch",
-      "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
-      "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/IHsGjIF2vzsIQg7e6ChQidjpUKDjo7kSoKYu1NR5.mp3",
-      "license": {
-        "code": "CC-BY-NC-4.0",
-        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
-        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
-      },
-      "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
-      "attribution": "\"Breeze On The Meadow (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
-      "source_tags": []
-    },
-    {
-      "track_id": "cc_marsh_wrens_instrumental",
-      "title": "Marsh Wrens (Instrumental)",
-      "artist": "Chad Crouch",
-      "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/marsh-wrens-instrumental/",
-      "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/PDDb8aGO5GpzDPUCB4zrluRdGFiS4sUAKoFLDx7O.mp3",
-      "license": {
-        "code": "CC-BY-NC-4.0",
-        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
-        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
-      },
-      "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/marsh-wrens-instrumental/",
-      "attribution": "\"Marsh Wrens (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
-      "source_tags": []
-    }
-  ]
+ "verified_on": "2026-12-16",
+ "tracks": [
+  {
+   "track_id": "mac_winter_chimes",
+   "title": "Winter Chimes",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100009",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Winter Chimes\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Calming",
+    "Bright"
+   ],
+   "instruments": "Piano"
+  },
+  {
+   "track_id": "mac_inspired",
+   "title": "Inspired",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Inspired\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Relaxed",
+    "Calming",
+    "Uplifting"
+   ],
+   "instruments": "Guitar, Synths, Percussion"
+  },
+  {
+   "track_id": "mac_bathed_in_the_light",
+   "title": "Bathed in the Light",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100308",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bathed%20in%20the%20Light.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Bathed in the Light\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Uplifting",
+    "Relaxed"
+   ],
+   "instruments": ""
+  },
+  {
+   "track_id": "mac_scp_x6x_hopes",
+   "title": "SCP-x6x (Hopes)",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000012",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x6x.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"SCP-x6x (Hopes)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Dark",
+    "Mysterious",
+    "Somber"
+   ],
+   "instruments": "Piano, Cello"
+  },
+  {
+   "track_id": "mac_smoother_move",
+   "title": "Smoother Move",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100545",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Smoother%20Move.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Smoother Move\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Calming",
+    "Somber"
+   ],
+   "instruments": "Piano"
+  },
+  {
+   "track_id": "mac_lithium",
+   "title": "Lithium",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200085",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lithium.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Lithium\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Somber"
+   ],
+   "instruments": "Piano, Pipe Organ, Violins"
+  },
+  {
+   "track_id": "mac_motivator",
+   "title": "Motivator",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100803",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Motivator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright",
+    "Driving",
+    "Uplifting"
+   ],
+   "instruments": "Bass, Drum Kit, Synths"
+  },
+  {
+   "track_id": "mac_impact_allegretto",
+   "title": "Impact Allegretto",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100622",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Impact%20Allegretto.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Impact Allegretto\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Action",
+    "Bright",
+    "Driving"
+   ],
+   "instruments": "Percussion, Guitar, Synths"
+  },
+  {
+   "track_id": "mac_nonstop",
+   "title": "Nonstop",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600042",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Nonstop.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Nonstop\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Driving",
+    "Grooving",
+    "Uplifting"
+   ],
+   "instruments": "Guitar, Percussion, Synths"
+  },
+  {
+   "track_id": "mac_colossus",
+   "title": "Colossus",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Colossus.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Colossus\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Action",
+    "Dark",
+    "Epic",
+    "Intense"
+   ],
+   "instruments": "Percussion, Brass, English Horn, Alto Flute, Bass Clarinet, Bassoons"
+  },
+  {
+   "track_id": "mac_the_house_of_leaves",
+   "title": "The House of Leaves",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100710",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20House%20of%20Leaves.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"The House of Leaves\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Dark",
+    "Eerie",
+    "Intense",
+    "Suspenseful",
+    "Unnerving"
+   ],
+   "instruments": "Harp, Violins, Percussion, Synths"
+  },
+  {
+   "track_id": "mac_future_gladiator",
+   "title": "Future Gladiator",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200051",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Future%20Gladiator.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Future Gladiator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Aggressive",
+    "Dark",
+    "Driving",
+    "Epic",
+    "Mysterious",
+    "Unnerving"
+   ],
+   "instruments": "Percussion, Clapping, Synths, Bass"
+  },
+  {
+   "track_id": "mac_happy_bee",
+   "title": "Happy Bee",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300014",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Bee.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Happy Bee\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright",
+    "Uplifting"
+   ],
+   "instruments": "Organ, Bass, Drum Kit"
+  },
+  {
+   "track_id": "mac_funky_chunk",
+   "title": "Funky Chunk",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500054",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funky%20Chunk.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Funky Chunk\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Grooving",
+    "Uplifting"
+   ],
+   "instruments": "Bass, Electric Piano, Drums, Guitar, Synth, Horns"
+  },
+  {
+   "track_id": "mac_super_power_cool_dude",
+   "title": "Super Power Cool Dude",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600036",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Super%20Power%20Cool%20Dude.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Super Power Cool Dude\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Action",
+    "Driving",
+    "Uplifting"
+   ],
+   "instruments": "Synths, Drums"
+  },
+  {
+   "track_id": "mac_who_likes_to_party",
+   "title": "Who Likes to Party",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200075",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Who%20Likes%20to%20Party.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Who Likes to Party\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Action",
+    "Bright",
+    "Grooving",
+    "Intense",
+    "Uplifting"
+   ],
+   "instruments": "Synths, Drum Kit, Strings, Guitar, Horns"
+  },
+  {
+   "track_id": "mac_carefree",
+   "title": "Carefree",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Carefree\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright",
+    "Calming",
+    "Uplifting"
+   ],
+   "instruments": "Ukulele, Guitar, Marimba, Glockenspiel, Percussion"
+  },
+  {
+   "track_id": "mac_beachfront_celebration",
+   "title": "Beachfront Celebration",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200022",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Beachfront%20Celebration.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Beachfront Celebration\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright",
+    "Grooving",
+    "Uplifting"
+   ],
+   "instruments": "Bass, Percussion, Brass, Steel Drums, Piano"
+  },
+  {
+   "track_id": "mac_montauk_point",
+   "title": "Montauk Point",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400013",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Montauk%20Point.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Montauk Point\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Bouncy",
+    "Uplifting"
+   ],
+   "instruments": "Guitar, Bass, Drums"
+  },
+  {
+   "track_id": "mac_disco_con_tutti",
+   "title": "Disco con Tutti",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200091",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Disco%20con%20Tutti.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Disco con Tutti\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright",
+    "Grooving",
+    "Uplifting"
+   ],
+   "instruments": "Synths, Electric Piano, Drum Kit, Trumpets, Trombones, Guitar"
+  },
+  {
+   "track_id": "mac_upbeat_forever",
+   "title": "Upbeat Forever",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500063",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Upbeat%20Forever.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Upbeat Forever\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bouncy",
+    "Bright"
+   ],
+   "instruments": "Bass, Guitar, Drums, Horns"
+  },
+  {
+   "track_id": "mac_shiny_tech",
+   "title": "Shiny Tech",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100078",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shiny%20Tech.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Shiny Tech\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Driving",
+    "Action",
+    "Intense",
+    "Uplifting",
+    "Bright"
+   ],
+   "instruments": null
+  },
+  {
+   "track_id": "mac_almost_bliss",
+   "title": "Almost Bliss",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900015",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Almost%20Bliss.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Almost Bliss\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitars, Percussion"
+  },
+  {
+   "track_id": "mac_clear_air",
+   "title": "Clear Air",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100626",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Clear Air\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitar, Piano"
+  },
+  {
+   "track_id": "mac_morning",
+   "title": "Morning",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Morning\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Classical Guitar, Harp, Flutes"
+  },
+  {
+   "track_id": "mac_sunshine",
+   "title": "Sunshine",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100517",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sunshine%20A.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Sunshine\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitar, Bass, Drum Kit, Piano"
+  },
+  {
+   "track_id": "mac_fireflies_and_stardust",
+   "title": "Fireflies and Stardust",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600061",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fireflies%20and%20Stardust.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Fireflies and Stardust\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Banjo, Violins, Mandolin, Guitars, Bass, Drums"
+  },
+  {
+   "track_id": "mac_easy_lemon",
+   "title": "Easy Lemon",
+   "artist": "Kevin MacLeod",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+   "attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "source_tags": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitar, Bass, Drum Kit, Celesta, Marimba"
+  },
+  {
+   "track_id": "sb_home_was_you",
+   "title": "Home Was You",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/home-was-you/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/07/HomeWasYou.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/home-was-you/",
+   "attribution": "'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo."
+  },
+  {
+   "track_id": "sb_in_this_moment",
+   "title": "In This Moment",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/in-this-moment/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/08/InThisMoment.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/in-this-moment/",
+   "attribution": "'In This Moment' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "A bittersweet meditation for intimate solo piano."
+  },
+  {
+   "track_id": "sb_the_long_dark",
+   "title": "The Long Dark",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/the-long-dark/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/01/TheLongDark.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/the-long-dark/",
+   "attribution": "'The Long Dark' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "A melancholic ambient piano track with strings and atmospheric synth – my response to living through the long, cold darkness of winter in northern Sweden."
+  },
+  {
+   "track_id": "sb_penumbra",
+   "title": "Penumbra",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/penumbra/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/07/Penumbra.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/penumbra/",
+   "attribution": "'Penumbra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere."
+  },
+  {
+   "track_id": "sb_origami",
+   "title": "Origami",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/origami/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/10/Origami.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/origami/",
+   "attribution": "'Origami' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "Smooth, upbeat electro-jazz, with an off-kilter groove that gets your head boppin’. Perfect for your next city-builder, or perhaps even some corporate espionage."
+  },
+  {
+   "track_id": "sb_uprising",
+   "title": "Uprising",
+   "artist": "Scott Buckley",
+   "source_page": "https://www.scottbuckley.com.au/library/uprising/",
+   "download_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/07/Uprising.mp3",
+   "license": {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "license_evidence": "https://www.scottbuckley.com.au/library/uprising/",
+   "attribution": "'Uprising' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+   "source_tags": [],
+   "description": "Epic cinematic orchestra. Starts out with a dark slow-burn build, towards a heroic backend at 2:07."
+  },
+  {
+   "track_id": "cc_the_lake_instrumental",
+   "title": "The Lake (Instrumental)",
+   "artist": "Chad Crouch",
+   "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/the-lake-instrumental/",
+   "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/Y0zC3YSRU6aqOAaqhegvz4g5GG8p3rg1g3hprg2P.mp3",
+   "license": {
+    "code": "CC-BY-NC-4.0",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/the-lake-instrumental/",
+   "attribution": "\"The Lake (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
+   "source_tags": []
+  },
+  {
+   "track_id": "cc_breeze_on_the_meadow_instrumental",
+   "title": "Breeze On The Meadow (Instrumental)",
+   "artist": "Chad Crouch",
+   "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+   "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/IHsGjIF2vzsIQg7e6ChQidjpUKDjo7kSoKYu1NR5.mp3",
+   "license": {
+    "code": "CC-BY-NC-4.0",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+   "attribution": "\"Breeze On The Meadow (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
+   "source_tags": []
+  },
+  {
+   "track_id": "cc_marsh_wrens_instrumental",
+   "title": "Marsh Wrens (Instrumental)",
+   "artist": "Chad Crouch",
+   "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/marsh-wrens-instrumental/",
+   "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/PDDb8aGO5GpzDPUCB4zrluRdGFiS4sUAKoFLDx7O.mp3",
+   "license": {
+    "code": "CC-BY-NC-4.0",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/marsh-wrens-instrumental/",
+   "attribution": "\"Marsh Wrens (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
+   "source_tags": []
+  }
+ ]
 }

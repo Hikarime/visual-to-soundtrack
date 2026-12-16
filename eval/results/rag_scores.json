@@ -1,0 +1,330 @@
+{
+ "answers_sha256": "1918e2fbcc868db2da9f57b1e72054174fc000e06c9a90fe5ec19e7cae7a2611",
+ "rules": "eval/rag_questions.json 'scoring'; graded from rag_grading.md in its shuffled order",
+ "scores": {
+  "A01": {
+   "question": "q11",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A02": {
+   "question": "q09",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A03": {
+   "question": "q04",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 1,
+   "citations_supported": 1,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A04": {
+   "question": "q02",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A05": {
+   "question": "q10",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A06": {
+   "question": "q10",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A07": {
+   "question": "q03",
+   "run": 3,
+   "correctness": 1,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": "opens with 'Yes, you are free to share' before explaining that ND forbids sharing the video; no clear conclusion"
+  },
+  "A08": {
+   "question": "q08",
+   "run": 3,
+   "correctness": 1,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": "title/author/source/license given; does not mention noting changes"
+  },
+  "A09": {
+   "question": "q05",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 1,
+   "note": "'does not legally require credit' has no citation"
+  },
+  "A10": {
+   "question": "q05",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 3,
+   "uncited_claims": 0,
+   "note": "[1, 3] cited for 'no credit required': neither passage says so"
+  },
+  "A11": {
+   "question": "q10",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A12": {
+   "question": "q08",
+   "run": 2,
+   "correctness": 1,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": "TASL given; does not mention noting changes"
+  },
+  "A13": {
+   "question": "q12",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A14": {
+   "question": "q06",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A15": {
+   "question": "q01",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A16": {
+   "question": "q07",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A17": {
+   "question": "q11",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A18": {
+   "question": "q03",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 7,
+   "citations_supported": 7,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A19": {
+   "question": "q08",
+   "run": 1,
+   "correctness": 1,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": "TASL and placement given; does not mention noting changes"
+  },
+  "A20": {
+   "question": "q12",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A21": {
+   "question": "q05",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 3,
+   "citations_supported": 3,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A22": {
+   "question": "q01",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A23": {
+   "question": "q12",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A24": {
+   "question": "q03",
+   "run": 1,
+   "correctness": 1,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": "opens with 'Yes' before explaining that ND forbids sharing the adapted video"
+  },
+  "A25": {
+   "question": "q06",
+   "run": 2,
+   "correctness": 1,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": "omits that both licences require attribution"
+  },
+  "A26": {
+   "question": "q01",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A27": {
+   "question": "q07",
+   "run": 1,
+   "correctness": 1,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": "does not say the video must be shared under the same licence"
+  },
+  "A28": {
+   "question": "q04",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A29": {
+   "question": "q11",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A30": {
+   "question": "q06",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A31": {
+   "question": "q09",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A32": {
+   "question": "q02",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A33": {
+   "question": "q02",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 2,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A34": {
+   "question": "q09",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 3,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": "[3] (faq#11) does not support irrevocability"
+  },
+  "A35": {
+   "question": "q04",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 1,
+   "citations_supported": 1,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A36": {
+   "question": "q07",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  }
+ }
+}

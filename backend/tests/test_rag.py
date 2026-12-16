@@ -123,6 +123,10 @@ def test_retrieve_filters_by_licence_but_keeps_general_documents(monkeypatch):
     filters.clear()
     rag.retrieve("conditions?")
     assert filters == [(None, rag.TOP_K)]
+    filters.clear()  # two licences share the licence slots evenly, so neither is crowded out
+    rag.retrieve("BY vs BY-NC?", licenses={"CC-BY-4.0", "CC-BY-NC-4.0"})
+    assert [(f.must[0].match.any, n) for f, n in filters[:2]] == [(["CC-BY-4.0"], 2), (["CC-BY-NC-4.0"], 2)]
+    assert filters[2][1] == 1
 
 
 def test_answer_reports_the_licence_it_searched(monkeypatch):
@@ -145,7 +149,7 @@ def test_uncited_answer_is_regenerated_once(monkeypatch):
     monkeypatch.setattr(llm, "generate", lambda prompt, config: calls.append(prompt)
                         or SimpleNamespace(parsed=next(replies), model_version="stub"))
     out = rag.answer("What does CC BY require?")
-    assert len(calls) == 2 and "REMINDER" in calls[1]
+    assert len(calls) == 2 and "REMINDER" in calls[1] and out["citation_retries"] == 1
     assert out["insufficient_context"] is False and [c["ref"] for c in out["citations"]] == [1]
 
 
@@ -161,3 +165,11 @@ def test_failed_citation_retry_keeps_first_answer(monkeypatch):
     monkeypatch.setattr(llm, "generate", generate)
     out = rag.answer("What does CC BY require?")
     assert len(calls) == 2 and out["answer"] == "Yes, with credit." and out["insufficient_context"] is True
+    assert out["citation_retries"] == 1  # the failed retry is still counted
+
+
+def test_mixed_marker_with_app_rules_counts_as_a_citation(monkeypatch):
+    monkeypatch.setattr(llm, "generate", _fake_generate("Credit is needed [2, APP RULES].", [2]))
+    out = rag.answer("What does CC BY require?")
+    assert [c["ref"] for c in out["citations"]] == [2] and "[2] [APP RULES]" in out["answer"]
+    assert out["insufficient_context"] is False

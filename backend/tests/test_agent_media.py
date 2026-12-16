@@ -12,7 +12,7 @@ from langchain_core.messages import AIMessage
 from PIL import Image
 
 from app.config import get_settings
-from app.services import agent, catalog, db, emotion_model, media, mood, rag
+from app.services import agent, catalog, db, emotion_model, llm, media, mood, rag
 
 
 # ---- mood vocabulary ----------------------------------------------------------------------------
@@ -119,7 +119,7 @@ def test_prediction_tool_calls_the_predict_api_over_http(monkeypatch):
 
     monkeypatch.setattr(agent.httpx, "post", fake_post)
     out = agent.build_tools(None, [], {})[0].invoke({"target_valence": 0.3, "target_arousal": 0.3, "use": "personal"})
-    assert calls and calls[0][0].endswith("/api/predict") and len(calls[0][1]["track_ids"]) == 21
+    assert calls and calls[0][0].endswith("/api/predict") and len(calls[0][1]["track_ids"]) == len(catalog.tracks())
     assert len(out["recommendations"]) == 5
 
 
@@ -315,3 +315,90 @@ def test_create_video_refused_without_image_rights(fake_db):
                                                   predict_fn=_local_predict, image_rights=False)}
     out = tools["create_video"].invoke({"track_id": "mac_lithium", "duration_seconds": 10})
     assert "right to use this image" in out["error"]
+
+
+def test_agent_endpoint_reports_clear_error_when_every_model_fails(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    used = []
+
+    def factory(model):
+        used.append(model)
+        return _ScriptedModel(messages=iter([]))  # every model fails before any tool call
+
+    monkeypatch.setattr(agent, "_chat_model", factory)
+    with TestClient(app) as c:
+        r = c.post("/api/agent", json={"message": "Is CC0 public domain?"})
+    assert r.status_code == 502 and "every model" in r.json()["detail"]
+    assert used == get_settings().chat_models
+
+
+def test_project_context_lists_saved_recommendation():
+    recs = _tools({"_id": "p8", "use": "personal"}, [], {})["recommend_music"].invoke(
+        {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"})
+    saved = {"recommendations": {"recommendations": [catalog.public(catalog.get(r["track_id"])) | {
+        "predicted_valence": r["predicted_valence"], "predicted_arousal": r["predicted_arousal"],
+        "distance": r["distance"]} for r in recs["recommendations"]]}}
+    text = agent.project_context({"_id": "p8", "use": "personal", "analysis": {}, "recommendation": saved})
+    first = recs["recommendations"][0]
+    assert "saved recommendation" in text and first["title"] in text
+    assert f"arousal {first['predicted_arousal']:.2f}" in text
+
+
+def test_create_video_names_the_licence_when_track_is_not_allowed(fake_db):
+    tools = _tools({"_id": "p9", "use": "commercial"}, [], {})
+    nc = next(t for t in catalog.tracks().values() if t["license"]["code"] == "CC-BY-NC-4.0")
+    out = tools["create_video"].invoke({"track_id": nc["track_id"], "duration_seconds": 10})
+    assert "export refused" in out["error"] and fake_db.updates == []
+
+
+def test_reply_is_finished_from_existing_results_after_an_action(monkeypatch, fake_db):
+    """The model fails after save_project: the reply lists the real results; no model or tool runs again."""
+    monkeypatch.setattr(agent, "_http_predict", _local_predict)
+    monkeypatch.setattr(rag, "answer", _fake_rag)
+    recs = _tools(None, [], {})["recommend_music"].invoke({"target_valence": -0.4, "target_arousal": -0.5,
+                                                          "use": "personal"})["recommendations"]
+    ids = [r["track_id"] for r in recs]
+    script = [_call("recommend_music", {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"}, 1),
+              *[_call("search_license_knowledge", {"question": "conditions?", "license_code": c}, 10 + i)
+                for i, c in enumerate(sorted({catalog.get(t)["license"]["code"] for t in ids}))],
+              _call("save_project", {"summary": "s", "track_ids": ids}, 2)]
+    monkeypatch.setattr(agent, "_chat_model", lambda m: _ScriptedModel(messages=iter(list(script))))
+
+    def no_llm(*a, **k):
+        raise AssertionError("the fallback reply must not call the model")
+    monkeypatch.setattr(llm, "generate", no_llm)
+    out = agent.run("Recommend and save", {"_id": "p10", "use": "personal", "analysis": {}})
+    reply = out["reply"]
+    assert "saved" in reply and len(fake_db.updates) == 1  # saved once, not repeated
+    for r in recs:  # every listed track is a real recommendation, with its own predicted values
+        assert f"{r['title']} by {r['artist']}" in reply
+        assert f"valence {r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}" in reply
+    others = {t["title"] for t in catalog.tracks().values()} - {r["title"] for r in recs}
+    assert not any(f"- {t} by" in reply for t in others)
+
+
+def test_reply_keeps_only_citations_returned_by_searches():
+    state = {"citations": [{"citations": [{"ref": 2}, {"ref": 3}]}]}
+    text = agent._keep_supported_citations("Credit is required [2]. Commercial use is fine [1]. Both [1, 3].", state)
+    assert text == "Credit is required [2]. Commercial use is fine. Both [3]."
+    assert agent._keep_supported_citations("Not allowed for commercial use [1].", {}) == "Not allowed for commercial use."
+
+
+def test_mixed_citation_markers_keep_their_numbers():
+    """Real failure: '[2, APP RULES]' was not parsed, so the number was lost and later misattributed."""
+    state = {"citations": [{"citations": [{"ref": 2}]}]}
+    text = agent._keep_supported_citations("Credit is needed [2, APP RULES]. Other [1, APP RULES].", state)
+    assert text == "Credit is needed [2] [APP RULES]. Other [APP RULES]."
+
+
+def test_fallback_reply_does_not_state_unconfirmed_licence_conditions():
+    state = {"citations": [
+        {"licenses": ["CC-BY-4.0"], "answer": "Credit is required [1].", "citations": [{"ref": 1}],
+         "insufficient_context": False},
+        {"licenses": ["CC-BY-NC-4.0"], "answer": "Probably fine for ads.", "citations": [],
+         "insufficient_context": True}]}
+    trace = [{"tool": "save_project", "ok": True}]
+    reply = agent._finish_reply(trace, state)
+    assert "Credit is required [1]." in reply and "Probably fine for ads" not in reply
+    assert "did not confirm" in reply and "saved" in reply

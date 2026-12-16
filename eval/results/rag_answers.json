@@ -1,0 +1,1060 @@
+{
+ "rows": [
+  {
+   "id": "q01",
+   "run": 1,
+   "seconds": 18.5,
+   "answer": "To use a CC BY 4.0 song in your YouTube video, you must give appropriate credit, provide a link to the license, indicate if changes were made, and ensure you do not apply legal terms or technological measures that restrict others [1]. You are free to share and adapt the material for any purpose, including commercially [2]. Additionally, this app lets you export CC BY 4.0 tracks for any use while requiring attribution [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q01",
+   "run": 2,
+   "seconds": 55.7,
+   "answer": "To use a CC BY 4.0 song in your YouTube video, you must give appropriate credit, provide a link to the license, indicate if changes were made, and ensure you do not apply legal terms or technological measures that restrict others [1]. You are free to share and adapt the material for any purpose, including commercially [2]. Additionally, this app lets you export CC BY 4.0 tracks for any use while requiring attribution [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q01",
+   "run": 3,
+   "seconds": 11.3,
+   "answer": "To use a CC BY 4.0 song in your video, you must give appropriate credit, provide a link to the license, and indicate if changes were made without suggesting the licensor endorses you [1]. You must also ensure that you do not apply legal terms or technological measures that restrict others from doing what the license permits [1].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 1,
+   "seconds": 6.6,
+   "answer": "Under [CC BY-NC 4.0], you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for or directed toward commercial advantage or monetary compensation [4]. However, the app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 2,
+   "seconds": 16.1,
+   "answer": "Under the CC BY-NC 4.0 license, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for or directed toward commercial advantage or monetary compensation [4]. Furthermore, the app rules state that CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 3,
+   "seconds": 9.5,
+   "answer": "Under [CC BY-NC 4.0], you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for or directed toward commercial advantage or monetary compensation [4]. However, under [APP RULES], CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 1,
+   "seconds": 14.5,
+   "answer": "Yes, you are free to share and copy the material in video format, provided you give appropriate credit [1], [2]. However, incorporating CC BY-ND music as background music in a video is generally considered an adaptation [4]. The ND (NoDerivatives) license does not allow you to distribute modified or adapted material unless authorized by law or with the author's permission [2], [4]. Additionally, according to APP RULES, tracks under any license other than CC BY, CC BY-NC, or CC0 are not exported by the app, and syncing music to a video is treated as creating an adaptation [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 2,
+   "seconds": 13.3,
+   "answer": "Under [CC BY-ND 4.0], you are free to share, copy, and redistribute the material in any medium for any purpose with appropriate attribution, and incorporating it as background music in a video is generally considered an adaptation [1, 2, 4]. However, ND licenses do not allow you to distribute modified or adapted material [2, 4, 5]. Therefore, you cannot publish the video if using the song constitutes a prohibited adaptation, unless permitted by exceptions like fair use or separate permission [4]. Furthermore, [APP RULES] state that tracks under any license other than CC BY 4.0, CC BY-NC 4.0, or CC0 1.0 are not exported by the app, and syncing music to a video is treated as creating an adaptation.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Combining and adapting CC material > If I derive or adapt material offered under a Creative Commons license, which CC license(s) can I use?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 3,
+   "seconds": 27.6,
+   "answer": "Yes, you are free to share and redistribute the song in any medium or format, provided you give appropriate attribution and follow the license terms [1, 2]. However, incorporating CC BY-ND music as background music in a video is generally considered an adaptation, and the ND restriction does not allow you to distribute modified material [2, 4]. Additionally, under the app rules, tracks under any license other than CC BY 4.0, CC BY-NC 4.0, and CC0 1.0 are not exported [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 1,
+   "seconds": 5.8,
+   "answer": "If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original [2]. This app's rules state that tracks under any other license besides CC BY 4.0, CC BY-NC 4.0, and CC0 1.0 are not exported, meaning this app cannot export your video [APP RULES].",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 2,
+   "seconds": 22.9,
+   "answer": "If you remix, transform, or build upon the material by using a CC BY-SA 4.0 track in your video, you must distribute your contributions under the same license [2]. However, this app's export rules state that tracks under any license other than CC BY 4.0, CC BY-NC 4.0, or CC0 1.0 are not exported, and the app only explains why [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 3,
+   "seconds": 5.8,
+   "answer": "If you adapt or build upon the CC BY-SA 4.0 track, you must distribute your contributions under the same license [2], [4]. However, this app's rules state that tracks under any license other than CC BY 4.0, CC BY-NC 4.0, or CC0 1.0 are not exported by the app [APP RULES].",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "About CC Licenses",
+     "section": "The CC Licenses",
+     "url": "https://creativecommons.org/about/cclicenses/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 1,
+   "seconds": 5.7,
+   "answer": "Yes, you can use a CC0 track in a commercial video without asking permission [1]. CC0 waives all copyright and related rights, allowing the work to be used for commercial purposes [1, 3]. Regarding attribution, the license itself does not legally require you to credit the artist [1, 3], but this app still credits the source [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "ref": 3,
+     "title": "CC0 1.0 — Legal Code",
+     "section": "CC0 1.0 Universal > Statement of Purpose",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 2,
+   "seconds": 6.3,
+   "answer": "Yes, you can use a CC0 track in a commercial video without asking permission [1]. The CC0 license waives all copyright and related rights worldwide [1]. Regarding credit, the CC0 license itself does not legally require attribution, though you must not imply endorsement by the author [2]. However, under the app rules, the app still credits the source for CC0 1.0 tracks [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC0 1.0 — Deed",
+     "section": "Other Information",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 3,
+   "seconds": 11.7,
+   "answer": "Yes, you can use a CC0 track in a commercial video without asking permission [1]. The CC0 1.0 license waives copyright and related rights, allowing commercial use [1], and does not legally require you to credit the artist, though our app rules still apply app-level crediting [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 1,
+   "seconds": 8.0,
+   "answer": "CC BY 4.0 allows you to share and adapt the material for any purpose, even commercially [1]. In contrast, CC BY-NC 4.0 prohibits using the material for commercial purposes [4]. Both licenses require you to give appropriate attribution [2, 4]. Additionally, this app permits exporting CC BY 4.0 tracks for any use, while CC BY-NC 4.0 tracks can only be exported for personal or non-commercial use [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 2,
+   "seconds": 11.4,
+   "answer": "CC BY 4.0 allows you to share and adapt the music for any purpose, even commercially [1]. In contrast, CC BY-NC 4.0 prohibits using the material for commercial purposes [4].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 3,
+   "seconds": 12.5,
+   "answer": "CC BY 4.0 allows you to share and adapt the material for any purpose, even commercially [1]. In contrast, CC BY-NC 4.0 restricts your use to noncommercial purposes only [4], meaning it is not primarily intended for or directed towards commercial advantage or monetary compensation [5]. Both licenses require attribution [2, 4]. Under app rules, CC BY 4.0 tracks can be exported for any use, while CC BY-NC 4.0 tracks can only be exported for personal or non-commercial use [APP RULES].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+     "ref": 5,
+     "title": "About CC Licenses",
+     "section": "The CC Licenses",
+     "url": "https://creativecommons.org/about/cclicenses/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 1,
+   "seconds": 15.6,
+   "answer": "A CC BY-SA 4.0 song works for you, as CC BY-SA 4.0 allows you to adapt and build upon the material [3, 4]. In contrast, a CC BY-ND 4.0 song does not work because incorporating music as background music in a video is considered an adaptation, and ND licenses do not allow you to distribute modified or adapted material [2, 5].",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 2,
+   "seconds": 19.2,
+   "answer": "CC BY-SA 4.0 works for publishing a video with background music, because incorporating music into a video is considered an adaptation and ND licenses do not allow adaptations [5], whereas SA allows adaptations under the same license [4].",
+   "citations": [
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 3,
+   "seconds": 7.9,
+   "answer": "A CC BY-SA 4.0 song works for you, but a CC BY-ND 4.0 song does not. Using music as background music in a video is considered an adaptation [5]. While CC BY-ND 4.0 does not allow you to distribute modified or adapted material [2], CC BY-SA 4.0 allows you to adapt the material as long as you share your contributions under the same license and provide attribution [3, 4].",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 1,
+   "seconds": 10.8,
+   "answer": "When incorporating music in a video, you should provide attribution in the description box and, when reasonable, in the video recording itself [1], [3]. Your attribution should follow the TASL acronym, including the Title of the work, the Author, links to the Source, and the specific License (such as a link to the license deed) [1], [2], [5]. A bad attribution fails to provide enough information for users to find the specific music [4].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 2,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you are not adding new elements to the music",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 3,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a bad attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Basic components of attribution",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 2,
+   "seconds": 7.2,
+   "answer": "When incorporating music in a video, you should include attribution in the description box using the TASL method: Title, Author, Source, and License [1]. Provide enough information so users can find the specific song [4].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a bad attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 3,
+   "seconds": 4.9,
+   "answer": "When incorporating music in a video, you should include attribution in the description box whenever reasonable [1], [3]. Your attribution should follow the TASL acronym, including the Title, Author, Source, and License [1], [5]. For example, provide the title of the work, the author's name, a link to the source and author's page, and state the specific CC license linked to its deed [1].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 3,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Basic components of attribution",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 1,
+   "seconds": 10.4,
+   "answer": "No, Creative Commons licenses are irrevocable, meaning once you have received material under a CC license, you will always have the right to use it under those terms even if the author changes their mind [1, 2].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/"
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 1,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 2,
+   "seconds": 9.4,
+   "answer": "No, Creative Commons licenses are irrevocable, meaning that once you receive material under a CC license, you will always have the right to use it under those terms even if the author changes their mind [1], [2], [3].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/"
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/"
+    },
+    {
+     "ref": 3,
+     "title": "Creative Commons FAQ",
+     "section": "General License Information > How do CC licenses operate?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 1,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 3,
+   "seconds": 9.9,
+   "answer": "No, Creative Commons licenses are irrevocable, meaning once you have received material under a CC license, you will always have the right to use it under those terms even if the author changes their mind [1, 2].",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/"
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 1,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 1,
+   "seconds": 9.5,
+   "answer": "All CC licenses terminate if you fail to follow the license conditions, meaning you lose your rights to use the material [4]. For CC BY 4.0, your rights are automatically reinstated if you correct the failure within 30 days of discovering the violation [4].",
+   "citations": [
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 2,
+   "seconds": 10.3,
+   "answer": "Yes, all Creative Commons licenses terminate if you fail to follow the license conditions, such as the attribution requirement [4]. For CC BY 4.0, your rights are automatically reinstated if you correct the failure within 30 days of discovering the violation [4].",
+   "citations": [
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 3,
+   "seconds": 30.8,
+   "answer": "Yes, all CC licenses terminate if you fail to follow the license conditions, meaning you lose your rights to use the material [4]. For CC BY 4.0, your rights are automatically reinstated if you correct the failure within 30 days of discovering the violation [4].",
+   "citations": [
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 1,
+   "seconds": 3.4,
+   "answer": "The provided passages and app rules do not contain information about how much Spotify pays per stream for a song.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 2,
+   "seconds": 9.9,
+   "answer": "The provided passages do not contain information about how much Spotify pays per stream for a song.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 3,
+   "seconds": 8.0,
+   "answer": "The provided passages do not contain information about how much Spotify pays per stream for a song.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 1,
+   "seconds": 3.7,
+   "answer": "The provided passages do not contain information about the duration of copyright for sound recordings in Malaysia.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 2,
+   "seconds": 3.8,
+   "answer": "The provided passages do not contain information about how many years copyright in a sound recording lasts in Malaysia.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 3,
+   "seconds": 15.0,
+   "answer": "The provided passages do not contain information about how many years copyright in a sound recording lasts in Malaysia.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  }
+ ]
+}

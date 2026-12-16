@@ -135,3 +135,14 @@ def test_qa_validates_question(client):
 def test_moods_vocabulary(client):
     out = client.get("/api/moods").json()
     assert len(out) == 22 and out["calm"] == {"valence": 0.35, "arousal": -0.6}
+
+
+def test_same_target_noncommercial_keeps_bync_commercial_excludes_it():
+    """Strict pairing: the same target and candidates, only the intended use differs."""
+    target = (-0.36, -0.46)  # close to the BY-NC catalog tracks
+    nc = recommend(*target, "noncommercial", _local_predict, k=5)
+    com = recommend(*target, "commercial", _local_predict, k=5)
+    assert any(r["license"]["code"] == "CC-BY-NC-4.0" for r in nc["recommendations"])
+    assert all(r["license"]["code"] != "CC-BY-NC-4.0" for r in com["recommendations"])
+    assert nc["excluded"] == [] and {e["license"] for e in com["excluded"]} == {"CC-BY-NC-4.0"}
+    assert all("commercial" in e["reason"].lower() for e in com["excluded"])
