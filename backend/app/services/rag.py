@@ -11,6 +11,7 @@ import hashlib
 import json
 import logging
 import re
+import threading
 import time
 import uuid
 from functools import lru_cache
@@ -91,6 +92,27 @@ def _drop_old_collections(client: QdrantClient, current: str) -> None:
     for c in client.get_collections().collections:
         if c.name != current and old.fullmatch(c.name):
             client.delete_collection(c.name)
+
+
+def retry_index_in_background(interval_s: float = 10.0) -> threading.Thread:
+    """Keep trying to load the index after a failed start-up (Qdrant came up late), so the app becomes ready
+    without a restart. Stops on success, or on an index built for another embedding configuration."""
+    def run() -> None:
+        while True:
+            try:
+                ensure_index(attempts=1)
+                log.info("RAG index loaded after a delayed start")
+                return
+            except RAGUnavailable as e:
+                log.info("RAG index still not ready (%s); retrying in %.0fs", e, interval_s)
+            except IndexConfigError as e:
+                log.error("RAG index cannot be used: %s", e)
+                return
+            time.sleep(interval_s)
+
+    thread = threading.Thread(target=run, name="rag-index-retry", daemon=True)
+    thread.start()
+    return thread
 
 
 def ensure_index(attempts: int = 10, wait_s: float = 3.0) -> int:

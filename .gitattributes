@@ -1,0 +1,14 @@
+# Keep line endings stable across Windows and Linux builds.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+*.joblib binary
+*.npy binary
+*.pdf binary
+*.ipynb text eol=lf

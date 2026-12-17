@@ -68,7 +68,7 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-op
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ✅ Done |
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
 | M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation, chat-model selection | ✅ Done |
-| M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ⏳ Next |
+| M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ✅ Done (v1.0) |
 | M6.5 Extensions | Swap test, video styling and on-screen credits, second catalog expansion (calm-positive and tense gaps), target adjustment on the emotion map; optional: usability fixes, an image-emotion or external-transfer evaluation, multi-layer MERT | ☐ |
 | M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
@@ -104,12 +104,37 @@ catalog/     track sources and licenses (sources.json) and the built catalog wit
 rag/         Creative Commons pages, index builder and precomputed chunk embeddings
 backend/     FastAPI app, agent, tests
 frontend/    React app
-scripts/     environment check scripts
+scripts/     environment checks, catalog audio download, attribution list, release checks
 eval/        RAG and agent evaluation
 docs/        figures and result tables, planned extensions beyond the current scope
 ```
 
 The implementation plan is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
+
+---
+
+## Run with Docker
+
+Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, including Apple Silicon; Docker Engine on Linux). The images are public on Docker Hub for `linux/amd64` and `linux/arm64`:
+[`hikarime/visual-to-soundtrack-backend`](https://hub.docker.com/r/hikarime/visual-to-soundtrack-backend) (686 MB compressed; includes the catalog audio and FFmpeg) and
+[`hikarime/visual-to-soundtrack-frontend`](https://hub.docker.com/r/hikarime/visual-to-soundtrack-frontend).
+
+1. Put `docker-compose.yml` and `.env.example` in a folder (or clone this repository).
+2. Copy `.env.example` to `.env` and set the keys: `GEMINI_API_KEY` is required (RAG embeddings; a free key from <https://aistudio.google.com/apikey> works). `OPENROUTER_API_KEY` is recommended (default chat model `anthropic/claude-sonnet-5.5`, key from <https://openrouter.ai/keys>); without it the app uses the free Gemini Flash-Lite for chat.
+3. Start everything with one command:
+
+   ```powershell
+   docker compose up -d
+   ```
+
+4. Check that it is ready: `docker compose ps` shows all four services up and `backend` and `frontend` as healthy (about a minute on first start), and <http://localhost:8080/api/health> reports `"mongo": true` and `"rag_chunks": 245`.
+5. Open <http://localhost:8080> for the app and <http://localhost:8080/docs> for the API (prediction, question answering and agent endpoints, with runnable examples). The port is bound to this computer only.
+
+On first start the backend loads the precomputed licence-document vectors into Qdrant (no embedding calls), so it is ready in about a minute. Projects, uploaded images and videos persist in Docker volumes; `docker compose down` keeps them, `docker compose down -v` deletes them. The upload box shows which provider and model images are sent to (`/api/health`).
+
+To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison).
+
+To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend:v1.0 .` and `docker build -t hikarime/visual-to-soundtrack-frontend:v1.0 frontend` (Compose uses the `v1.0` tag; set `VTS_TAG` to use another).
 
 ---
 
@@ -159,7 +184,6 @@ npm --prefix frontend run dev
 
 Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the RAG index with `.\.venv\Scripts\python.exe rag\build_index.py` (needs `GEMINI_API_KEY`; the precomputed index is already in the repository). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the eight agent scenarios three times against the live API and writes `eval/results/agent_scenarios.json`; `.\.venv\Scripts\python.exe eval\rag_eval.py` runs the RAG evaluation (`--report` prints the summary). `.\.venv\Scripts\python.exe eval\model_screen.py <model> ...` runs the scenarios for other chat models through OpenRouter (`--repeat 3 --name model_compare` for three rounds).
 
-A single-command Docker Compose deployment will be added in milestone M6.
 
 ### Configuration
 
@@ -179,7 +203,7 @@ A single-command Docker Compose deployment will be added in milestone M6.
 ## Data and licensing
 
 - **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. It is not included in this repository or in the Docker images; download it from the official site.
-- **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits will be listed in `ATTRIBUTION.md`.
+- **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits are listed in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 - **Fonts**: Instrument Serif and Instrument Sans (SIL Open Font License 1.1), self-hosted through Fontsource.
 - **Creative Commons documents** (RAG): the license legal code is dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0.
 - License checks in this app are an aid only, **not legal advice**.

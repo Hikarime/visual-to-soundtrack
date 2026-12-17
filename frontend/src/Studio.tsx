@@ -312,7 +312,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
           <aside className="export" aria-label="Export the video">
             <h2 className="h3">Export the video</h2>
             {selectedRec ? <>
-              <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>, credited at the end and in a text file.</p>
+              <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>, plus an attribution file with the credit to publish alongside it.</p>
               <label className="field">
                 <span>Length: {duration} seconds</span>
                 <input id="duration" type="range" min={5} max={45} step={5} value={duration} onChange={(e) => setDuration(Number(e.target.value))} />
@@ -490,7 +490,7 @@ function Caption({ track }: { track: Rec }) {
   return (
     <div className="caption">
       <span className="caption-title">{track.title}</span>
-      <span className="caption-meta">{track.artist}, {licenseLabel(track.license.code)}, credited at the end of the video</span>
+      <span className="caption-meta">{track.artist}, {licenseLabel(track.license.code)}, credit in the attribution file</span>
       <div className="player">
         <button type="button" className="play" aria-label={playing ? 'Pause preview' : 'Play preview'} onClick={toggle}>
           {playing

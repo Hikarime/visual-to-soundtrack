@@ -20,8 +20,9 @@ async def lifespan(app: FastAPI):
     catalog.tracks()
     try:
         rag.ensure_index()  # first start: load precomputed vectors into Qdrant
-    except rag.RAGUnavailable as e:  # Qdrant down: start anyway; /api/qa retries and returns 503
+    except rag.RAGUnavailable as e:  # Qdrant down: start anyway and keep loading the index in the background
         logging.getLogger(__name__).error("RAG index not ready: %s", e)
+        rag.retry_index_in_background()
     # rag.IndexConfigError (index built for another embedding model/dim) stops start-up on purpose
     yield
     await db.close()

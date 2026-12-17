@@ -1,0 +1,43 @@
+# Visual-to-Soundtrack: pulls the published images and starts the whole app with one command.
+#   copy .env.example to .env and fill in the keys, then:  docker compose up -d
+#   open http://localhost:8080 (app) or http://localhost:8080/docs (API); only this computer can reach it
+services:
+  frontend:
+    image: hikarime/visual-to-soundtrack-frontend:${VTS_TAG:-v1.0}
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: unless-stopped
+
+  backend:
+    image: hikarime/visual-to-soundtrack-backend:${VTS_TAG:-v1.0}
+    env_file: [.env]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      QDRANT_URL: http://qdrant:6333
+      API_BASE_URL: http://127.0.0.1:8000
+    volumes: [media:/app/media]
+    depends_on:
+      mongo: { condition: service_healthy }
+      qdrant: { condition: service_started }
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    volumes: [qdrant:/qdrant/storage]
+    restart: unless-stopped
+
+volumes:
+  media:
+  mongo:
+  qdrant:

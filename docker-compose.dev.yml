@@ -1,5 +1,5 @@
 # Development only: databases for running the backend locally (uvicorn on the host).
-# The submission docker-compose.yml (milestone M5) runs every component from published images.
+# docker-compose.yml runs every component from the published images.
 services:
   mongo:
     image: mongo:7

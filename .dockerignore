@@ -1,0 +1,10 @@
+# Backend image build context (repository root): send only what backend/Dockerfile copies.
+*
+!backend/requirements.txt
+!backend/app/
+!catalog/catalog.json
+!catalog/audio/
+!rag/index/
+**/__pycache__
+**/*.pyc
+**/*.part

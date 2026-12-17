@@ -173,3 +173,17 @@ def test_mixed_marker_with_app_rules_counts_as_a_citation(monkeypatch):
     out = rag.answer("What does CC BY require?")
     assert [c["ref"] for c in out["citations"]] == [2] and "[2] [APP RULES]" in out["answer"]
     assert out["insufficient_context"] is False
+
+
+def test_index_is_retried_in_the_background_until_it_loads(monkeypatch):
+    calls = []
+
+    def flaky(attempts=10, wait_s=3.0):
+        calls.append(attempts)
+        if len(calls) < 3:
+            raise rag.RAGUnavailable("Qdrant not available")
+        return 245
+
+    monkeypatch.setattr(rag, "ensure_index", flaky)
+    rag.retry_index_in_background(interval_s=0.01).join(timeout=5)
+    assert calls == [1, 1, 1]
