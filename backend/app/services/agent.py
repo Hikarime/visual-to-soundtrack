@@ -23,10 +23,11 @@ import httpx
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langgraph.errors import GraphRecursionError
 
 from app.config import get_settings
-from app.services import catalog, db, licensing, media, rag
+from app.services import catalog, db, licensing, llm, media, rag
 from app.services.recommend import recommend
 
 log = logging.getLogger(__name__)
@@ -278,6 +279,12 @@ def _text(message) -> str:
 
 def _chat_model(model: str):
     s = get_settings()
+    if s.llm_provider == "openrouter":
+        if not s.openrouter_api_key:
+            raise llm.LLMUnavailable("OPENROUTER_API_KEY is not set")
+        return ChatOpenAI(model=s.provider_model(model), api_key=s.openrouter_api_key,
+                          base_url=s.openrouter_base_url, temperature=0.2, max_retries=2,
+                          timeout=llm.OPENROUTER_TIMEOUT_S)
     return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
 
 

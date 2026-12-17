@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,6 +20,12 @@ class Settings(BaseSettings):
     gemini_fallback_models: str = "gemini-3.1-flash-lite,gemini-3.5-flash"
     gemini_embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
+
+    # Where chat requests go: "gemini" (native Gemini API, the default) or "openrouter" (the same Gemini models
+    # through OpenRouter's OpenAI-compatible API, billed per token). Embeddings always use the native Gemini API.
+    llm_provider: Literal["gemini", "openrouter"] = "gemini"
+    openrouter_api_key: str = ""
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "visual_to_soundtrack"
@@ -38,6 +45,12 @@ class Settings(BaseSettings):
     def chat_models(self) -> list[str]:
         fallbacks = [m.strip() for m in self.gemini_fallback_models.split(",") if m.strip()]
         return [self.gemini_model, *fallbacks]
+
+    def provider_model(self, model: str) -> str:
+        """The model id the chat provider expects: OpenRouter names Gemini models google/<name>."""
+        if self.llm_provider == "openrouter" and "/" not in model:
+            return f"google/{model}"
+        return model
 
 
 @lru_cache

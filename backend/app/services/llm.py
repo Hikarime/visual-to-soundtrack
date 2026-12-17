@@ -1,28 +1,57 @@
-"""Gemini API access with retry and model fallback.
+"""Gemini model access with retry and model fallback.
 
 Gemini models regularly return HTTP 503 ("high demand"). Each call tries the
 configured models in order; a model is retried twice with growing back-off
 before moving to the next one.
+
+Chat requests go to the native Gemini API, or, with LLM_PROVIDER=openrouter, to the
+same Gemini models through OpenRouter's OpenAI-compatible API. Callers get the same
+response attributes (text, parsed, model_version) either way. Embeddings always use
+the native Gemini API, so the RAG index does not depend on the chat provider.
 """
 
 from __future__ import annotations
 
+import base64
 import logging
+import re
 import time
+from dataclasses import dataclass
 from functools import lru_cache
+from typing import Any
 
+import openai
 from google import genai
 from google.genai import errors, types
+from pydantic import BaseModel, ValidationError
 
 from app.config import get_settings
 
 log = logging.getLogger(__name__)
 RETRIES_PER_MODEL = 2
 BACKOFF_SECONDS = (2, 5)
+OPENROUTER_TIMEOUT_S = 120
 
 
 class LLMUnavailable(RuntimeError):
-    """Raised when every configured Gemini model failed."""
+    """Raised when every configured model failed."""
+
+
+class EmptyReply(RuntimeError):
+    """A completion without usable content: retried (status 503), or, for a refusal, the next model is tried."""
+
+    def __init__(self, message: str, code: int = 503):
+        super().__init__(message)
+        self.code = code
+
+
+@dataclass
+class ChatResponse:
+    """The attributes callers read from a Gemini response, for answers that came through OpenRouter."""
+
+    text: str | None
+    parsed: Any
+    model_version: str | None
 
 
 @lru_cache
@@ -33,27 +62,135 @@ def client() -> genai.Client:
     return genai.Client(api_key=key)
 
 
+@lru_cache
+def openrouter_client() -> openai.OpenAI:
+    s = get_settings()
+    if not s.openrouter_api_key:
+        raise LLMUnavailable("OPENROUTER_API_KEY is not set")
+    # Retries are handled by _with_fallback, so the SDK's own retries are turned off.
+    return openai.OpenAI(api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
+                         max_retries=0, timeout=OPENROUTER_TIMEOUT_S)
+
+
+RETRYABLE = {408, 409, 429}
+
+
+def _status(e: Exception) -> int:
+    if isinstance(e, EmptyReply):
+        return e.code
+    if isinstance(e, errors.APIError):
+        return e.code or 0
+    if isinstance(e, openai.APIStatusError):
+        return e.status_code
+    if isinstance(e, openai.APIConnectionError):  # includes timeouts
+        return 503
+    return 0
+
+
 def _with_fallback(call, models: list[str]):
     last: Exception | None = None
     for model in models:
         for attempt in range(RETRIES_PER_MODEL + 1):
             try:
                 return call(model)
-            except errors.APIError as e:
+            except (errors.APIError, openai.APIError, EmptyReply) as e:
                 last = e
-                if not (e.code == 429 or 500 <= (e.code or 0) < 600):
+                code = _status(e)
+                if not (code in RETRYABLE or 500 <= code < 600):
                     break  # e.g. 400/404: this model cannot serve the request, try the next one
                 if attempt < RETRIES_PER_MODEL:
                     time.sleep(BACKOFF_SECONDS[attempt])
-        log.warning("Gemini model %s failed: %s", model, last)
-    raise LLMUnavailable(f"All Gemini models failed: {last}")
+        log.warning("model %s failed: %s", model, last)
+    raise LLMUnavailable(f"All models failed: {last}")
 
 
-def generate(contents, config: types.GenerateContentConfig | None = None) -> types.GenerateContentResponse:
+def _openai_messages(contents, config: types.GenerateContentConfig | None) -> list[dict]:
+    """Gemini-style contents (a string, or a list of strings and inline-data parts) as chat messages."""
+    messages: list[dict] = []
+    system = config.system_instruction if config else None
+    if system is not None:
+        if not isinstance(system, str):
+            raise TypeError("only a string system_instruction is supported for OpenRouter")
+        messages.append({"role": "system", "content": system})
+    content: list[dict] = []
+    for part in contents if isinstance(contents, list) else [contents]:
+        if isinstance(part, str):
+            content.append({"type": "text", "text": part})
+        elif isinstance(part, types.Part) and part.inline_data is not None:
+            data = base64.b64encode(part.inline_data.data).decode()
+            content.append({"type": "image_url",
+                            "image_url": {"url": f"data:{part.inline_data.mime_type};base64,{data}"}})
+        elif isinstance(part, types.Part) and part.text is not None:
+            content.append({"type": "text", "text": part.text})
+        else:
+            raise TypeError(f"unsupported content part for OpenRouter: {type(part).__name__}")
+    messages.append({"role": "user", "content": content})
+    return messages
+
+
+def _json_text(text: str) -> str:
+    """The JSON object in a reply, without a Markdown code fence around it."""
+    m = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.S | re.I)
+    return m.group(1) if m else text
+
+
+def strict_schema(schema: dict) -> dict:
+    """A Pydantic JSON schema in the form strict structured output requires: every object closes its
+    properties (additionalProperties false) and lists all of them as required. $defs, $ref, enums and
+    numeric limits are kept."""
+
+    def fix(node):
+        if isinstance(node, dict):
+            node = {k: fix(v) for k, v in node.items()}
+            if node.get("type") == "object" and "properties" in node:
+                node["additionalProperties"] = False
+                node["required"] = list(node["properties"])
+            return node
+        if isinstance(node, list):
+            return [fix(v) for v in node]
+        return node
+
+    return fix(schema)
+
+
+def _openrouter_generate(model: str, contents, config: types.GenerateContentConfig | None) -> ChatResponse:
+    kwargs: dict[str, Any] = {}
+    schema = config.response_schema if config else None
+    if config and config.temperature is not None:
+        kwargs["temperature"] = config.temperature
+    if isinstance(schema, type) and issubclass(schema, BaseModel):
+        kwargs["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": schema.__name__, "schema": strict_schema(schema.model_json_schema()), "strict": True}}
+        # Route only to providers that honour the requested output format.
+        kwargs["extra_body"] = {"provider": {"require_parameters": True}}
+    elif config and config.response_mime_type == "application/json":
+        kwargs["response_format"] = {"type": "json_object"}
+    resp = openrouter_client().chat.completions.create(
+        model=get_settings().provider_model(model), messages=_openai_messages(contents, config), **kwargs)
+    choice = resp.choices[0] if resp.choices else None
+    message = getattr(choice, "message", None)
+    if getattr(message, "refusal", None) or getattr(choice, "finish_reason", None) == "content_filter":
+        raise EmptyReply("the model refused or the reply was filtered", code=400)
+    text = message.content if message is not None else None
+    if not text or not text.strip():
+        raise EmptyReply("the model returned no content")
+    parsed = None
+    if isinstance(schema, type) and issubclass(schema, BaseModel):
+        try:
+            parsed = schema.model_validate_json(_json_text(text))
+        except ValidationError as e:
+            log.warning("model %s returned JSON that does not match %s: %s", model, schema.__name__, str(e)[:200])
+    return ChatResponse(text=text, parsed=parsed, model_version=resp.model)
+
+
+def generate(contents, config: types.GenerateContentConfig | None = None):
     """generate_content with retry + fallback. The served model is in response.model_version."""
+    settings = get_settings()
+    if settings.llm_provider == "openrouter":
+        return _with_fallback(lambda m: _openrouter_generate(m, contents, config), settings.chat_models)
     return _with_fallback(
         lambda m: client().models.generate_content(model=m, contents=contents, config=config),
-        get_settings().chat_models,
+        settings.chat_models,
     )
 
 

@@ -168,6 +168,8 @@ A single-command Docker Compose deployment will be added in milestone M6.
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Chat, vision and tool-calling model |
 | `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-3.5-flash` | Tried in order when a model keeps failing (HTTP 429/5xx) after retries |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` | RAG embeddings |
+| `LLM_PROVIDER` | `gemini` | `openrouter` sends chat, vision and tool calls to the same Gemini models through OpenRouter, billed per token on the OpenRouter account; embeddings stay on the Gemini API and its quota |
+| `OPENROUTER_API_KEY` | — | Needed only with `LLM_PROVIDER=openrouter` (<https://openrouter.ai/keys>) |
 
 ---
 
