@@ -69,6 +69,7 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-op
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
 | M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation, chat-model selection | ✅ Done |
 | M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ⏳ Next |
+| M6.5 Extensions | Swap test, video styling and on-screen credits, second catalog expansion (calm-positive and tense gaps), target adjustment on the emotion map; optional: usability fixes, an image-emotion or external-transfer evaluation, multi-layer MERT | ☐ |
 | M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
 Verified so far:
