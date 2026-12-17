@@ -15,11 +15,13 @@ from __future__ import annotations
 import base64
 import logging
 import re
+import threading
 import time
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
 
+import httpx
 import openai
 from google import genai
 from google.genai import errors, types
@@ -73,6 +75,30 @@ def openrouter_client() -> openai.OpenAI:
 
 
 RETRYABLE = {408, 409, 429}
+
+
+_catalogue: dict[str, frozenset[str]] | None = None
+_catalogue_lock = threading.Lock()
+
+
+def openrouter_supports(model_id: str, param: str) -> bool:
+    """Whether OpenRouter lists a request parameter (e.g. temperature) for a model. Read once from the public
+    model catalogue. When the catalogue cannot be read (tried again on the next call) or does not list the model,
+    the parameter is assumed supported."""
+    global _catalogue
+    with _catalogue_lock:
+        if _catalogue is None:
+            try:
+                resp = httpx.get(f"{get_settings().openrouter_base_url}/models", timeout=15)
+                resp.raise_for_status()
+                _catalogue = {m["id"]: frozenset(m.get("supported_parameters") or [])
+                              for m in resp.json()["data"]}
+            except (httpx.HTTPError, KeyError, TypeError, ValueError) as e:
+                log.warning("could not read the OpenRouter model catalogue: %s", e)
+                return True
+        catalogue = _catalogue
+    params = catalogue.get(model_id)
+    return params is None or param in params
 
 
 def _status(e: Exception) -> int:
@@ -155,8 +181,11 @@ def strict_schema(schema: dict) -> dict:
 
 def _openrouter_generate(model: str, contents, config: types.GenerateContentConfig | None) -> ChatResponse:
     kwargs: dict[str, Any] = {}
+    model_id = get_settings().provider_model(model)
     schema = config.response_schema if config else None
-    if config and config.temperature is not None:
+    # Some models (e.g. reasoning models) take no temperature; with require_parameters below, sending it
+    # anyway would leave no provider to serve the request.
+    if config and config.temperature is not None and openrouter_supports(model_id, "temperature"):
         kwargs["temperature"] = config.temperature
     if isinstance(schema, type) and issubclass(schema, BaseModel):
         kwargs["response_format"] = {"type": "json_schema", "json_schema": {
@@ -166,7 +195,7 @@ def _openrouter_generate(model: str, contents, config: types.GenerateContentConf
     elif config and config.response_mime_type == "application/json":
         kwargs["response_format"] = {"type": "json_object"}
     resp = openrouter_client().chat.completions.create(
-        model=get_settings().provider_model(model), messages=_openai_messages(contents, config), **kwargs)
+        model=model_id, messages=_openai_messages(contents, config), **kwargs)
     choice = resp.choices[0] if resp.choices else None
     message = getattr(choice, "message", None)
     if getattr(message, "refusal", None) or getattr(choice, "finish_reason", None) == "content_filter":
@@ -186,7 +215,7 @@ def _openrouter_generate(model: str, contents, config: types.GenerateContentConf
 def generate(contents, config: types.GenerateContentConfig | None = None):
     """generate_content with retry + fallback. The served model is in response.model_version."""
     settings = get_settings()
-    if settings.llm_provider == "openrouter":
+    if settings.provider == "openrouter":
         return _with_fallback(lambda m: _openrouter_generate(m, contents, config), settings.chat_models)
     return _with_fallback(
         lambda m: client().models.generate_content(model=m, contents=contents, config=config),

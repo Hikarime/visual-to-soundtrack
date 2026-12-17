@@ -11,7 +11,8 @@ from pydantic import BaseModel
 from app.config import Settings
 from app.services import agent, image_analysis, llm, rag
 
-PROVIDER_ENV = ("LLM_PROVIDER", "GEMINI_MODEL", "GEMINI_FALLBACK_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_BASE_URL")
+PROVIDER_ENV = ("LLM_PROVIDER", "GEMINI_MODEL", "GEMINI_FALLBACK_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_BASE_URL",
+                "OPENROUTER_MODEL", "OPENROUTER_FALLBACK_MODELS")
 
 
 @pytest.fixture(autouse=True)
@@ -19,6 +20,7 @@ def _no_provider_env(monkeypatch):
     """Settings also read process environment variables: keep the tests independent of the shell."""
     for name in PROVIDER_ENV:
         monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(llm, "_catalogue", {})  # no network: unlisted models accept every parameter
 
 
 class Pick(BaseModel):
@@ -27,7 +29,9 @@ class Pick(BaseModel):
 
 
 def _settings(**kw) -> Settings:
-    values = {"llm_provider": "openrouter", "openrouter_api_key": "test-key", "gemini_api_key": "", **kw}
+    values = {"llm_provider": "openrouter", "openrouter_api_key": "test-key", "gemini_api_key": "",
+              "openrouter_model": "gemini-3.5-flash-lite",
+              "openrouter_fallback_models": "gemini-3.1-flash-lite,gemini-3.5-flash", **kw}
     return Settings(_env_file=None, **values)
 
 
@@ -106,20 +110,20 @@ def test_schemas_sent_in_strict_mode_close_every_object():
 
 
 def test_empty_completions_are_retried_then_fall_back(monkeypatch):
-    calls = _use_openrouter(monkeypatch, [None, "", "  ", "ok"], gemini_fallback_models="gemini-3.5-flash")
+    calls = _use_openrouter(monkeypatch, [None, "", "  ", "ok"], openrouter_fallback_models="gemini-3.5-flash")
     assert llm.generate("Hi.").text == "ok"
     assert [c["model"] for c in calls.calls] == ["google/gemini-3.5-flash-lite"] * 3 + ["google/gemini-3.5-flash"]
 
 
 def test_a_refusal_moves_to_the_next_model_without_retrying(monkeypatch):
     calls = _use_openrouter(monkeypatch, [SimpleNamespace(content=None, refusal="no"), "ok"],
-                            gemini_fallback_models="gemini-3.5-flash")
+                            openrouter_fallback_models="gemini-3.5-flash")
     assert llm.generate("Hi.").text == "ok"
     assert [c["model"] for c in calls.calls] == ["google/gemini-3.5-flash-lite", "google/gemini-3.5-flash"]
 
 
 def test_a_filtered_reply_moves_to_the_next_model_without_retrying(monkeypatch):
-    calls = _use_openrouter(monkeypatch, ["ok"], gemini_fallback_models="gemini-3.5-flash")
+    calls = _use_openrouter(monkeypatch, ["ok"], openrouter_fallback_models="gemini-3.5-flash")
     create = calls.create
 
     def filtered_first(**kw):
@@ -142,14 +146,14 @@ def test_request_timeout_status_is_retried(monkeypatch):
 
 def test_rate_limit_is_retried_then_falls_back_to_the_next_model(monkeypatch):
     calls = _use_openrouter(monkeypatch, [_error(openai.RateLimitError, 429)] * 3 + ["ok"],
-                            gemini_fallback_models="gemini-3.5-flash")
+                            openrouter_fallback_models="gemini-3.5-flash")
     assert llm.generate("Hi.").text == "ok"
     assert [c["model"] for c in calls.calls] == ["google/gemini-3.5-flash-lite"] * 3 + ["google/gemini-3.5-flash"]
 
 
 def test_payment_error_moves_on_without_retrying_and_reports_the_failure(monkeypatch):
     calls = _use_openrouter(monkeypatch, [_error(openai.APIStatusError, 402)] * 2,
-                            gemini_fallback_models="gemini-3.5-flash")
+                            openrouter_fallback_models="gemini-3.5-flash")
     with pytest.raises(llm.LLMUnavailable):
         llm.generate("Hi.")
     assert len(calls.calls) == 2
@@ -168,3 +172,43 @@ def test_agent_reports_a_missing_openrouter_key(monkeypatch):
     monkeypatch.setattr(agent, "get_settings", lambda: _settings(openrouter_api_key=""))
     with pytest.raises(llm.LLMUnavailable):
         agent._chat_model("gemini-3.5-flash-lite")
+
+
+def test_temperature_is_left_out_for_models_that_do_not_take_it(monkeypatch):
+    calls = _use_openrouter(monkeypatch, ['{"word": "calm", "weight": 0.8}', '{"word": "calm", "weight": 0.8}'],
+                            openrouter_model="anthropic/claude-haiku-5.5")
+    monkeypatch.setattr(llm, "_catalogue", {"anthropic/claude-haiku-5.5": frozenset({"tools", "response_format"}),
+                                            "google/gemini-3.8-flash": frozenset({"temperature"})})
+    config = types.GenerateContentConfig(response_mime_type="application/json", response_schema=Pick, temperature=0.2)
+    assert llm.generate("pick a word", config).parsed == Pick(word="calm", weight=0.8)
+    assert "temperature" not in calls.calls[0]
+    monkeypatch.setattr(llm, "get_settings", lambda: _settings(openrouter_model="gemini-3.8-flash"))
+    llm.generate("pick a word", config)
+    assert calls.calls[1]["temperature"] == 0.2
+
+
+def test_unreadable_catalogue_keeps_the_temperature(monkeypatch):
+    monkeypatch.setattr(llm, "_catalogue", None)
+    monkeypatch.setattr(llm, "get_settings", lambda: _settings())
+
+    def offline(*a, **kw):
+        raise httpx.ConnectError("offline")
+
+    monkeypatch.setattr(llm.httpx, "get", offline)
+    assert llm.openrouter_supports("anthropic/claude-haiku-5.5", "temperature")
+    assert llm._catalogue is None  # a failed read is tried again next time
+
+
+def test_agent_model_without_temperature_support(monkeypatch):
+    monkeypatch.setattr(agent, "get_settings", lambda: _settings())
+    monkeypatch.setattr(llm, "_catalogue", {"openai/gpt-6-luna": frozenset({"tools"})})
+    assert agent._chat_model("openai/gpt-6-luna").temperature is None
+    assert agent._chat_model("gemini-3.5-flash-lite").temperature == 0.2
+
+
+def test_auto_provider_follows_the_openrouter_key():
+    assert Settings(_env_file=None, openrouter_api_key="k").provider == "openrouter"
+    assert Settings(_env_file=None, openrouter_api_key="k").chat_models[0] == "anthropic/claude-sonnet-5.5"
+    free = Settings(_env_file=None)
+    assert free.provider == "gemini" and free.chat_models[0] == "gemini-3.5-flash-lite"
+    assert Settings(_env_file=None, llm_provider="gemini", openrouter_api_key="k").provider == "gemini"

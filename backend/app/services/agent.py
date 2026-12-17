@@ -28,7 +28,7 @@ from langgraph.errors import GraphRecursionError
 
 from app.config import get_settings
 from app.services import catalog, db, licensing, llm, media, rag
-from app.services.recommend import recommend
+from app.services.recommend import compare_to_target, recommend
 
 log = logging.getLogger(__name__)
 ACTION_TOOLS = {"create_video", "save_project"}
@@ -44,7 +44,11 @@ How to work:
     Then call save_project with a short summary and the recommended track ids.
   * Call create_video only when the user's message explicitly chooses one of the recommended tracks.
 - When recommending, explain each pick by comparing its predicted valence/arousal with the target, writing both
-  predicted numbers with two decimals (for example: valence -0.34, arousal -0.48). Describe a
+  predicted numbers with two decimals (for example: valence -0.34, arousal -0.48). Each pick's vs_target states
+  in which direction and by how much it differs from the target; base every comparison on it instead of
+  working the direction out yourself. Picks are ranked by overall distance to the target (rank 1 is the closest
+  overall): call a track the closest or best match overall only if it has rank 1, and for one dimension say so
+  explicitly (for example "closest on arousal"). Describe a
   track's character only with its source_description (the publisher's own tags or description). When the tags
   clearly contradict the prediction (for example tagged Action or Intense but predicted calm, or Bright but
   predicted sad), add one short clause saying so and suggest listening first.
@@ -119,7 +123,8 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
             return {
                 "target": res["target"], "use": effective_use,
                 "recommendations": [{k: r[k] for k in ("track_id", "title", "artist", "predicted_valence",
-                                                      "predicted_arousal", "distance", "emotion_proximity")}
+                                                      "predicted_arousal", "distance", "emotion_proximity",
+                                                      "vs_target", "rank")}
                                     | {"license": r["license"]["code"],
                                        "source_description": ", ".join(r.get("source_tags") or [])
                                        or r.get("description", "")}
@@ -251,14 +256,25 @@ def project_context(project: dict | None) -> str:
         f"target emotion ({a.get('target_source')}): valence {a['target']['valence']}, "
         f"arousal {a['target']['arousal']}" if a.get("target") else "target emotion: unknown",
     ]
-    saved = (project.get("recommendation") or {}).get("recommendations", {}).get("recommendations", [])
+    saved_rec = (project.get("recommendation") or {}).get("recommendations", {})
+    saved = saved_rec.get("recommendations", [])
     if saved:
-        lines.append("saved recommendation from an earlier request (predicted by the emotion model):")
-        for r in saved:
+        # the target the recommendation was made for (older records: the project's analysed target)
+        target = saved_rec.get("target") or a.get("target")
+        made_for = (f"valence {target['valence']}, arousal {target['arousal']}" if target else "unknown")
+        lines.append("saved recommendation from an earlier request (predicted by the emotion model), "
+                     f"made for the target {made_for} and ranked by overall distance to it "
+                     "(rank 1 is the closest overall):")
+        for rank, r in enumerate(sorted(saved, key=lambda r: r["distance"]), 1):
             tags = ", ".join(r.get("source_tags") or []) or r.get("description", "") or "none"
-            lines.append(f"- {r['title']} by {r['artist']} (track_id {r['track_id']}, {r['license']['code']}): "
+            vs = r.get("vs_target") or (compare_to_target(r["predicted_valence"], r["predicted_arousal"],
+                                                          target["valence"], target["arousal"])
+                                        if target else "")
+            lines.append(f"- rank {rank}: {r['title']} by {r['artist']} (track_id {r['track_id']}, "
+                         f"{r['license']['code']}): "
                          f"predicted valence {r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}, "
-                         f"distance to target {r['distance']:.2f}; publisher tags: {tags}")
+                         f"distance to target {r['distance']:.2f}{f' ({vs})' if vs else ''}; "
+                         f"publisher tags: {tags}")
     if project.get("video"):
         lines.append(f"existing video: {project['video']['title']}")
     return "\n".join(lines)
@@ -279,11 +295,13 @@ def _text(message) -> str:
 
 def _chat_model(model: str):
     s = get_settings()
-    if s.llm_provider == "openrouter":
+    if s.provider == "openrouter":
         if not s.openrouter_api_key:
             raise llm.LLMUnavailable("OPENROUTER_API_KEY is not set")
-        return ChatOpenAI(model=s.provider_model(model), api_key=s.openrouter_api_key,
-                          base_url=s.openrouter_base_url, temperature=0.2, max_retries=2,
+        model_id = s.provider_model(model)
+        return ChatOpenAI(model=model_id, api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
+                          temperature=0.2 if llm.openrouter_supports(model_id, "temperature") else None,
+                          max_retries=2,
                           timeout=llm.OPENROUTER_TIMEOUT_S)
     return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
 
@@ -318,7 +336,7 @@ def _finish_reply(trace: list[dict], state: dict) -> str:
         lines.append("Recommended tracks (predicted by the emotion model):")
         lines += [f"- {r['title']} by {r['artist']} ({r['license']['code']}): predicted valence "
                   f"{r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}, distance to target "
-                  f"{r['distance']:.2f}" for r in recs]
+                  f"{r['distance']:.2f}" + (f" ({r['vs_target']})" if r.get("vs_target") else "") for r in recs]
     for a in state.get("citations", []):
         name = ", ".join(a["licenses"]) or "general"
         if a["citations"] and not a["insufficient_context"]:

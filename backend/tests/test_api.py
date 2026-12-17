@@ -146,3 +146,17 @@ def test_same_target_noncommercial_keeps_bync_commercial_excludes_it():
     assert all(r["license"]["code"] != "CC-BY-NC-4.0" for r in com["recommendations"])
     assert nc["excluded"] == [] and {e["license"] for e in com["excluded"]} == {"CC-BY-NC-4.0"}
     assert all("commercial" in e["reason"].lower() for e in com["excluded"])
+
+
+def test_health_names_where_images_and_questions_are_sent(client, monkeypatch):
+    import app.main as main
+    from app.config import Settings
+
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", openrouter_api_key="k",
+                                                              openrouter_model="anthropic/claude-sonnet-5.5"))
+    h = client.get("/api/health").json()
+    assert h["chat_provider"] == "OpenRouter" and h["chat_model"] == "anthropic/claude-sonnet-5.5"
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", openrouter_api_key="",
+                                                              gemini_model="gemini-3.5-flash-lite"))
+    h = client.get("/api/health").json()
+    assert h["chat_provider"] == "Gemini API" and h["chat_model"] == "gemini-3.5-flash-lite"

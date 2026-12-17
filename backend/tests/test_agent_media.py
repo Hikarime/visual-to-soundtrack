@@ -12,6 +12,7 @@ from langchain_core.messages import AIMessage
 from PIL import Image
 
 from app.config import get_settings
+from app.services.recommend import compare_to_target
 from app.services import agent, catalog, db, emotion_model, llm, media, mood, rag
 
 
@@ -262,6 +263,9 @@ def test_agent_loop_runs_prediction_then_answers(monkeypatch):
 
 
 def test_agent_falls_back_to_next_model_before_any_action(monkeypatch):
+    two_models = get_settings().model_copy(update={"llm_provider": "gemini", "gemini_model": "first",
+                                                   "gemini_fallback_models": "second"})
+    monkeypatch.setattr(agent, "get_settings", lambda: two_models)
     used = []
 
     def factory(model):
@@ -271,7 +275,7 @@ def test_agent_falls_back_to_next_model_before_any_action(monkeypatch):
 
     monkeypatch.setattr(agent, "_chat_model", factory)
     out = agent.run("What is CC0?", None)
-    assert len(used) == 2 and out["reply"] == "answer from the fallback model"
+    assert used == ["first", "second"] and out["reply"] == "answer from the fallback model"
 
 
 def test_agent_does_not_rerun_after_an_action_succeeded(monkeypatch, fake_db):
@@ -343,6 +347,18 @@ def test_project_context_lists_saved_recommendation():
     first = recs["recommendations"][0]
     assert "saved recommendation" in text and first["title"] in text
     assert f"arousal {first['predicted_arousal']:.2f}" in text
+    # saved before vs_target existed: the comparison is worked out from the stored target
+    project = {"_id": "p8", "use": "personal", "recommendation": saved,
+               "analysis": {"target": {"valence": -0.4, "arousal": -0.5}}}
+    assert "than the target; larger gap" in agent.project_context(project)
+    assert first["vs_target"] == compare_to_target(first["predicted_valence"], first["predicted_arousal"], -0.4, -0.5)
+
+
+def test_comparison_with_the_target_states_direction_and_larger_gap():
+    text = compare_to_target(-0.33, -0.34, -0.10, -0.50)
+    assert text == ("valence 0.23 lower (sadder), arousal 0.16 higher (more energetic) than the target; "
+                    "larger gap: valence")
+    assert compare_to_target(0.2, -0.5, 0.0, -0.5).startswith("valence 0.20 higher (happier), arousal on target")
 
 
 def test_create_video_names_the_licence_when_track_is_not_allowed(fake_db):
@@ -402,3 +418,25 @@ def test_fallback_reply_does_not_state_unconfirmed_licence_conditions():
     reply = agent._finish_reply(trace, state)
     assert "Credit is required [1]." in reply and "Probably fine for ads" not in reply
     assert "did not confirm" in reply and "saved" in reply
+
+
+def test_comparison_handles_exact_and_equal_gaps():
+    assert compare_to_target(0.1, -0.5, 0.1, -0.5) == "on target in valence and arousal"
+    assert compare_to_target(0.3, -0.3, 0.1, -0.5).endswith("larger gap: about equal")
+
+
+def test_picks_carry_their_overall_rank_and_context_uses_the_saved_target():
+    recs = _tools({"_id": "p10", "use": "personal"}, [], {})["recommend_music"].invoke(
+        {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"})["recommendations"]
+    assert [r["rank"] for r in recs] == [1, 2, 3, 4, 5]
+    assert recs == sorted(recs, key=lambda r: r["distance"])
+    first = recs[0]
+    saved = {"recommendations": {"target": {"valence": -0.4, "arousal": -0.5}, "recommendations": [
+        catalog.public(catalog.get(r["track_id"])) | {k: r[k] for k in ("predicted_valence", "predicted_arousal",
+                                                                         "distance")} for r in reversed(recs)]}}
+    # the project's analysed target changed later; the saved picks are still compared with their own target
+    text = agent.project_context({"_id": "p10", "use": "personal", "recommendation": saved,
+                                  "analysis": {"target": {"valence": 0.9, "arousal": 0.9}}})
+    line = next(l for l in text.splitlines() if l.startswith("- rank 1:"))
+    assert first["title"] in line
+    assert compare_to_target(first["predicted_valence"], first["predicted_arousal"], -0.4, -0.5) in line

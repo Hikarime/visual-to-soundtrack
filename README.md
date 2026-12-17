@@ -15,7 +15,7 @@ Course project for **SWE402 Data Mining**.
 │  frontend  │ ──────► │  backend (FastAPI)                           │
 │ React+nginx│         │   /api/predict  music-emotion model (joblib) │
 └────────────┘         │   /api/qa       RAG ───────────────► qdrant  │
-                       │   /api/agent    LangGraph agent ─► Gemini API│
+                       │   /api/agent    LangGraph agent ─► LLM API   │
                        │   /api/projects /api/tracks /api/moods       │
                        │   /api/health                                │
                        │   FFmpeg (image + music → MP4)               │
@@ -38,7 +38,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 ## How it works
 
 1. **Music emotion model (data mining core).** We train regression models on the DEAM dataset (1,744 45-second clips with human-rated static *valence* and *arousal*). Two kinds of features are compared: 88 hand-crafted openSMILE eGeMAPSv02 functionals, and a 768-value representation from MERT-v1-95M, a music model pretrained without labels (one layer, averaged over time). DEAM audio and catalog audio go through the same extraction functions, so training and inference use identical features. Data is split by artist; Dummy, Ridge, Random Forest and SVR regressors are tuned and compared with grouped cross-validation on the development set, which also chooses the feature set and MERT layer. The chosen setup (eGeMAPS + MERT; Ridge for valence, SVR for arousal) is retrained on all clips for the app.
-2. **Image → target emotion.** Gemini analyses the image and picks mood words from a fixed vocabulary. Each word has a preset valence/arousal coordinate, and their average is the target. A mood the user states explicitly overrides the image.
+2. **Image → target emotion.** The chat model analyses the image and picks mood words from a fixed vocabulary. Each word has a preset valence/arousal coordinate, and their average is the target. A mood the user states explicitly overrides the image.
 3. **Recommendation.** The catalog has 34 CC BY 4.0 tracks plus 3 CC BY-NC 4.0 tracks, chosen to cover calm and energetic, sad and happy music, each represented by a fixed 45-second excerpt. Tracks whose license does not allow the intended use (personal / non-commercial / commercial) are filtered out first, so BY-NC tracks are excluded for commercial use. The model then predicts valence and arousal for the remaining tracks, the predictions are clipped to [-1, 1], and tracks are ranked by Euclidean distance to the target.
 4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks and embedded offline with Gemini. The precomputed vectors ship with the image and are loaded into Qdrant on first start. The licence texts are nearly identical, so when a question names a licence, retrieval takes passages from that licence's own deed and legal code (three for one licence, two each for two licences) and the rest from general guidance (FAQ, attribution guide). The front matter that every legal code repeats is kept once, as general guidance, so it does not take a licence's own slots. Statements about what a license allows cite retrieved CC passages. Statements about what this app lets you export cite the app's own export rules, which are labelled separately.
 5. **Agent.** A LangGraph agent with four tools:
@@ -54,7 +54,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 
 ## Tech stack
 
-Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-google-genai` · Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-001`) · Qdrant · MongoDB · FFmpeg · React + Vite + TypeScript · Docker Compose
+Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-openai` / `langchain-google-genai` · LLM API: OpenRouter (`anthropic/claude-sonnet-5.5`) or the Gemini API (`gemini-3.5-flash-lite`) · Gemini embeddings (`gemini-embedding-001`) · Qdrant · MongoDB · FFmpeg · React + Vite + TypeScript · Docker Compose
 
 ---
 
@@ -67,16 +67,16 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-go
 | M2 Backend core | `/api/predict`, catalog, recommendation, `/api/qa` (RAG), MongoDB | ✅ Done |
 | M3 Agent & video | LangGraph tools, FFmpeg rendering, attribution | ✅ Done |
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
-| M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation | ⏳ Next |
-| M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ☐ |
+| M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation, chat-model selection | ✅ Done |
+| M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ⏳ Next |
 | M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
 Verified so far:
 - opensmile 2.6.0 extracts 88 eGeMAPS features, with identical results across runs. MERT features for all DEAM clips take about 9 minutes on an RTX 5060 Laptop GPU (about 1.5 hours on CPU).
-- The default chat model is `gemini-3.5-flash-lite`: it handles image input, tool calling and structured output, answers in about 2 seconds, and has a larger free-tier quota. `gemini-3.5-flash` took 15–110 seconds per answer in testing and quickly hit the free-tier limit (HTTP 429), so it is only the last fallback. On 429 or 5xx errors, direct Gemini calls (image analysis, RAG answers) retry with backoff and then move to the next model. A failed agent run is repeated with the next model only if no action tool has succeeded yet (and never after hitting the step limit). Once a video or saved record exists the run is not repeated: the reply is assembled from the results already obtained (tracks with their predicted values, licence conditions that have citations, saved record, video), without calling the model again.
+- The chat model (agent, licence answers, image analysis) was chosen on the agent scenarios: eight models were screened through OpenRouter and the four that passed every run were compared over three rounds (`eval/results/agent_review.md`). The default is `anthropic/claude-sonnet-5.5`: 24/24 runs, about 21 seconds for a full soundtrack request, about $0.026 per request on average over the scenarios; `google/gemini-4-hydrogen` and `anthropic/claude-haiku-5.5` are its fallbacks. Without an OpenRouter key the app uses `gemini-3.5-flash-lite` (with its fallbacks) on the native Gemini API, whose free tier (500 requests a day) also passes all 24 runs. Models whose OpenRouter entry does not list `temperature` are sent none. The upload box names the provider and model the image is sent to (`/api/health`). On 429 or 5xx errors, direct model calls (image analysis, RAG answers) retry with backoff and then move to the next model. A failed agent run is repeated with the next model only if no action tool has succeeded yet (and never after hitting the step limit). Once a video or saved record exists the run is not repeated: the reply is assembled from the results already obtained (tracks with their predicted values and their difference from the target, licence conditions that have citations, saved record, video), without calling the model again.
 - `gemini-embedding-001` returns 3072-dimension vectors; the RAG index stores 768-dimension vectors (245 chunks from 14 Creative Commons pages). The free tier allows about 100 embedded texts per minute, so the index is built offline and only loaded at start-up.
 - A request for a model may be served by a newer version (for example `gemini-3.5-flash` by `gemini-3.6-flash`); the served version is recorded with each answer.
-- Agent scenarios (`eval/agent_scenarios.py`, 8 scenarios × 3 rounds): licence question only, soundtrack request (non-commercial), the same target for commercial use (BY-NC tracks excluded and explained), video export, a follow-up question about the saved picks, a refused BY-NC export in a commercial project, a refused export without image rights, and a request without an image. The script checks the tools used and their order, that each track is named with its own predicted values, that every licence among the picks is backed by a cited lookup from its own documents, that every citation number has a source, the saved record and the video files, and that refused exports change no file or record. All 24 runs pass; a manual review of the replies is in `eval/results/agent_review.md`. A full soundtrack request usually takes 15–60 seconds on the free tier.
+- Agent scenarios (`eval/agent_scenarios.py`, 8 scenarios × 3 rounds): licence question only, soundtrack request (non-commercial), the same target for commercial use (BY-NC tracks excluded and explained), video export, a follow-up question about the saved picks, a refused BY-NC export in a commercial project, a refused export without image rights, and a request without an image. The script checks the tools used and their order, that each track is named with its own predicted values, that every licence among the picks is backed by a cited lookup from its own documents, that every citation number has a source, the saved record and the video files, and that refused exports change no file or record. All 24 runs pass, and a manual review found every comparison with the target stated correctly (`eval/results/agent_review.md`). The recommendation tool states each pick's difference from the target (direction, size, larger gap) and its overall rank, so replies do not work these out themselves.
 - Docker Engine 29.10 and Compose v5.8 run containers.
 
 Model results (DEAM, 1,744 clips; test set = 320 clips from about 20% of artist groups, used only to report these scores; scale [-1, 1]):
@@ -88,7 +88,7 @@ Model results (DEAM, 1,744 clips; test set = 320 clips from about 20% of artist 
 
 With eGeMAPS alone the best models reach test MAE 0.173 (valence) and 0.180 (arousal). Choosing music by predicted emotion works: for 22 mood targets, the five test clips with the closest predicted emotion are on average 0.456 from the target in rated emotion, against 0.803 for random choice and 0.186 for choosing by the ratings themselves; the model beats random choice for all 22 targets.
 
-RAG evaluation (`eval/rag_eval.py`, 12 questions, 3 answer runs each): licence-aware retrieval and plain top-5 retrieval both find 95% of the required evidence in the top 5, but plain retrieval fills 7.5% of the passages with another licence's near-identical text, while licence-aware retrieval returns none. Answers score 1.81/2 for correctness with no unacceptable errors, 86 of 89 citations support their sentence, and all out-of-scope runs say the documents do not cover the question.
+RAG evaluation (`eval/rag_eval.py`, 12 questions, 3 answer runs each): licence-aware retrieval and plain top-5 retrieval both find 95% of the required evidence in the top 5, but plain retrieval fills 7.5% of the passages with another licence's near-identical text, while licence-aware retrieval returns none. Answers (Claude Sonnet 5.5) score 1.92/2 for correctness with no unacceptable errors (33 of 36 full marks; the three others omit that changes must be noted when crediting), all 159 citations support their sentence, and all out-of-scope runs say the documents do not cover the question.
 
 Full analysis: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Figures and result tables: `docs/`.
 
@@ -156,7 +156,7 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 ```
 
-Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the RAG index with `.\.venv\Scripts\python.exe rag\build_index.py` (needs `GEMINI_API_KEY`; the precomputed index is already in the repository). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the eight agent scenarios three times against the live API and writes `eval/results/agent_scenarios.json`; `.\.venv\Scripts\python.exe eval\rag_eval.py` runs the RAG evaluation (`--report` prints the summary).
+Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> for the API. From the repository root, rebuild the RAG index with `.\.venv\Scripts\python.exe rag\build_index.py` (needs `GEMINI_API_KEY`; the precomputed index is already in the repository). Run the tests with `..\.venv\Scripts\python.exe -m pytest` inside `backend/`. With the backend running, `.\.venv\Scripts\python.exe eval\agent_scenarios.py` runs the eight agent scenarios three times against the live API and writes `eval/results/agent_scenarios.json`; `.\.venv\Scripts\python.exe eval\rag_eval.py` runs the RAG evaluation (`--report` prints the summary). `.\.venv\Scripts\python.exe eval\model_screen.py <model> ...` runs the scenarios for other chat models through OpenRouter (`--repeat 3 --name model_compare` for three rounds).
 
 A single-command Docker Compose deployment will be added in milestone M6.
 
@@ -164,12 +164,14 @@ A single-command Docker Compose deployment will be added in milestone M6.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | — | Required. Gemini API key |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Chat, vision and tool-calling model |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-3.5-flash` | Tried in order when a model keeps failing (HTTP 429/5xx) after retries |
+| `GEMINI_API_KEY` | — | Required. Gemini API key, used for RAG embeddings (the free tier is enough) and for chat when no OpenRouter key is set |
+| `OPENROUTER_API_KEY` | — | Recommended. Chat, vision and tool calls go through OpenRouter, billed per token (<https://openrouter.ai/keys>) |
+| `OPENROUTER_MODEL` | `anthropic/claude-sonnet-5.5` | Chat, vision and tool-calling model on OpenRouter, chosen on the agent scenarios |
+| `OPENROUTER_FALLBACK_MODELS` | `google/gemini-4-hydrogen,anthropic/claude-haiku-5.5` | Tried in order when a model keeps failing (HTTP 429/5xx) after retries |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Chat model on the native Gemini API (no OpenRouter key); Flash-Lite has the largest free-tier quota |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-3.5-flash` | Fallbacks on the native Gemini API |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` | RAG embeddings |
-| `LLM_PROVIDER` | `gemini` | `openrouter` sends chat, vision and tool calls to the same Gemini models through OpenRouter, billed per token on the OpenRouter account; embeddings stay on the Gemini API and its quota |
-| `OPENROUTER_API_KEY` | — | Needed only with `LLM_PROVIDER=openrouter` (<https://openrouter.ai/keys>) |
+| `LLM_PROVIDER` | `auto` | `auto` uses OpenRouter when `OPENROUTER_API_KEY` is set, else the Gemini API; `gemini` or `openrouter` forces one |
 
 ---
 

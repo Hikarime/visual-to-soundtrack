@@ -268,7 +268,13 @@ def run_once() -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeat", type=int, default=3)
+    ap.add_argument("--api", default=API, help="base URL of the running API")
+    ap.add_argument("--out", type=Path, default=OUT, help="where to write the results")
+    ap.add_argument("--label", default="", help="free-text note stored with the results, e.g. the chat provider")
     args = ap.parse_args()
+    global client
+    client = httpx.Client(base_url=args.api, timeout=300)
+    out = args.out.resolve()
     runs = []
     for i in range(args.repeat):
         print(f"run {i + 1}/{args.repeat}")
@@ -279,12 +285,12 @@ def main() -> None:
                 if not v:
                     print(f"        failed check: {k}")
         runs.append(res)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"run_at": datetime.now(UTC).isoformat(), "runs": runs}, indent=1, default=str),
-                   encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"run_at": datetime.now(UTC).isoformat(), "label": args.label, "runs": runs},
+                              indent=1, default=str), encoding="utf-8")
     total = sum(len(r) for r in runs)
     passed = sum(x["passed"] for r in runs for x in r)
-    print(f"passed {passed}/{total} scenario runs -> {OUT.relative_to(ROOT)}")
+    print(f"passed {passed}/{total} scenario runs -> {out}")
 
 
 if __name__ == "__main__":

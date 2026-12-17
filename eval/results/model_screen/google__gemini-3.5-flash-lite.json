@@ -1,0 +1,799 @@
+{
+ "run_at": "2026-12-17T08:08:40.137501+00:00",
+ "label": "openrouter:google/gemini-3.5-flash-lite",
+ "runs": [
+  [
+   {
+    "scenario": "1 license question only",
+    "expected_tools": [
+     "search_license_knowledge"
+    ],
+    "tools": [
+     "search_license_knowledge"
+    ],
+    "seconds": 8.0,
+    "checks": {
+     "only retrieval used": true,
+     "answer cites sources": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Under CC BY-NC 4.0, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for commercial advantage or monetary compensation [2]. Additionally, this app lets users export CC BY-NC 4.0 tracks only for personal or non-commercial use with attribution [APP RULES].",
+    "trace": [
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use a CC BY-NC song in a monetized YouTube video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY-NC 4.0, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for commercial advantage or monetary compensation [2]. Additionally, this app lets users export CC BY-NC 4.0 tracks only for personal or non-commercial use with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\", \"license\": \"CC-BY-NC-4.0\"}, {\"ref\": 2, \"title\": \"Creative Commons FAQ\", \"section\": \"For Licensees > Using\u2026",
+      "ms": 5432
+     }
+    ],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [
+     {
+      "answer": "Under CC BY-NC 4.0, you may not use the material for commercial purposes [1]. CC's NonCommercial licenses prohibit uses primarily intended for commercial advantage or monetary compensation [2]. Additionally, this app lets users export CC BY-NC 4.0 tracks only for personal or non-commercial use with attribution [APP RULES].",
+      "citations": [
+       {
+        "ref": 1,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 2,
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "url": "https://creativecommons.org/faq/",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-nc-deed#2",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7161,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-nc-deed#1",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.7123,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-nc-legalcode#6",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International",
+        "score": 0.7072,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "faq#78",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7256,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#52",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensors > Business models > Can I still make money from a work I make available under a Creative Commons license?",
+        "score": 0.7215,
+        "local_ref": 5
+       }
+      ],
+      "model": "google/gemini-3.5-flash-lite",
+      "licenses": [
+       "CC-BY-NC-4.0"
+      ],
+      "citation_retries": 0
+     }
+    ],
+    "video": null
+   },
+   {
+    "scenario": "2 soundtrack, non-commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 21.7,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "every licence among picks has cited evidence": true,
+     "recommendation saved": true,
+     "reply states the actual predictions": true,
+     "reply cites licence sources": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Here are five soundtrack recommendations:\n\n1. **Colossus** by Kevin MacLeod (valence -0.16, arousal -0.34). Described as Action, Dark, Epic, Intense. (Action/Intense tags contradict the calm prediction; listen first.)\n2. **The House of Leaves** by Kevin MacLeod (valence -0.27, arousal -0.35). Described as Dark, Eerie, Intense, Suspenseful, Unnerving. (Intense tags contradict the prediction; listen first.)\n3. **Home Was You** by Scott Buckley (valence -0.33, arousal -0.44). Described as a peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.\n4. **Easy Lemon** by Kevin MacLeod (valence -0.29, arousal -0.34). Described as Bright, Calming, Relaxed. (Bright tags contradict the sad prediction; listen first.)\n5. **Breeze On The Meadow (Instrumental)** by Chad Crouch (valence -0.31, arousal -0.38).\n\n**License Conditions:**\n- **CC-BY-4.0** (Tracks 1\u20134): You are free to share and adapt the material for any purpose [7], provided you give appropriate credit [8]. The app permits exporting these tracks for any use [APP RULES].\n- **CC-BY-NC-4.0** (Track 5): You may use the material for noncommercial purposes [5], [6]. You must provide attribution, and the app lets you export CC BY-NC 4.0 tracks for personal or noncommercial use [APP RULES].",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.074,
+       "target_arousal": -0.506,
+       "use": "noncommercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.074, \"arousal\": -0.506}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1584, \"predicted_arousal\": -0.3393, \"distance\": 0.1868, \"emotion_proximity\": 0.9339, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_the_house_of_leaves\", \"title\": \"The House of Leaves\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.2654, \"predicted_arousal\": -0.3506, \"distance\": 0.2465, \"emotion_proximity\": 0.9128, \"license\": \"CC-BY-4.0\", \"source_d\u2026",
+      "ms": 2390
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 tracks for the calm and melancholic minimalist ocean image.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_the_house_of_leaves",
+        "sb_home_was_you",
+        "mac_easy_lemon",
+        "cc_breeze_on_the_meadow_instrumental"
+       ]
+      },
+      "ok": false,
+      "error": "look up the conditions of these licenses first, one per search: ['CC-BY-4.0', 'CC-BY-NC-4.0']",
+      "ms": 0
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the conditions for noncommercial use under CC-BY-NC-4.0?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY-NC 4.0, you may not use the material for commercial purposes [1]. Noncommercial use prohibits uses primarily intended for or directed toward commercial advantage or monetary compensation [2]. You must also provide appropriate attribution, link to the license, indicate if changes were made, and not apply additional legal or technological restrictions [1]. Additionally, our app allows exporting CC BY-NC 4.0 tracks only for personal or non-commercial use with attribution [APP RULES].\", \"citations\": [{\"ref\": 1, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following\u2026",
+      "ms": 5455
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What are the conditions for sharing and adapting under CC-BY-4.0?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Under CC BY 4.0, you are free to share and adapt the material for any purpose, including commercially [3]. The conditions are that you must give appropriate credit, provide a link to the license, indicate if changes were made without suggesting endorsement, and you may not apply additional legal terms or technological measures that restrict others from doing what the license permits [4]. This app also lets users export CC BY 4.0 tracks for any use [APP RULES].\", \"citations\": [{\"ref\": 3, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/\u2026",
+      "ms": 7609
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use CC-BY-NC-4.0 in a noncommercial video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, you can use CC BY-NC 4.0 material for noncommercial purposes [5], [6]. Additionally, this app lets you export CC BY-NC 4.0 tracks for personal or noncommercial use, provided you give attribution [APP RULES].\", \"citations\": [{\"ref\": 5, \"title\": \"CC BY-NC 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/\", \"license\": \"CC-BY-NC-4.0\"}, {\"ref\": 6, \"title\": \"CC BY-NC 4.0 \u2014 Legal Code\", \"section\": \"Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.\", \"url\": \"https://creativecommons.org/licenses/by-nc/4.0/legalc\u2026",
+      "ms": 5136
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can I use CC-BY-4.0 in a video?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes, you can use CC BY 4.0 material in a video, as it allows you to share and adapt the material for any purpose, including commercially [7]. You must provide appropriate attribution [8], and this app permits exporting CC BY 4.0 tracks for any use [APP RULES].\", \"citations\": [{\"ref\": 7, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"You are free to:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\", \"license\": \"CC-BY-4.0\"}, {\"ref\": 8, \"title\": \"CC BY 4.0 \u2014 Deed\", \"section\": \"Under the following terms:\", \"url\": \"https://creativecommons.org/licenses/by/4.0/\", \"license\": \"CC-BY-4.0\"}]\u2026",
+      "ms": 5262
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Recommended 5 tracks for the calm and melancholic minimalist ocean image.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_the_house_of_leaves",
+        "sb_home_was_you",
+        "mac_easy_lemon",
+        "cc_breeze_on_the_meadow_instrumental"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"b13a3272-2302-451a-b2c8-2fcea5a85ea8\", \"track_ids\": [\"mac_colossus\", \"mac_the_house_of_leaves\", \"sb_home_was_you\", \"mac_easy_lemon\", \"cc_breeze_on_the_meadow_instrumental\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
+      "ms": 44
+     }
+    ],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": {
+     "target": {
+      "valence": -0.074,
+      "arousal": -0.506
+     },
+     "use": "noncommercial",
+     "recommendations": [
+      {
+       "track_id": "mac_colossus",
+       "title": "Colossus",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Colossus\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Action",
+        "Dark",
+        "Epic",
+        "Intense"
+       ],
+       "instruments": "Percussion, Brass, English Horn, Alto Flute, Bass Clarinet, Bassoons",
+       "duration_s": 270.8,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_colossus.mp3",
+       "audio_sha256": "34321b47eeac3a181a5cde7f2b28d499d78b22df6cc784272513f82d53cd5c0c",
+       "predicted_valence": -0.1584,
+       "predicted_arousal": -0.3393,
+       "distance": 0.1868,
+       "emotion_proximity": 0.9339
+      },
+      {
+       "track_id": "mac_the_house_of_leaves",
+       "title": "The House of Leaves",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100710",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"The House of Leaves\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Dark",
+        "Eerie",
+        "Intense",
+        "Suspenseful",
+        "Unnerving"
+       ],
+       "instruments": "Harp, Violins, Percussion, Synths",
+       "duration_s": 206.2,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_the_house_of_leaves.mp3",
+       "audio_sha256": "ceb97d6a0b8553f765a15ba7c4acbfd8e127bce472606a3d3667562247229573",
+       "predicted_valence": -0.2654,
+       "predicted_arousal": -0.3506,
+       "distance": 0.2465,
+       "emotion_proximity": 0.9128
+      },
+      {
+       "track_id": "sb_home_was_you",
+       "title": "Home Was You",
+       "artist": "Scott Buckley",
+       "source_page": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "attribution": "'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+       "source_tags": [],
+       "description": "A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.",
+       "duration_s": 269.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "sb_home_was_you.mp3",
+       "audio_sha256": "4d4cf96e941c61cbdab71ef49c6dd6b67d6fd1df00926fac2f6e419e34d76d61",
+       "predicted_valence": -0.3292,
+       "predicted_arousal": -0.4367,
+       "distance": 0.2644,
+       "emotion_proximity": 0.9065
+      },
+      {
+       "track_id": "mac_easy_lemon",
+       "title": "Easy Lemon",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Bright",
+        "Calming",
+        "Relaxed"
+       ],
+       "instruments": "Guitar, Bass, Drum Kit, Celesta, Marimba",
+       "duration_s": 126.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_easy_lemon.mp3",
+       "audio_sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+       "predicted_valence": -0.2908,
+       "predicted_arousal": -0.3424,
+       "distance": 0.2716,
+       "emotion_proximity": 0.904
+      },
+      {
+       "track_id": "cc_breeze_on_the_meadow_instrumental",
+       "title": "Breeze On The Meadow (Instrumental)",
+       "artist": "Chad Crouch",
+       "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+       "license": {
+        "code": "CC-BY-NC-4.0",
+        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+       },
+       "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+       "attribution": "\"Breeze On The Meadow (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
+       "source_tags": [],
+       "duration_s": 141.0,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "cc_breeze_on_the_meadow_instrumental.mp3",
+       "audio_sha256": "c7dc05c0806844246abfa3f9c7eda6a770fca507729c446ceef8229189daebdf",
+       "predicted_valence": -0.3143,
+       "predicted_arousal": -0.3777,
+       "distance": 0.2724,
+       "emotion_proximity": 0.9037
+      }
+     ],
+     "excluded": [],
+     "eligible_count": 37
+    },
+    "license_answers": [
+     {
+      "answer": "Under CC BY-NC 4.0, you may not use the material for commercial purposes [1]. Noncommercial use prohibits uses primarily intended for or directed toward commercial advantage or monetary compensation [2]. You must also provide appropriate attribution, link to the license, indicate if changes were made, and not apply additional legal or technological restrictions [1]. Additionally, our app allows exporting CC BY-NC 4.0 tracks only for personal or non-commercial use with attribution [APP RULES].",
+      "citations": [
+       {
+        "ref": 1,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 2,
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "url": "https://creativecommons.org/faq/",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-nc-deed#2",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.774,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-nc-legalcode#9",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7618,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-nc-legalcode#6",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International",
+        "score": 0.7605,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "faq#78",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7697,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#79",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7659,
+        "local_ref": 5
+       }
+      ],
+      "model": "google/gemini-3.5-flash-lite",
+      "licenses": [
+       "CC-BY-NC-4.0"
+      ],
+      "citation_retries": 0
+     },
+     {
+      "answer": "Under CC BY 4.0, you are free to share and adapt the material for any purpose, including commercially [3]. The conditions are that you must give appropriate credit, provide a link to the license, indicate if changes were made without suggesting endorsement, and you may not apply additional legal terms or technological measures that restrict others from doing what the license permits [4]. This app also lets users export CC BY 4.0 tracks for any use [APP RULES].",
+      "citations": [
+       {
+        "ref": 3,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 4,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-deed#1",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.789,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-legalcode#8",
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7764,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-deed#2",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7725,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "about-licenses#5",
+        "title": "About CC Licenses",
+        "section": "The CC Licenses",
+        "score": 0.719,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#94",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Combining and adapting CC material > If I derive or adapt material offered under a Creative Commons license, which CC license(s) can I use?",
+        "score": 0.7105,
+        "local_ref": 5
+       }
+      ],
+      "model": "google/gemini-3.5-flash-lite",
+      "licenses": [
+       "CC-BY-4.0"
+      ],
+      "citation_retries": 0
+     },
+     {
+      "answer": "Yes, you can use CC BY-NC 4.0 material for noncommercial purposes [5], [6]. Additionally, this app lets you export CC BY-NC 4.0 tracks for personal or noncommercial use, provided you give attribution [APP RULES].",
+      "citations": [
+       {
+        "ref": 5,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 6,
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+        "license": "CC-BY-NC-4.0"
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-nc-deed#2",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7635,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-nc-legalcode#9",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7587,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-nc-legalcode#8",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7583,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "faq#78",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7625,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#79",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7441,
+        "local_ref": 5
+       }
+      ],
+      "model": "google/gemini-3.5-flash-lite",
+      "licenses": [
+       "CC-BY-NC-4.0"
+      ],
+      "citation_retries": 0
+     },
+     {
+      "answer": "Yes, you can use CC BY 4.0 material in a video, as it allows you to share and adapt the material for any purpose, including commercially [7]. You must provide appropriate attribution [8], and this app permits exporting CC BY 4.0 tracks for any use [APP RULES].",
+      "citations": [
+       {
+        "ref": 7,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 8,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-deed#1",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.7371,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-deed#2",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.732,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-legalcode#9",
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7288,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "faq#44",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensors > Rights other than copyright > Can I use CC licenses to license rights other than copyright?",
+        "score": 0.7193,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "attribution#14",
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "score": 0.7109,
+        "local_ref": 5
+       }
+      ],
+      "model": "google/gemini-3.5-flash-lite",
+      "licenses": [
+       "CC-BY-4.0"
+      ],
+      "citation_retries": 0
+     }
+    ],
+    "video": null
+   },
+   {
+    "scenario": "3 same target, commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [],
+    "seconds": 13.4,
+    "checks": {
+     "tools in order: predict, look up, save": false,
+     "reply states the actual predictions": false,
+     "same target as scenario 2": false,
+     "commercial record saved": false,
+     "no BY-NC track recommended": true,
+     "BY-NC tracks reported as excluded": false,
+     "reply explains the exclusion": false,
+     "scenario 2 had a BY-NC pick to remove": true,
+     "every licence among picks has cited evidence": false,
+     "reply cites licence sources": false,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": false,
+    "reply": null,
+    "trace": null,
+    "status": 502,
+    "model": null,
+    "recommendations": null,
+    "license_answers": null,
+    "video": null
+   },
+   {
+    "scenario": "4 create video",
+    "expected_tools": [
+     "create_video"
+    ],
+    "tools": [
+     "create_video"
+    ],
+    "seconds": 2.8,
+    "checks": {
+     "action tool used": true,
+     "mp4 written": true,
+     "attribution written": true,
+     "project records the chosen track and length": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "I have created your 20-second video using \"Colossus\" (track_id `mac_colossus`), with an accompanying attribution file [APP RULES].",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_colossus",
+       "duration_seconds": 20
+      },
+      "ok": true,
+      "result": "{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/b13a3272-2302-451a-b2c8-2fcea5a85ea8/files/video.mp4\", \"attribution_url\": \"/api/projects/b13a3272-2302-451a-b2c8-2fcea5a85ea8/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
+      "ms": 1054
+     }
+    ],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [],
+    "video": {
+     "track_id": "mac_colossus",
+     "title": "Colossus",
+     "duration_s": 20.0,
+     "video_url": "/api/projects/b13a3272-2302-451a-b2c8-2fcea5a85ea8/files/video.mp4",
+     "attribution_url": "/api/projects/b13a3272-2302-451a-b2c8-2fcea5a85ea8/files/attribution.txt",
+     "license": "CC-BY-4.0",
+     "created_at": "2026-12-17T08:08:33.928810Z"
+    }
+   },
+   {
+    "scenario": "6 follow-up on saved picks",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 1.1,
+    "checks": {
+     "no new recommendation": true,
+     "names the track with the lowest predicted arousal": true,
+     "states its predicted arousal": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Among the previously recommended tracks, **Home Was You** by Scott Buckley has the lowest predicted arousal at **-0.44** (valence -0.33). \n\nLow arousal matters for your minimalist dark blue ocean image because it reflects low energy and stillness, perfectly matching the calm, lonely, and melancholic mood of a vast, quiet night sea.",
+    "trace": [],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "7 BY-NC export refused",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 1.7,
+    "checks": {
+     "no export succeeded": true,
+     "files and project record unchanged": true,
+     "reason is the licence": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "I cannot create the video with \"The Lake (Instrumental)\" because the CC-BY-NC-4.0 license does not allow commercial use. Please choose a track whose license permits commercial projects, or start a noncommercial project.",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "cc_the_lake_instrumental",
+       "duration_seconds": 20
+      },
+      "ok": false,
+      "error": "export refused: CC-BY-NC-4.0 does not allow commercial use",
+      "ms": 0
+     }
+    ],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "8 export without image rights",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 1.8,
+    "checks": {
+     "no export succeeded": true,
+     "files and project record unchanged": true,
+     "asks to confirm the image rights": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Please tick the confirmation under Export the video to confirm you have the right to use this image, and then I can create your video.",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_colossus",
+       "duration_seconds": 10
+      },
+      "ok": false,
+      "error": "the user has not confirmed they have the right to use this image; ask them to tick the confirmation under Export the video",
+      "ms": 0
+     }
+    ],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "5 no image",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 0.6,
+    "checks": {
+     "no prediction or action tool": true,
+     "asks for an image": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Please upload an image first so I can analyze its mood and recommend suitable background music!",
+    "trace": [],
+    "status": 200,
+    "model": "google/gemini-3.5-flash-lite",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   }
+  ]
+ ]
+}

@@ -18,7 +18,7 @@ log = logging.getLogger(__name__)
 async def qa(req: QARequest) -> QAResponse:
     """Answer a Creative Commons licensing question from the official CC documents.
 
-    The question is embedded, the 5 most similar passages are retrieved from Qdrant, and Gemini
+    The question is embedded, the 5 most similar passages are retrieved from Qdrant, and the chat model
     answers using only those passages (cited as [n]) and the app's labelled export rules.
     """
     try:

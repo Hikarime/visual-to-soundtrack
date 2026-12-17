@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.api import agent, predict, projects, qa, tracks
+from app.config import get_settings
 from app.services import catalog, db, emotion_model, rag
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -42,7 +43,11 @@ app.include_router(agent.router)
 
 @app.get("/api/health", tags=["system"])
 async def health() -> dict:
-    status = {"model": True, "catalog_tracks": len(catalog.tracks())}
+    s = get_settings()
+    status = {"model": True, "catalog_tracks": len(catalog.tracks()),
+              # where uploaded images and questions are sent (shown next to the upload box)
+              "chat_provider": "OpenRouter" if s.provider == "openrouter" else "Gemini API",
+              "chat_model": s.provider_model(s.chat_models[0])}
     try:
         await db.database().command("ping")
         status["mongo"] = True

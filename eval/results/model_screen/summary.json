@@ -1,0 +1,90 @@
+{
+ "google/gemini-3.5-flash-lite": {
+  "model": "google/gemini-3.5-flash-lite",
+  "passed": 7,
+  "runs": 8,
+  "median_s": 2.3,
+  "max_s": 21.7,
+  "cost_usd": 0.0024,
+  "failed_checks": [
+   "BY-NC tracks reported as excluded",
+   "commercial record saved",
+   "every licence among picks has cited evidence",
+   "reply cites licence sources",
+   "reply explains the exclusion",
+   "reply states the actual predictions",
+   "same target as scenario 2",
+   "tools in order: predict, look up, save"
+  ]
+ },
+ "anthropic/claude-haiku-5.5": {
+  "model": "anthropic/claude-haiku-5.5",
+  "passed": 8,
+  "runs": 8,
+  "median_s": 15.7,
+  "max_s": 24.5,
+  "cost_usd": 0.013,
+  "failed_checks": []
+ },
+ "openai/gpt-6-luna": {
+  "model": "openai/gpt-6-luna",
+  "passed": 7,
+  "runs": 8,
+  "median_s": 16.0,
+  "max_s": 30.6,
+  "cost_usd": 0.0086,
+  "failed_checks": [
+   "reply states the actual predictions"
+  ]
+ },
+ "google/gemini-3.8-flash": {
+  "model": "google/gemini-3.8-flash",
+  "passed": 8,
+  "runs": 8,
+  "median_s": 8.8,
+  "max_s": 25.3,
+  "cost_usd": 0.0042,
+  "failed_checks": []
+ },
+ "openai/gpt-6.1-terra": {
+  "model": "openai/gpt-6.1-terra",
+  "passed": 6,
+  "runs": 8,
+  "median_s": 8.0,
+  "max_s": 46.9,
+  "cost_usd": 0.0762,
+  "failed_checks": [
+   "every licence among picks has cited evidence",
+   "reply states the actual predictions"
+  ]
+ },
+ "anthropic/claude-sonnet-5.5": {
+  "model": "anthropic/claude-sonnet-5.5",
+  "passed": 8,
+  "runs": 8,
+  "median_s": 14.8,
+  "max_s": 20.9,
+  "cost_usd": 0.2114,
+  "failed_checks": []
+ },
+ "openai/gpt-6.2-sol": {
+  "model": "openai/gpt-6.2-sol",
+  "passed": 7,
+  "runs": 8,
+  "median_s": 4.7,
+  "max_s": 22.8,
+  "cost_usd": 0.1137,
+  "failed_checks": [
+   "reply states the actual predictions"
+  ]
+ },
+ "google/gemini-4-hydrogen": {
+  "model": "google/gemini-4-hydrogen",
+  "passed": 8,
+  "runs": 8,
+  "median_s": 17.9,
+  "max_s": 34.3,
+  "cost_usd": 0.1755,
+  "failed_checks": []
+ }
+}

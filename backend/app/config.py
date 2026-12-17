@@ -16,16 +16,22 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", ".env"), extra="ignore")
 
     gemini_api_key: str = ""
+    # Native Gemini API chat models (LLM_PROVIDER=gemini): the free tier's Flash-Lite, then fallbacks tried in
+    # order on 429/5xx.
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_fallback_models: str = "gemini-3.1-flash-lite,gemini-3.5-flash"
     gemini_embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
 
-    # Where chat requests go: "gemini" (native Gemini API, the default) or "openrouter" (the same Gemini models
-    # through OpenRouter's OpenAI-compatible API, billed per token). Embeddings always use the native Gemini API.
-    llm_provider: Literal["gemini", "openrouter"] = "gemini"
+    # Where chat requests (agent, licence answers, image analysis) go: "openrouter" (OpenAI-compatible API,
+    # billed per token), "gemini" (native Gemini API, free tier possible), or "auto": OpenRouter when
+    # OPENROUTER_API_KEY is set, else Gemini. Embeddings always use the native Gemini API.
+    llm_provider: Literal["auto", "gemini", "openrouter"] = "auto"
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    # Chosen on the agent scenarios (eval/results/model_compare); names without a "/" are Gemini models.
+    openrouter_model: str = "anthropic/claude-sonnet-5.5"
+    openrouter_fallback_models: str = "google/gemini-4-hydrogen,anthropic/claude-haiku-5.5"
 
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "visual_to_soundtrack"
@@ -42,16 +48,26 @@ class Settings(BaseSettings):
     media_dir: Path = REPO_ROOT / "media"
 
     @property
+    def provider(self) -> Literal["gemini", "openrouter"]:
+        """The chat provider in effect (resolves "auto")."""
+        if self.llm_provider == "auto":
+            return "openrouter" if self.openrouter_api_key else "gemini"
+        return self.llm_provider
+
+    @property
     def chat_models(self) -> list[str]:
-        fallbacks = [m.strip() for m in self.gemini_fallback_models.split(",") if m.strip()]
-        return [self.gemini_model, *fallbacks]
+        """The provider's chat model, then its fallbacks."""
+        if self.provider == "openrouter":
+            first, rest = self.openrouter_model, self.openrouter_fallback_models
+        else:
+            first, rest = self.gemini_model, self.gemini_fallback_models
+        return [first, *(m.strip() for m in rest.split(",") if m.strip())]
 
     def provider_model(self, model: str) -> str:
         """The model id the chat provider expects: OpenRouter names Gemini models google/<name>."""
-        if self.llm_provider == "openrouter" and "/" not in model:
+        if self.provider == "openrouter" and "/" not in model:
             return f"google/{model}"
         return model
-
 
 @lru_cache
 def get_settings() -> Settings:

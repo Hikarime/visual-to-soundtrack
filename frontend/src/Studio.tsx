@@ -404,6 +404,10 @@ type StageProps = {
 function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample }: StageProps) {
   const input = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
+  const [llm, setLlm] = useState<string | null>(null)
+  useEffect(() => {
+    api.health().then((h) => setLlm(`${h.chat_provider} (${h.chat_model})`)).catch(() => setLlm(null))
+  }, [])
   const drop = (e: DragEvent) => {
     e.preventDefault()
     setDragging(false)
@@ -417,7 +421,7 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
       <div className={`stage empty-stage ${dragging ? 'dragging' : ''}`} onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
         onDragLeave={() => setDragging(false)} onDrop={drop}>
         <p className="stage-title">Start with an image</p>
-        <p>Drop a JPG, PNG or WebP here (up to 10 MB). It is sent to the Gemini API to read its mood.</p>
+        <p>Drop a JPG, PNG or WebP here (up to 10 MB). It is sent to {llm ? `${llm}, or a fallback model if that one is unavailable,` : 'the hosted language model'} to read its mood.</p>
         <button type="button" className="primary" onClick={() => input.current?.click()}>Choose an image</button>
         <div className="samples">
           <span>Or try a sample</span>

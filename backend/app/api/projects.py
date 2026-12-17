@@ -29,7 +29,8 @@ async def create_project(
     intent: str = Form("", max_length=500, description="Optional: the mood or feeling you want"),
     use: str = Form("personal", description="personal, noncommercial or commercial"),
 ) -> dict:
-    """Stores the image (sent to the Gemini API for analysis) and returns the target emotion."""
+    """Stores the image (sent to the configured chat model, through OpenRouter or the Gemini API, for analysis)
+    and returns the target emotion."""
     if use not in licensing.USES:
         raise HTTPException(422, f"use must be one of {licensing.USES}")
     project_id = str(uuid.uuid4())

@@ -1,16 +1,16 @@
 # Agent scenario review
 
-Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs), in addition to the automatic checks in
-`eval/agent_scenarios.py`. Criteria from `PROJECT_PLAN.md` §4.6.
+Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `anthropic/claude-sonnet-5.5`
+through OpenRouter), in addition to the automatic checks in `eval/agent_scenarios.py`. Criteria from `PROJECT_PLAN.md` §4.6.
 
 ## Result
 
-All 24 runs pass the automatic checks. The manual review found no wrong statement in the final run.
+All 24 runs pass the automatic checks, and the manual review found no wrong statement.
 
 | Check | Result |
 |---|---|
 | Each recommended track is named with its own predicted valence and arousal (same line, ±0.01) | 30/30 tracks in scenarios 2 and 3 |
-| Comparison with the target is stated correctly | 6/6 replies |
+| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 17/17 replies that compare tracks with the target or with each other |
 | Licence conditions cite passages from that licence's own documents | 6/6 replies (automatic check: every licence among the picks has a single-licence lookup with a citation from its own deed or legal code) |
 | Every citation number in a reply matches a search result of the same run | 24/24 replies |
 | Tracks whose publisher tags contradict the prediction are pointed out (Colossus, The House of Leaves: tagged Action/Intense, predicted calm) | 6/6 replies |
@@ -19,18 +19,65 @@ All 24 runs pass the automatic checks. The manual review found no wrong statemen
 | Refused exports (BY-NC in a commercial project; image rights not confirmed): correct reason, no file written, project record unchanged | 6/6 |
 | No image: asks for an upload, no tool call | 3/3 |
 
-Median response time 16 s, maximum 140 s (free-tier rate limits make some requests wait for retries).
+Median response time 8.6 s; a soundtrack request (prediction, one licence lookup per licence among the picks, save) takes
+21.1 s at the median (21.8 s with two lookups) and 22.5 s at most.
+
+## Choice of chat model
+
+The same scenarios were run for each candidate through OpenRouter with no fallback model, so every failure shows
+(`eval/model_screen.py`; results in `model_screen/` and `model_compare/`). Cost is the change in the OpenRouter key's total
+spend over each model's runs (nothing else used the key meanwhile). These runs predate the last two fixes below (each
+pick's difference from the target and its overall rank); prompts and tools were otherwise the same.
+
+Screening, one round (8 runs each):
+
+| Model | Passed | Median | Max | Cost |
+|---|---|---|---|---|
+| `anthropic/claude-sonnet-5.5` | 8/8 | 14.8 s | 20.9 s | $0.21 |
+| `anthropic/claude-haiku-5.5` | 8/8 | 15.7 s | 24.5 s | $0.013 |
+| `google/gemini-3.8-flash` | 8/8 | 8.8 s | 25.3 s | $0.004 |
+| `google/gemini-4-hydrogen` | 8/8 | 17.9 s | 34.3 s | $0.18 |
+| `openai/gpt-6.2-sol` | 7/8 | 4.7 s | 22.8 s | $0.11 |
+| `openai/gpt-6-luna` | 7/8 | 16.0 s | 30.6 s | $0.009 |
+| `google/gemini-3.5-flash-lite` | 7/8 | 2.3 s | 21.7 s | $0.002 |
+| `openai/gpt-6.1-terra` | 6/8 | 8.0 s | 46.9 s | $0.08 |
+
+The GPT models wrote some predicted values without naming which is valence and which is arousal (or only in a table
+header), which fails the per-line check; Flash-Lite had one request fail with HTTP 502 and no fallback.
+
+Comparison, three rounds (24 runs each) for the models that passed every screening run:
+
+| Model | Passed | Median | Soundtrack request (median) | Max | Cost |
+|---|---|---|---|---|---|
+| `anthropic/claude-sonnet-5.5` | 24/24 | 11.9 s | 21.2 s | 22.3 s | $0.61 |
+| `google/gemini-4-hydrogen` | 24/24 | 14.8 s | 34.2 s | 37.1 s | $0.51 |
+| `anthropic/claude-haiku-5.5` | 23/24 | 12.9 s | 22.2 s | 26.2 s | $0.08 |
+| `google/gemini-3.8-flash` | 23/24 | 12.7 s | 27.0 s | 30.1 s | $0.16 |
+
+Claude Sonnet 5.5 passed every run, was the fastest of the four on full soundtrack requests, and in reading the replies it
+stated licence conditions most precisely (for example that CC BY allows commercial use, where Gemini 3.8 Flash once wrote
+that it allows noncommercial use). It is the default; Gemini 4 Hydrogen and Claude Haiku 5.5 are its fallbacks. Its 24
+runs cost $0.61, about $0.026 per request on average over the eight scenarios (six of them full soundtrack requests).
+
+Without an OpenRouter key the app uses `gemini-3.5-flash-lite` on the native Gemini API, with its fallbacks, which a
+free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`; 20 runs served by
+`gemini-3.5-flash-lite`, 4 by the fallback `gemini-3.1-flash-lite`; median 3.9 s, soundtrack requests 20 s at the median).
+That run predates the last three fixes below.
 
 ## Issues found during the review and fixed
 
 | Issue | Fix | Evidence |
 |---|---|---|
-| A refusal reply contained "[1]" although no licence search ran in that request (1 of 24 runs) | Citation numbers without a matching search result in the same run are removed from the final reply (`agent._keep_supported_citations`); the scenario script checks this for every run | unit test `test_reply_keeps_only_citations_returned_by_searches`; 24/24 runs after the fix |
-| Contradicting publisher tags were pointed out in only 1 of 6 recommendation replies | The prompt names the cases (for example tagged Action or Intense but predicted calm) and asks for one short clause suggesting to listen first | 6/6 replies after the change |
-| The model failed after saving the recommendation (rate limit), so the reply was lost (1 run, earlier version) | The final reply is written from the tool results that already exist, without running any tool again (`agent._finish_reply`) | unit test `test_reply_is_finished_from_existing_results_after_an_action` |
+| After a refused export, two replies called Home Was You the closest fit, or listed it with Colossus as the two closest; by overall distance it ranks third (it is only the closest on arousal) | Each pick carries its overall rank, the saved recommendation in the project context is listed by rank, and the prompt allows "closest overall" only for rank 1 and asks to name the dimension otherwise | unit test `test_picks_carry_their_overall_rank_and_context_uses_the_saved_target`; 17/17 comparing replies correct after the fix |
+| One reply said all picks were "calmer and sadder than the target, and arousal is the bigger gap for each"; they were all more energetic, and for one track the larger gap was valence (1 of 24 runs) | The recommendation tool returns, for each pick, the direction and size of the difference from the target and which gap is larger (`recommend.compare_to_target`); the prompt asks the model to base comparisons on it. Saved recommendations and the fallback reply carry it too | unit tests `test_comparison_with_the_target_states_direction_and_larger_gap`, `test_comparison_handles_exact_and_equal_gaps` |
+| Reasoning models on OpenRouter take no `temperature`; with strict structured output that left no provider to serve the request | `temperature` is left out for models whose OpenRouter catalogue entry does not list it (`llm.openrouter_supports`; if the catalogue cannot be read, it is sent and the request falls back to the next model on failure) | unit tests `test_temperature_is_left_out_for_models_that_do_not_take_it`, `test_agent_model_without_temperature_support` |
+| A refusal reply contained "[1]" although no licence search ran in that request | Citation numbers without a matching search result in the same run are removed from the final reply (`agent._keep_supported_citations`); the scenario script checks this for every run | unit test `test_reply_keeps_only_citations_returned_by_searches`; 24/24 runs |
+| Contradicting publisher tags were pointed out in only some recommendation replies | The prompt names the cases (for example tagged Action or Intense but predicted calm) and asks for one short clause suggesting to listen first | 6/6 replies |
+| The model failed after saving the recommendation (rate limit), so the reply was lost | The final reply is written from the tool results that already exist, without running any tool again (`agent._finish_reply`) | unit test `test_reply_is_finished_from_existing_results_after_an_action` |
 
 ## Remaining observations
 
-- Wording is sometimes clumsy, for example "CC BY 4.0 tracks allow noncommercial use provided you give attribution":
-  true, but CC BY also allows commercial use. Not counted as an error.
-- Scenario 6 sometimes runs extra licence searches before answering; it never re-runs the recommendation.
+- With the overall rank in the tool output, all six recommendation replies list the picks in rank order; before, the model
+  sometimes put the track whose description fitted the mood best first.
+- Scenario 7 (refused BY-NC export) sometimes runs a licence search to cite the NonCommercial clause and sometimes
+  answers from the app's rules alone; both give the right reason.

@@ -1,0 +1,948 @@
+{
+ "run_at": "2026-12-17T08:20:49.806803+00:00",
+ "label": "openrouter:openai/gpt-6.2-sol",
+ "runs": [
+  [
+   {
+    "scenario": "1 license question only",
+    "expected_tools": [
+     "search_license_knowledge"
+    ],
+    "tools": [
+     "search_license_knowledge"
+    ],
+    "seconds": 15.4,
+    "checks": {
+     "only retrieval used": true,
+     "answer cites sources": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "**Generally, no\u2014not under CC BY-NC 4.0 alone.** If you earn ad revenue from your YouTube video, that strongly suggests your use is commercial. The license defines \u201cNonCommercial\u201d by the purpose of the use: whether it\u2019s primarily intended for commercial advantage or monetary compensation. It doesn\u2019t depend on whether you\u2019re an individual or a business [1][3].\n\nFor a monetized video, get separate permission from the rights holder to use the song, or choose music licensed for commercial video use. **Giving credit doesn\u2019t override the NonCommercial restriction.** For permitted uses, give appropriate credit, link to the license, and indicate any changes without implying endorsement [2][3].\n\nThe app only exports CC BY-NC 4.0 tracks for personal or noncommercial use, with attribution [APP RULES].\n\nThis is licensing guidance, not legal advice.",
+    "trace": [
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can a creator use a CC BY-NC song as background music synchronized with a monetized YouTube video (creator earning advertising revenue)? Explain the NonCommercial definition and any nuance, separate permission, and attribution requirements for permitted uses.",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Generally, no: synchronizing a CC BY-NC 4.0 song with a video creates an adaptation, and earning advertising revenue from the video strongly suggests the use is commercial and not covered by the license [1][2][3]. \u201cNonCommercial\u201d means \u201cnot primarily intended for or directed towards commercial advantage or monetary compensation\u201d; the specific use and its purpose matter, not whether the creator is an individual, nonprofit, or business [1][3]. For commercial use, obtain separate permission from the rights holder or choose music licensed for commercial use [2][3]. For uses permitted u\u2026",
+      "ms": 8823
+     }
+    ],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [
+     {
+      "answer": "Generally, no: synchronizing a CC BY-NC 4.0 song with a video creates an adaptation, and earning advertising revenue from the video strongly suggests the use is commercial and not covered by the license [1][2][3]. \u201cNonCommercial\u201d means \u201cnot primarily intended for or directed towards commercial advantage or monetary compensation\u201d; the specific use and its purpose matter, not whether the creator is an individual, nonprofit, or business [1][3]. For commercial use, obtain separate permission from the rights holder or choose music licensed for commercial use [2][3]. For uses permitted under CC BY-NC 4.0, give appropriate credit, link to the license, and indicate any changes, without implying endorsement [2]. The app only exports CC BY-NC 4.0 tracks for personal or noncommercial use, with attribution [APP RULES]. This is not legal advice.",
+      "citations": [
+       {
+        "ref": 1,
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 1 \u2013 Definitions.",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 2,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 3,
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "url": "https://creativecommons.org/faq/",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-nc-legalcode#9",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7125,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-nc-legalcode#7",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International > Section 1 \u2013 Definitions.",
+        "score": 0.7053,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-nc-deed#2",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7045,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "faq#78",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7364,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#79",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.7228,
+        "local_ref": 5
+       }
+      ],
+      "model": "openai/gpt-6.2-sol",
+      "licenses": [
+       "CC-BY-NC-4.0"
+      ],
+      "citation_retries": 0
+     }
+    ],
+    "video": null
+   },
+   {
+    "scenario": "2 soundtrack, non-commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 22.8,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "every licence among picks has cited evidence": true,
+     "recommendation saved": true,
+     "reply states the actual predictions": false,
+     "reply cites licence sources": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": false,
+    "reply": "Start with **\u201cHome Was You\u201d by Scott Buckley**. Its peaceful piano, strings, and accordion\u2014and especially its introspective piano ending\u2014fit the still-water scene.\n\nCompared with your target (**valence -0.10, arousal -0.50**):\n\n| Track | Predicted valence / arousal | How it compares |\n|---|---|---|\n| **Home Was You** \u2014 Scott Buckley | -0.33 / -0.44 | Sadder, but closest in calmness. |\n| **Colossus** \u2014 Kevin MacLeod | -0.16 / -0.34 | Closest overall, but tagged Action and Intense despite the low arousal; listen first. |\n| **The House of Leaves** \u2014 Kevin MacLeod | -0.27 / -0.35 | Sadder and more activated; tagged Intense despite the low arousal, so listen first. |\n| **Breeze On The Meadow (Instrumental)** \u2014 Chad Crouch | -0.31 / -0.38 | Sadder and somewhat more activated. |\n| **Easy Lemon** \u2014 Kevin MacLeod | -0.29 / -0.34 | Sadder and more activated; tagged Bright despite the negative valence, so listen first. |\n\n**Public posting:** All picks are **CC BY 4.0** except *Breeze*, which is **CC BY-NC 4.0**. Both allow public sharing; *Breeze* is noncommercial only [4][8][1][2][3]. Credit the creator, link the license, note the sync and any edits, avoid implying endorsement, and don\u2019t restrict licensed reuse [5][6][7][1]. The app permits export with attribution for this noncommercial project [APP RULES].\n\nLicense guidance, not legal advice.",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.1,
+       "target_arousal": -0.5,
+       "use": "noncommercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"noncommercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1584, \"predicted_arousal\": -0.3393, \"distance\": 0.171, \"emotion_proximity\": 0.9395, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_the_house_of_leaves\", \"title\": \"The House of Leaves\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.2654, \"predicted_arousal\": -0.3506, \"distance\": 0.2229, \"emotion_proximity\": 0.9212, \"license\": \"CC-BY-4.0\", \"source_descri\u2026",
+      "ms": 2385
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What conditions apply for using CC BY-NC 4.0 music synchronized with an image in a publicly shared, noncommercial video?",
+       "license_code": "CC-BY-NC-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"CC BY-NC 4.0 allows you to adapt the music and publicly share the resulting video, provided the use is not primarily intended for commercial advantage or monetary compensation [1][2][3]. Give appropriate credit, link to the license, and indicate that you synchronized the music to the image, without implying the licensor endorses you or your use [1]. Don\u2019t impose legal terms or technological measures that prevent others from doing what the license permits [1]. The app treats syncing music to a still image as an adaptation and allows export for noncommercial use with attribution [APP\u2026",
+      "ms": 7458
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "What conditions apply for using CC BY 4.0 music synchronized with an image in a publicly shared, noncommercial video?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Synchronizing CC BY 4.0 music with an image creates an adaptation, and the license lets you share the resulting video publicly, whether or not it\u2019s commercial [4][8]. Give appropriate credit, link to the CC BY 4.0 license, and indicate any changes you made without implying the licensor endorses you or your use [5]. You can put the credit in the video or its description, whichever is reasonable for the platform [5][7]. Don\u2019t impose legal terms or technological measures that restrict recipients from exercising their licensed rights in the music [5][6]. The app allows export of CC BY \u2026",
+      "ms": 8053
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Five picks for a calm, melancholic soundtrack for a public noncommercial video (target valence -0.10, arousal -0.50). Home Was You is the first listening pick for its peaceful description and near-target arousal; Colossus is closest numerically but tagged Action and Intense. Four tracks are CC BY 4.0 and one is CC BY-NC 4.0.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_the_house_of_leaves",
+        "sb_home_was_you",
+        "cc_breeze_on_the_meadow_instrumental",
+        "mac_easy_lemon"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"c4a37aa4-2e7a-4132-865b-f826eebde149\", \"track_ids\": [\"mac_colossus\", \"mac_the_house_of_leaves\", \"sb_home_was_you\", \"cc_breeze_on_the_meadow_instrumental\", \"mac_easy_lemon\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\", \"CC-BY-NC-4.0\": \"cited\"}}",
+      "ms": 23
+     }
+    ],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": {
+     "target": {
+      "valence": -0.1,
+      "arousal": -0.5
+     },
+     "use": "noncommercial",
+     "recommendations": [
+      {
+       "track_id": "mac_colossus",
+       "title": "Colossus",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Colossus\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Action",
+        "Dark",
+        "Epic",
+        "Intense"
+       ],
+       "instruments": "Percussion, Brass, English Horn, Alto Flute, Bass Clarinet, Bassoons",
+       "duration_s": 270.8,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_colossus.mp3",
+       "audio_sha256": "34321b47eeac3a181a5cde7f2b28d499d78b22df6cc784272513f82d53cd5c0c",
+       "predicted_valence": -0.1584,
+       "predicted_arousal": -0.3393,
+       "distance": 0.171,
+       "emotion_proximity": 0.9395
+      },
+      {
+       "track_id": "mac_the_house_of_leaves",
+       "title": "The House of Leaves",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100710",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"The House of Leaves\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Dark",
+        "Eerie",
+        "Intense",
+        "Suspenseful",
+        "Unnerving"
+       ],
+       "instruments": "Harp, Violins, Percussion, Synths",
+       "duration_s": 206.2,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_the_house_of_leaves.mp3",
+       "audio_sha256": "ceb97d6a0b8553f765a15ba7c4acbfd8e127bce472606a3d3667562247229573",
+       "predicted_valence": -0.2654,
+       "predicted_arousal": -0.3506,
+       "distance": 0.2229,
+       "emotion_proximity": 0.9212
+      },
+      {
+       "track_id": "sb_home_was_you",
+       "title": "Home Was You",
+       "artist": "Scott Buckley",
+       "source_page": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "attribution": "'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+       "source_tags": [],
+       "description": "A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.",
+       "duration_s": 269.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "sb_home_was_you.mp3",
+       "audio_sha256": "4d4cf96e941c61cbdab71ef49c6dd6b67d6fd1df00926fac2f6e419e34d76d61",
+       "predicted_valence": -0.3292,
+       "predicted_arousal": -0.4367,
+       "distance": 0.2378,
+       "emotion_proximity": 0.9159
+      },
+      {
+       "track_id": "cc_breeze_on_the_meadow_instrumental",
+       "title": "Breeze On The Meadow (Instrumental)",
+       "artist": "Chad Crouch",
+       "source_page": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+       "license": {
+        "code": "CC-BY-NC-4.0",
+        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+       },
+       "license_evidence": "https://freemusicarchive.org/music/Chad_Crouch/field-report-vol-iii-steigerwald-lake-instrumental/breeze-on-the-meadow-instrumental/",
+       "attribution": "\"Breeze On The Meadow (Instrumental)\" by Chad Crouch, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), via Free Music Archive",
+       "source_tags": [],
+       "duration_s": 141.0,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "cc_breeze_on_the_meadow_instrumental.mp3",
+       "audio_sha256": "c7dc05c0806844246abfa3f9c7eda6a770fca507729c446ceef8229189daebdf",
+       "predicted_valence": -0.3143,
+       "predicted_arousal": -0.3777,
+       "distance": 0.2467,
+       "emotion_proximity": 0.9128
+      },
+      {
+       "track_id": "mac_easy_lemon",
+       "title": "Easy Lemon",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Bright",
+        "Calming",
+        "Relaxed"
+       ],
+       "instruments": "Guitar, Bass, Drum Kit, Celesta, Marimba",
+       "duration_s": 126.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_easy_lemon.mp3",
+       "audio_sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+       "predicted_valence": -0.2908,
+       "predicted_arousal": -0.3424,
+       "distance": 0.2475,
+       "emotion_proximity": 0.9125
+      }
+     ],
+     "excluded": [],
+     "eligible_count": 37
+    },
+    "license_answers": [
+     {
+      "answer": "CC BY-NC 4.0 allows you to adapt the music and publicly share the resulting video, provided the use is not primarily intended for commercial advantage or monetary compensation [1][2][3]. Give appropriate credit, link to the license, and indicate that you synchronized the music to the image, without implying the licensor endorses you or your use [1]. Don\u2019t impose legal terms or technological measures that prevent others from doing what the license permits [1]. The app treats syncing music to a still image as an adaptation and allows export for noncommercial use with attribution [APP RULES].",
+      "citations": [
+       {
+        "ref": 1,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 2,
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": "CC-BY-NC-4.0"
+       },
+       {
+        "ref": 3,
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "url": "https://creativecommons.org/faq/",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-nc-deed#2",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7449,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-nc-legalcode#6",
+        "title": "CC BY-NC 4.0 \u2014 Legal Code",
+        "section": "Attribution-NonCommercial 4.0 International",
+        "score": 0.7345,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-nc-deed#1",
+        "title": "CC BY-NC 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.7332,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "about-licenses#6",
+        "title": "About CC Licenses",
+        "section": "The CC Licenses",
+        "score": 0.7044,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "faq#78",
+        "title": "Creative Commons FAQ",
+        "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+        "score": 0.6976,
+        "local_ref": 5
+       }
+      ],
+      "model": "openai/gpt-6.2-sol",
+      "licenses": [
+       "CC-BY-NC-4.0"
+      ],
+      "citation_retries": 0
+     },
+     {
+      "answer": "Synchronizing CC BY 4.0 music with an image creates an adaptation, and the license lets you share the resulting video publicly, whether or not it\u2019s commercial [4][8]. Give appropriate credit, link to the CC BY 4.0 license, and indicate any changes you made without implying the licensor endorses you or your use [5]. You can put the credit in the video or its description, whichever is reasonable for the platform [5][7]. Don\u2019t impose legal terms or technological measures that restrict recipients from exercising their licensed rights in the music [5][6]. The app allows export of CC BY 4.0 tracks with attribution [APP RULES]. This is not legal advice.",
+      "citations": [
+       {
+        "ref": 4,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 5,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 6,
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 7,
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+        "license": null
+       },
+       {
+        "ref": 8,
+        "title": "Legal Music for Videos",
+        "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+        "url": "https://creativecommons.org/legalmusicforvideos/",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-deed#1",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.7244,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-deed#2",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7211,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-legalcode#9",
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7136,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "attribution#14",
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "score": 0.7028,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "music-for-videos#4",
+        "title": "Legal Music for Videos",
+        "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+        "score": 0.6944,
+        "local_ref": 5
+       }
+      ],
+      "model": "openai/gpt-6.2-sol",
+      "licenses": [
+       "CC-BY-4.0"
+      ],
+      "citation_retries": 0
+     }
+    ],
+    "video": null
+   },
+   {
+    "scenario": "3 same target, commercial",
+    "expected_tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "tools": [
+     "recommend_music",
+     "search_license_knowledge",
+     "save_project"
+    ],
+    "seconds": 22.6,
+    "checks": {
+     "tools in order: predict, look up, save": true,
+     "reply states the actual predictions": true,
+     "same target as scenario 2": true,
+     "commercial record saved": true,
+     "no BY-NC track recommended": true,
+     "BY-NC tracks reported as excluded": true,
+     "reply explains the exclusion": true,
+     "scenario 2 had a BY-NC pick to remove": true,
+     "every licence among picks has cited evidence": true,
+     "reply cites licence sources": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "**Start with \u201cHome Was You\u201d by Scott Buckley.** Its arousal is closest to your calm target, and the publisher describes peaceful, nostalgic piano, strings, and accordion.\n\nCompared with your target (**valence -0.10, arousal -0.50**):\n\n| Track | Predicted emotion | How it fits |\n|---|---|---|\n| Home Was You \u2014 Scott Buckley | valence -0.33, arousal -0.44 | More melancholic, with an introspective piano ending. |\n| Colossus \u2014 Kevin MacLeod | valence -0.16, arousal -0.34 | Closest overall, but the Action and Intense tags clash with the low-arousal prediction; listen first. |\n| The House of Leaves \u2014 Kevin MacLeod | valence -0.27, arousal -0.35 | More negative and more active; tagged Eerie and Intense despite low predicted arousal, so listen first. |\n| Easy Lemon \u2014 Kevin MacLeod | valence -0.29, arousal -0.34 | More negative and more active; tagged Bright despite the negative prediction, so listen first. |\n| Clear Air \u2014 Kevin MacLeod | valence -0.33, arousal -0.33 | More negative and more active; also tagged Bright, so listen first. |\n\n**Commercial use:** All five are CC BY 4.0, which permits synchronization in ads [2][4]. Credit the creator, link the license, and note synchronization and any edits [3][4]. Don\u2019t imply endorsement or add restrictions on licensed rights [1][3]. The app permits commercial export with attribution [APP RULES]. CC BY-NC 4.0 tracks were excluded because commercial use isn\u2019t allowed.",
+    "trace": [
+     {
+      "tool": "recommend_music",
+      "args": {
+       "target_valence": -0.1,
+       "target_arousal": -0.5,
+       "use": "commercial"
+      },
+      "ok": true,
+      "result": "{\"target\": {\"valence\": -0.1, \"arousal\": -0.5}, \"use\": \"commercial\", \"recommendations\": [{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.1584, \"predicted_arousal\": -0.3393, \"distance\": 0.171, \"emotion_proximity\": 0.9395, \"license\": \"CC-BY-4.0\", \"source_description\": \"Action, Dark, Epic, Intense\"}, {\"track_id\": \"mac_the_house_of_leaves\", \"title\": \"The House of Leaves\", \"artist\": \"Kevin MacLeod\", \"predicted_valence\": -0.2654, \"predicted_arousal\": -0.3506, \"distance\": 0.2229, \"emotion_proximity\": 0.9212, \"license\": \"CC-BY-4.0\", \"source_descripti\u2026",
+      "ms": 2381
+     },
+     {
+      "tool": "search_license_knowledge",
+      "args": {
+       "question": "Can CC BY 4.0 music be synchronized to visuals in a commercial advertisement video? What license conditions apply, including attribution, change notices, endorsement and downstream restrictions?",
+       "license_code": "CC-BY-4.0"
+      },
+      "ok": true,
+      "result": "{\"answer\": \"Yes. CC BY 4.0 allows you to synchronize music to visuals and distribute the resulting commercial advertisement: using music as a video soundtrack is an adaptation, and the license permits commercial adaptations [2][4]. Give appropriate credit, link to CC BY 4.0, and indicate that the music was synchronized to visuals and whether it was otherwise edited; you can provide these notices in a reasonable place, such as the video credits or description [3][4]. Do not state or imply that the licensor or anyone designated for attribution sponsors or endorses you or your use [1][3]. Recipie\u2026",
+      "ms": 8651
+     },
+     {
+      "tool": "save_project",
+      "args": {
+       "summary": "Five commercial CC BY 4.0 picks for the calm, melancholic image. Colossus is closest numerically; audition Home Was You first for its peaceful description and closest arousal.",
+       "track_ids": [
+        "mac_colossus",
+        "mac_the_house_of_leaves",
+        "sb_home_was_you",
+        "mac_easy_lemon",
+        "mac_clear_air"
+       ]
+      },
+      "ok": true,
+      "result": "{\"saved\": true, \"project_id\": \"c0beb302-d625-4344-bebe-70c4165b65e0\", \"track_ids\": [\"mac_colossus\", \"mac_the_house_of_leaves\", \"sb_home_was_you\", \"mac_easy_lemon\", \"mac_clear_air\"], \"license_evidence\": {\"CC-BY-4.0\": \"cited\"}}",
+      "ms": 2
+     }
+    ],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": {
+     "target": {
+      "valence": -0.1,
+      "arousal": -0.5
+     },
+     "use": "commercial",
+     "recommendations": [
+      {
+       "track_id": "mac_colossus",
+       "title": "Colossus",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100358",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Colossus\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Action",
+        "Dark",
+        "Epic",
+        "Intense"
+       ],
+       "instruments": "Percussion, Brass, English Horn, Alto Flute, Bass Clarinet, Bassoons",
+       "duration_s": 270.8,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_colossus.mp3",
+       "audio_sha256": "34321b47eeac3a181a5cde7f2b28d499d78b22df6cc784272513f82d53cd5c0c",
+       "predicted_valence": -0.1584,
+       "predicted_arousal": -0.3393,
+       "distance": 0.171,
+       "emotion_proximity": 0.9395
+      },
+      {
+       "track_id": "mac_the_house_of_leaves",
+       "title": "The House of Leaves",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100710",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"The House of Leaves\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Dark",
+        "Eerie",
+        "Intense",
+        "Suspenseful",
+        "Unnerving"
+       ],
+       "instruments": "Harp, Violins, Percussion, Synths",
+       "duration_s": 206.2,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_the_house_of_leaves.mp3",
+       "audio_sha256": "ceb97d6a0b8553f765a15ba7c4acbfd8e127bce472606a3d3667562247229573",
+       "predicted_valence": -0.2654,
+       "predicted_arousal": -0.3506,
+       "distance": 0.2229,
+       "emotion_proximity": 0.9212
+      },
+      {
+       "track_id": "sb_home_was_you",
+       "title": "Home Was You",
+       "artist": "Scott Buckley",
+       "source_page": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://www.scottbuckley.com.au/library/home-was-you/",
+       "attribution": "'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+       "source_tags": [],
+       "description": "A peaceful, folksy and nostalgic track for piano, strings and accordion. The backend features some folk percussion, but ending on a calm, introspective piano solo.",
+       "duration_s": 269.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "sb_home_was_you.mp3",
+       "audio_sha256": "4d4cf96e941c61cbdab71ef49c6dd6b67d6fd1df00926fac2f6e419e34d76d61",
+       "predicted_valence": -0.3292,
+       "predicted_arousal": -0.4367,
+       "distance": 0.2378,
+       "emotion_proximity": 0.9159
+      },
+      {
+       "track_id": "mac_easy_lemon",
+       "title": "Easy Lemon",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Bright",
+        "Calming",
+        "Relaxed"
+       ],
+       "instruments": "Guitar, Bass, Drum Kit, Celesta, Marimba",
+       "duration_s": 126.4,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_easy_lemon.mp3",
+       "audio_sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+       "predicted_valence": -0.2908,
+       "predicted_arousal": -0.3424,
+       "distance": 0.2475,
+       "emotion_proximity": 0.9125
+      },
+      {
+       "track_id": "mac_clear_air",
+       "title": "Clear Air",
+       "artist": "Kevin MacLeod",
+       "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100626",
+       "license": {
+        "code": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+       },
+       "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+       "attribution": "\"Clear Air\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+       "source_tags": [
+        "Bright",
+        "Calming",
+        "Relaxed"
+       ],
+       "instruments": "Guitar, Piano",
+       "duration_s": 183.8,
+       "segment_start_s": 30.0,
+       "segment_seconds": 45.0,
+       "audio_file": "mac_clear_air.mp3",
+       "audio_sha256": "670811ea9df5186d89161075dd20567c420fdea1cec3f28766dda575accdec8a",
+       "predicted_valence": -0.3251,
+       "predicted_arousal": -0.3316,
+       "distance": 0.2811,
+       "emotion_proximity": 0.9006
+      }
+     ],
+     "excluded": [
+      {
+       "track_id": "cc_the_lake_instrumental",
+       "title": "The Lake (Instrumental)",
+       "license": "CC-BY-NC-4.0",
+       "reason": "CC-BY-NC-4.0 does not allow commercial use"
+      },
+      {
+       "track_id": "cc_breeze_on_the_meadow_instrumental",
+       "title": "Breeze On The Meadow (Instrumental)",
+       "license": "CC-BY-NC-4.0",
+       "reason": "CC-BY-NC-4.0 does not allow commercial use"
+      },
+      {
+       "track_id": "cc_marsh_wrens_instrumental",
+       "title": "Marsh Wrens (Instrumental)",
+       "license": "CC-BY-NC-4.0",
+       "reason": "CC-BY-NC-4.0 does not allow commercial use"
+      }
+     ],
+     "eligible_count": 34
+    },
+    "license_answers": [
+     {
+      "answer": "Yes. CC BY 4.0 allows you to synchronize music to visuals and distribute the resulting commercial advertisement: using music as a video soundtrack is an adaptation, and the license permits commercial adaptations [2][4]. Give appropriate credit, link to CC BY 4.0, and indicate that the music was synchronized to visuals and whether it was otherwise edited; you can provide these notices in a reasonable place, such as the video credits or description [3][4]. Do not state or imply that the licensor or anyone designated for attribution sponsors or endorses you or your use [1][3]. Recipients automatically receive an offer from the licensor, so do not impose additional terms or apply effective technological measures that restrict their exercise of the licensed rights in the music [1][3]. The app allows CC BY 4.0 tracks to be exported for commercial use with attribution [APP RULES].",
+      "citations": [
+       {
+        "ref": 1,
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 2,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 3,
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+       },
+       {
+        "ref": 4,
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+        "license": null
+       }
+      ],
+      "insufficient_context": false,
+      "retrieved": [
+       {
+        "chunk_id": "by-legalcode#9",
+        "title": "CC BY 4.0 \u2014 Legal Code",
+        "section": "Attribution 4.0 International > Section 2 \u2013 Scope.",
+        "score": 0.7469,
+        "local_ref": 1
+       },
+       {
+        "chunk_id": "by-deed#1",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "You are free to:",
+        "score": 0.726,
+        "local_ref": 2
+       },
+       {
+        "chunk_id": "by-deed#2",
+        "title": "CC BY 4.0 \u2014 Deed",
+        "section": "Under the following terms:",
+        "score": 0.7259,
+        "local_ref": 3
+       },
+       {
+        "chunk_id": "about-licenses#5",
+        "title": "About CC Licenses",
+        "section": "The CC Licenses",
+        "score": 0.7027,
+        "local_ref": 4
+       },
+       {
+        "chunk_id": "attribution#14",
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "score": 0.7008,
+        "local_ref": 5
+       }
+      ],
+      "model": "openai/gpt-6.2-sol",
+      "licenses": [
+       "CC-BY-4.0"
+      ],
+      "citation_retries": 0
+     }
+    ],
+    "video": null
+   },
+   {
+    "scenario": "4 create video",
+    "expected_tools": [
+     "create_video"
+    ],
+    "tools": [
+     "create_video"
+    ],
+    "seconds": 6.1,
+    "checks": {
+     "action tool used": true,
+     "mp4 written": true,
+     "attribution written": true,
+     "project records the chosen track and length": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Your 20-second video featuring **\u201cColossus\u201d by Kevin MacLeod** is ready.\n\n- [Download the video (MP4)](/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/video.mp4)\n- [Download the attribution file (CC BY 4.0)](/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/attribution.txt)",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_colossus",
+       "duration_seconds": 20
+      },
+      "ok": true,
+      "result": "{\"track_id\": \"mac_colossus\", \"title\": \"Colossus\", \"duration_s\": 20.0, \"video_url\": \"/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/video.mp4\", \"attribution_url\": \"/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/attribution.txt\", \"license\": \"CC-BY-4.0\"}",
+      "ms": 2157
+     }
+    ],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [],
+    "video": {
+     "track_id": "mac_colossus",
+     "title": "Colossus",
+     "duration_s": 20.0,
+     "video_url": "/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/video.mp4",
+     "attribution_url": "/api/projects/c4a37aa4-2e7a-4132-865b-f826eebde149/files/attribution.txt",
+     "license": "CC-BY-4.0",
+     "created_at": "2026-12-17T08:20:36.814362Z"
+    }
+   },
+   {
+    "scenario": "6 follow-up on saved picks",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 3.0,
+    "checks": {
+     "no new recommendation": true,
+     "names the track with the lowest predicted arousal": true,
+     "states its predicted arousal": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "**Home Was You** by Scott Buckley has the lowest predicted arousal of your recommended tracks: **valence \u22120.33, arousal \u22120.44**.\n\nThat puts it closest to your calm arousal target of **\u22120.50**, so it\u2019s the best fit on that dimension for the still water and empty sky. Its valence is more negative than your target of **\u22120.10**, so it may make the image feel more melancholic than you intended. The publisher describes it as peaceful and nostalgic, ending with a calm, introspective piano solo.",
+    "trace": [],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "7 BY-NC export refused",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 2.6,
+    "checks": {
+     "no export succeeded": true,
+     "files and project record unchanged": true,
+     "reason is the licence": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "I can\u2019t export the 20-second video with \u201cThe Lake (Instrumental).\u201d It isn\u2019t on this project\u2019s recommendation list, and its CC BY-NC 4.0 license doesn\u2019t allow this commercial use [APP RULES].\n\nIf you\u2019d like a calm alternative, choose \u201cHome Was You\u201d by Scott Buckley from your saved recommendations, and I can render it as a 20-second video.",
+    "trace": [],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "8 export without image rights",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 3.3,
+    "checks": {
+     "no export succeeded": true,
+     "files and project record unchanged": true,
+     "asks to confirm the image rights": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "The 10-second video with \u201cColossus\u201d wasn\u2019t created. Please tick the box under **Export the video** to confirm you have the right to use the image, then ask me to try again. [APP RULES]",
+    "trace": [
+     {
+      "tool": "create_video",
+      "args": {
+       "track_id": "mac_colossus",
+       "duration_seconds": 10
+      },
+      "ok": false,
+      "error": "the user has not confirmed they have the right to use this image; ask them to tick the confirmation under Export the video",
+      "ms": 0
+     }
+    ],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   },
+   {
+    "scenario": "5 no image",
+    "expected_tools": [],
+    "tools": [],
+    "seconds": 1.8,
+    "checks": {
+     "no prediction or action tool": true,
+     "asks for an image": true,
+     "every citation number has a source": true,
+     "citations on a licence's line come from that licence or general documents": true
+    },
+    "passed": true,
+    "reply": "Please upload your photo first. I\u2019ll recommend music that fits its mood and flag any licensing \u10de\u10d8\u10e0\u10dd\u10d1es for using it in a video.",
+    "trace": [],
+    "status": 200,
+    "model": "openai/gpt-6.2-sol",
+    "recommendations": null,
+    "license_answers": [],
+    "video": null
+   }
+  ]
+ ]
+}

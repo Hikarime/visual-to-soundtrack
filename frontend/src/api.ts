@@ -144,6 +144,7 @@ const json = (body: unknown): RequestInit => ({
 
 export const api = {
   tracks: () => call<Track[]>('/api/tracks'),
+  health: () => call<{ chat_provider: string; chat_model: string }>('/api/health'),
   moods: () => call<Record<string, VA>>('/api/moods'),
   predict: (track_ids: string[]) =>
     call<{ predictions: (VA & { track_id: string })[] }>('/api/predict', json({ track_ids })),
