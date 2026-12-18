@@ -37,7 +37,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 
 ## How it works
 
-1. **Music emotion model (data mining core).** We train regression models on the DEAM dataset (1,744 45-second clips with human-rated static *valence* and *arousal*). Two kinds of features are compared: 88 hand-crafted openSMILE eGeMAPSv02 functionals, and a 768-value representation from MERT-v1-95M, a music model pretrained without labels (one layer, averaged over time). DEAM audio and catalog audio go through the same extraction functions, so training and inference use identical features. Data is split by artist; Dummy, Ridge, Random Forest and SVR regressors are tuned and compared with grouped cross-validation on the development set, which also chooses the feature set and MERT layer. The chosen setup (eGeMAPS + MERT; Ridge for valence, SVR for arousal) is retrained on all clips for the app.
+1. **Music emotion model (data mining core).** We train regression models on the DEAM dataset (1,744 45-second clips with human-rated static *valence* and *arousal*). Two kinds of features are compared: 88 hand-crafted openSMILE eGeMAPSv02 functionals, and a 768-value representation from MERT-v1-95M, a music model pretrained without labels (one layer, averaged over time). DEAM audio and catalog audio go through the same extraction functions, so training and inference use identical features. Data is split by artist; Ridge, Random Forest and SVR regressors are tuned and compared, against a mean (Dummy) baseline, with grouped cross-validation on the development set, which also chooses the feature set and MERT layer. The chosen setup (eGeMAPS + MERT; Ridge for valence, SVR for arousal) is retrained on all clips for the app.
 2. **Image → target emotion.** The chat model analyses the image and picks mood words from a fixed vocabulary. Each word has a preset valence/arousal coordinate, and their average is the target. A mood the user states explicitly overrides the image, and the user can move the target on the emotion map (or nudge it calmer, more energetic, brighter or more melancholic); the original reading is kept and can be restored.
 3. **Recommendation.** The catalog has 34 CC BY 4.0 tracks plus 3 CC BY-NC 4.0 tracks, chosen to cover calm and energetic, sad and happy music, each represented by a fixed 45-second excerpt. Tracks whose license does not allow the intended use (personal / non-commercial / commercial) are filtered out first, so BY-NC tracks are excluded for commercial use. The model then predicts valence and arousal for the remaining tracks, the predictions are clipped to [-1, 1], and tracks are ranked by Euclidean distance to the target.
 4. **RAG.** Official Creative Commons pages (license deeds, legal code, FAQ, attribution guidance) are split into chunks and embedded offline with Gemini. The precomputed vectors ship with the image and are loaded into Qdrant on first start. The licence texts are nearly identical, so when a question names a licence, retrieval takes passages from that licence's own deed and legal code (three for one licence, two each for two licences) and the rest from general guidance (FAQ, attribution guide). The front matter that every legal code repeats is kept once, as general guidance, so it does not take a licence's own slots. Statements about what a license allows cite retrieved CC passages. Statements about what this app lets you export cite the app's own export rules, which are labelled separately.
@@ -69,7 +69,7 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-op
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
 | M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation, chat-model selection | ✅ Done |
 | M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ✅ Done (v1.0) |
-| M6.5 Extensions | ✓ swap test, ✓ video styling and on-screen credits (v1.1), ✓ publisher-tag check (catalog stays at 37), ✓ target adjustment on the emotion map (v1.2); remaining: optional usability fixes and an image-emotion or external-transfer evaluation | ⏳ |
+| M6.5 Extensions | ✓ swap test, ✓ video styling and on-screen credits (v1.1), ✓ publisher-tag check (catalog stays at 37), ✓ target adjustment on the emotion map (v1.2), ✓ label placement on the map (v1.3); remaining: optional usability fixes and an image-emotion or external-transfer evaluation | ⏳ |
 | M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
 Verified so far:
@@ -106,7 +106,7 @@ backend/     FastAPI app, agent, tests
 frontend/    React app
 scripts/     environment checks, catalog audio download, attribution list, release checks
 eval/        RAG and agent evaluation
-docs/        figures and result tables, planned extensions beyond the current scope
+docs/        figures and result tables
 ```
 
 The implementation plan is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
@@ -134,7 +134,7 @@ On first start the backend loads the precomputed licence-document vectors into Q
 
 To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison).
 
-To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend:v1.2 .` and `docker build -t hikarime/visual-to-soundtrack-frontend:v1.2 frontend` (Compose uses the `v1.2` tag; set `VTS_TAG` to use another).
+To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend:v1.3 .` and `docker build -t hikarime/visual-to-soundtrack-frontend:v1.3 frontend` (Compose uses the `v1.3` tag; set `VTS_TAG` to use another).
 
 ---
 

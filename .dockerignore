@@ -5,6 +5,7 @@
 !catalog/catalog.json
 !catalog/audio/
 !rag/index/
+!ATTRIBUTION.md
 **/__pycache__
 **/*.pyc
 **/*.part

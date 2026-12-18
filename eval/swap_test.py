@@ -1,4 +1,4 @@
-"""Swap test: the recommendation ranking follows the emotion model's predictions (PROJECT_PLAN.md §7, M6.5 ①).
+"""Swap test: the recommendation ranking follows the emotion model's predictions (PROJECT_PLAN.md §5).
 
 The ranking code receives predictions through a function, as the agent's tool does (there, over HTTP from
 /api/predict). Here that function returns the trained model's predictions, then the same predictions with

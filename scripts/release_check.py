@@ -1,4 +1,4 @@
-"""Release acceptance through the public application interface only (PROJECT_PLAN.md §7, M6).
+"""Release acceptance through the public application interface only (PROJECT_PLAN.md §5, §6.2).
 
 Run it against a stack started from the published images in a fresh folder (empty volumes):
 

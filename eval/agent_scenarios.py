@@ -1,4 +1,4 @@
-"""Agent scenario evaluation against the running API (PROJECT_PLAN.md §4.6).
+"""Agent scenario evaluation against the running API (PROJECT_PLAN.md §5).
 
 Eight scenarios; 6-8 check follow-up answers and refused exports (no files written, records unchanged).
 
@@ -149,7 +149,7 @@ def run_once() -> list[dict]:
         results.append({"scenario": name, "expected_tools": expected, "tools": tools_of(r), "seconds": secs,
                         "checks": checks, "passed": all(checks.values()), "reply": r.get("reply"),
                         "trace": r.get("trace"), "status": r["status"], "model": r.get("model"),
-                        # kept in full for the manual review (PROJECT_PLAN.md §4.6)
+                        # kept in full for the manual review (PROJECT_PLAN.md §5)
                         "recommendations": r.get("recommendations"), "license_answers": r.get("license_answers"),
                         "video": r.get("video")})
 

@@ -1,0 +1,44 @@
+Release acceptance, v1.3 (fresh folder: docker-compose.yml + .env only, local images removed, empty volumes)
+hikarime/visual-to-soundtrack-backend:v1.3 "sha256:a04ba765c8ed45f309b97abf6ee4c9568b129d20b632a1925e933e9b97d56ddc"
+hikarime/visual-to-soundtrack-frontend:v1.3 "sha256:f999eaa7242cbf2d9ee750f66cb323a223a5ae4bf144e5fafed2a275c4de6d6e"
+--- full check
+PASS  health  {"model": true, "catalog_tracks": 37, "chat_provider": "OpenRouter", "chat_model": "anthropic/claude-sonnet-5.5", "video_credit": true, "mongo": true, "rag_chunks": 245}
+PASS  OpenAPI documents predict, qa, agent
+PASS  /docs is the Swagger UI
+PASS  frontend served
+PASS  predict: Swagger example  {"track_ids": ["mac_winter_chimes", "sb_penumbra"]}
+PASS  qa: Swagger example answers with citations  model anthropic/claude-sonnet-5.5
+PASS  agent: Swagger example (no project) asks for an image without acting  tools []
+PASS  served catalog matches the release (37 tracks, 3 BY-NC)
+PASS  served predictions match the local model  max difference 0.0e+00 over 37 tracks
+PASS  audio preview answers range requests
+PASS  create noncommercial project
+      target (noncommercial): {'valence': -0.1, 'arousal': -0.5}
+PASS  create commercial project
+      target (commercial): {'valence': -0.126, 'arousal': -0.494}
+PASS  agent recommends and saves (noncommercial)  15.7 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (noncommercial)  6 numbers used, 6 returned
+PASS  non-commercial project keeps BY-NC tracks eligible  37 eligible
+PASS  agent recommends and saves (commercial)  14.4 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (commercial)  4 numbers used, 4 returned
+PASS  commercial project excludes every BY-NC track  3 of 3 excluded, 34 eligible
+PASS  target moved on the map (old matches cleared)
+PASS  matches found for the moved target  {'valence': 0.45, 'arousal': -0.4}
+PASS  original target restored
+PASS  matches found again for the original target
+PASS  agent exports a 5-second video with the requested track  mac_colossus, 5.0 s
+PASS  the video shows the end credit
+PASS  MP4 download  445769 bytes, 5.0 s
+PASS  video answers range requests (seeking in the player)
+PASS  attribution file names the track and licence
+PASS  video, attribution and image served with their types
+28/28 checks passed
+/app/ATTRIBUTION.md
+no .env, no key literals in /app
+--- after docker compose down and up (volumes kept)
+PASS  noncommercial project reopens with its recommendation
+PASS  commercial project reopens with its recommendation
+PASS  old video unchanged after the containers were recreated
+PASS  old attribution unchanged after the containers were recreated
+PASS  old image unchanged after the containers were recreated
+5/5 checks passed

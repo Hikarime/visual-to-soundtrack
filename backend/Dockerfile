@@ -19,6 +19,7 @@ COPY backend/app backend/app
 COPY catalog/catalog.json catalog/catalog.json
 COPY catalog/audio catalog/audio
 COPY rag/index rag/index
+COPY ATTRIBUTION.md ATTRIBUTION.md
 
 # Uploaded images and rendered videos live in /app/media (a volume in docker-compose.yml)
 RUN useradd --create-home --uid 10001 vts && mkdir -p /app/media && chown vts /app/media

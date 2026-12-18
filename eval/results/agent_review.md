@@ -1,7 +1,7 @@
 # Agent scenario review
 
 Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `anthropic/claude-sonnet-5.5`
-through OpenRouter), in addition to the automatic checks in `eval/agent_scenarios.py`. Criteria from `PROJECT_PLAN.md` §4.6.
+through OpenRouter), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in `PROJECT_PLAN.md` §5.
 
 ## Result
 

@@ -162,6 +162,7 @@ textarea::placeholder, input::placeholder { color: var(--faint); }
 .map-target { fill: none; stroke: var(--accent); stroke-width: 2.4; }
 .map-rank { fill: var(--ink); font-size: 12px; font-weight: 600; pointer-events: none; }
 .map.editable { cursor: crosshair; }
+.map-leader { stroke: #D5DCEB; stroke-width: 0.8; opacity: 0.6; pointer-events: none; }
 .map-target.pending { stroke-dasharray: 4 3; }
 .map-pending, .map-glow, .map-target, .map-link, .map-image, .map-label, .map-pick, .map-word { pointer-events: none; }
 .target-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
