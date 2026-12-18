@@ -1,0 +1,341 @@
+{
+ "check_set": {
+  "tracks": 58,
+  "valence_labelled": 58,
+  "positive": 38,
+  "calm_and_bright": 26
+ },
+ "deployed_model": {
+  "tag_valence_auc": {
+   "pooled": 0.541,
+   "catalog": 0.818,
+   "extra": 0.21
+  },
+  "calm_bright_predicted_negative_valence": "24/26",
+  "calm_bright_predicted_positive": "2/26",
+  "extra_pieces_by_region": {
+   "calm": {
+    "reached_target_region": 0,
+    "n": 16,
+    "regions": {
+     "negative-calm": 16
+    }
+   },
+   "tense": {
+    "reached_target_region": 0,
+    "n": 14,
+    "regions": {
+     "negative-calm": 8,
+     "positive-calm": 1,
+     "positive-energetic": 5
+    }
+   }
+  },
+  "extra_pieces": [
+   {
+    "title": "Evening",
+    "group": "calm",
+    "valence": -0.2888,
+    "arousal": -0.341
+   },
+   {
+    "title": "Canon in D for Two Harps",
+    "group": "calm",
+    "valence": -0.4668,
+    "arousal": -0.492
+   },
+   {
+    "title": "Crinoline Dreams",
+    "group": "calm",
+    "valence": -0.189,
+    "arousal": -0.2521
+   },
+   {
+    "title": "Reawakening",
+    "group": "calm",
+    "valence": -0.5943,
+    "arousal": -0.6081
+   },
+   {
+    "title": "Inner Light",
+    "group": "calm",
+    "valence": -0.3341,
+    "arousal": -0.2721
+   },
+   {
+    "title": "Reunited",
+    "group": "calm",
+    "valence": -0.3588,
+    "arousal": -0.3132
+   },
+   {
+    "title": "Senbazuru",
+    "group": "calm",
+    "valence": -0.3518,
+    "arousal": -0.3699
+   },
+   {
+    "title": "Enchanted Journey",
+    "group": "calm",
+    "valence": -0.3848,
+    "arousal": -0.5107
+   },
+   {
+    "title": "Gymnopedie No. 1",
+    "group": "calm",
+    "valence": -0.5373,
+    "arousal": -0.4949
+   },
+   {
+    "title": "Autumn Day",
+    "group": "calm",
+    "valence": -0.3096,
+    "arousal": -0.1858
+   },
+   {
+    "title": "Silver Blue Light",
+    "group": "calm",
+    "valence": -0.5816,
+    "arousal": -0.5704
+   },
+   {
+    "title": "Porch Swing Days - slower",
+    "group": "calm",
+    "valence": -0.1349,
+    "arousal": -0.1727
+   },
+   {
+    "title": "Somewhere Sunny (ver 2)",
+    "group": "calm",
+    "valence": -0.2811,
+    "arousal": -0.27
+   },
+   {
+    "title": "Water Droplets on the River",
+    "group": "calm",
+    "valence": -0.3722,
+    "arousal": -0.3065
+   },
+   {
+    "title": "Ranz des Vaches",
+    "group": "calm",
+    "valence": -0.4983,
+    "arousal": -0.3264
+   },
+   {
+    "title": "Simple Duet",
+    "group": "calm",
+    "valence": -0.3012,
+    "arousal": -0.2569
+   },
+   {
+    "title": "Aggressor",
+    "group": "tense",
+    "valence": 0.2136,
+    "arousal": 0.3217
+   },
+   {
+    "title": "Darkling",
+    "group": "tense",
+    "valence": 0.0283,
+    "arousal": -0.0353
+   },
+   {
+    "title": "Division",
+    "group": "tense",
+    "valence": -0.2916,
+    "arousal": -0.2468
+   },
+   {
+    "title": "Crypto",
+    "group": "tense",
+    "valence": -0.2818,
+    "arousal": -0.3716
+   },
+   {
+    "title": "Drums of the Deep",
+    "group": "tense",
+    "valence": -0.3974,
+    "arousal": -0.2818
+   },
+   {
+    "title": "Hitman",
+    "group": "tense",
+    "valence": 0.1437,
+    "arousal": 0.0368
+   },
+   {
+    "title": "Summon the Rawk",
+    "group": "tense",
+    "valence": 0.113,
+    "arousal": 0.1519
+   },
+   {
+    "title": "Club Diver",
+    "group": "tense",
+    "valence": 0.1199,
+    "arousal": 0.2234
+   },
+   {
+    "title": "Volatile Reaction",
+    "group": "tense",
+    "valence": 0.0546,
+    "arousal": 0.075
+   },
+   {
+    "title": "Stormfront",
+    "group": "tense",
+    "valence": -0.3549,
+    "arousal": -0.3011
+   },
+   {
+    "title": "Satiate - only strings",
+    "group": "tense",
+    "valence": -0.2713,
+    "arousal": -0.4949
+   },
+   {
+    "title": "Hall of the Mountain King",
+    "group": "tense",
+    "valence": -0.2246,
+    "arousal": -0.3113
+   },
+   {
+    "title": "Constance",
+    "group": "tense",
+    "valence": -0.4208,
+    "arousal": -0.2922
+   },
+   {
+    "title": "The Escalation",
+    "group": "tense",
+    "valence": -0.3132,
+    "arousal": -0.2913
+   }
+  ]
+ },
+ "dev_rated_corr_valence_arousal": 0.609,
+ "variants": [
+  {
+   "layers": "L7",
+   "weighting": "none",
+   "alpha": 1000,
+   "cv_mae": 0.146,
+   "quadrant_macro_mae": 0.1588,
+   "per_quadrant_mae": {
+    "negative-calm": 0.143,
+    "negative-energetic": 0.204,
+    "positive-calm": 0.164,
+    "positive-energetic": 0.124
+   },
+   "tag_valence_auc": {
+    "pooled": 0.538,
+    "catalog": 0.826,
+    "extra": 0.205
+   },
+   "calm_bright_predicted_positive": "2/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.755
+  },
+  {
+   "layers": "L7",
+   "weighting": "quadrant-balanced",
+   "alpha": 1000,
+   "cv_mae": 0.1506,
+   "quadrant_macro_mae": 0.1613,
+   "per_quadrant_mae": {
+    "negative-calm": 0.147,
+    "negative-energetic": 0.197,
+    "positive-calm": 0.168,
+    "positive-energetic": 0.133
+   },
+   "tag_valence_auc": {
+    "pooled": 0.514,
+    "catalog": 0.818,
+    "extra": 0.147
+   },
+   "calm_bright_predicted_positive": "2/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.732
+  },
+  {
+   "layers": "mean5-9",
+   "weighting": "none",
+   "alpha": 1000,
+   "cv_mae": 0.1467,
+   "quadrant_macro_mae": 0.1596,
+   "per_quadrant_mae": {
+    "negative-calm": 0.142,
+    "negative-energetic": 0.204,
+    "positive-calm": 0.166,
+    "positive-energetic": 0.125
+   },
+   "tag_valence_auc": {
+    "pooled": 0.57,
+    "catalog": 0.803,
+    "extra": 0.277
+   },
+   "calm_bright_predicted_positive": "3/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.749
+  },
+  {
+   "layers": "mean5-9",
+   "weighting": "quadrant-balanced",
+   "alpha": 3000,
+   "cv_mae": 0.1522,
+   "quadrant_macro_mae": 0.162,
+   "per_quadrant_mae": {
+    "negative-calm": 0.146,
+    "negative-energetic": 0.194,
+    "positive-calm": 0.169,
+    "positive-energetic": 0.14
+   },
+   "tag_valence_auc": {
+    "pooled": 0.543,
+    "catalog": 0.795,
+    "extra": 0.237
+   },
+   "calm_bright_predicted_positive": "3/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.741
+  },
+  {
+   "layers": "cat5,7,9",
+   "weighting": "none",
+   "alpha": 3000,
+   "cv_mae": 0.1463,
+   "quadrant_macro_mae": 0.1585,
+   "per_quadrant_mae": {
+    "negative-calm": 0.142,
+    "negative-energetic": 0.203,
+    "positive-calm": 0.163,
+    "positive-energetic": 0.126
+   },
+   "tag_valence_auc": {
+    "pooled": 0.546,
+    "catalog": 0.811,
+    "extra": 0.228
+   },
+   "calm_bright_predicted_positive": "3/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.755
+  },
+  {
+   "layers": "cat5,7,9",
+   "weighting": "quadrant-balanced",
+   "alpha": 3000,
+   "cv_mae": 0.1499,
+   "quadrant_macro_mae": 0.1602,
+   "per_quadrant_mae": {
+    "negative-calm": 0.145,
+    "negative-energetic": 0.196,
+    "positive-calm": 0.166,
+    "positive-energetic": 0.135
+   },
+   "tag_valence_auc": {
+    "pooled": 0.533,
+    "catalog": 0.811,
+    "extra": 0.183
+   },
+   "calm_bright_predicted_positive": "2/26",
+   "corr_out_of_fold_valence_vs_rated_arousal": 0.735
+  }
+ ],
+ "decision": "keep the current model: no variant meets the criteria"
+}

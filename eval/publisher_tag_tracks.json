@@ -1,0 +1,384 @@
+{
+ "source": "incompetech.com (Kevin MacLeod, CC BY 4.0); publisher feel tags from https://incompetech.com/music/royalty-free/pieces.json",
+ "selection": "calm group: tagged Calming or Relaxed and Bright or Uplifting, none of Dark, Somber, Eerie, Unnerving, Mysterious, Intense, Suspenseful, Aggressive, Action, Driving, Epic, Humorous, Bouncy, Grooving; tense group: tagged Intense, Suspenseful, Aggressive or Action and Dark, Unnerving or Eerie, none of Bright, Uplifting, Calming, Relaxed, Humorous, Bouncy; 1-10 minutes long; not already in the catalog; picked for varied instrumentation",
+ "tracks": [
+  {
+   "title": "Evening",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitar, Cello, Oboe",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300002"
+  },
+  {
+   "title": "Canon in D for Two Harps",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Concert Harps",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20for%20Two%20Harps.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000015"
+  },
+  {
+   "title": "Crinoline Dreams",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Piano, Violin, Viola, Bass, Cello, Double Bass",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crinoline%20Dreams.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700073"
+  },
+  {
+   "title": "Reawakening",
+   "group": "calm",
+   "feel": [
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Piano, Cello",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Reawakening.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400017"
+  },
+  {
+   "title": "Inner Light",
+   "group": "calm",
+   "feel": [
+    "Calming",
+    "Uplifting",
+    "Relaxed"
+   ],
+   "instruments": "Glockenspiel, Dulcimer, Bass, Drum Kit, Voice",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inner%20Light.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300021"
+  },
+  {
+   "title": "Reunited",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Piano, Cellos, Violins, Drum Kit",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Reunited.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200068"
+  },
+  {
+   "title": "Senbazuru",
+   "group": "calm",
+   "feel": [
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Koto, Synth, Cello, Flute",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Senbazuru.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100821"
+  },
+  {
+   "title": "Enchanted Journey",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Mystical",
+    "Uplifting"
+   ],
+   "instruments": "Harp",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Journey.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100799"
+  },
+  {
+   "title": "Gymnopedie No. 1",
+   "group": "calm",
+   "feel": [
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Piano",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787"
+  },
+  {
+   "title": "Autumn Day",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming"
+   ],
+   "instruments": "Guitar, Bass, Drum Kit, Strings, Piano, Choir",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100765"
+  },
+  {
+   "title": "Silver Blue Light",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed"
+   ],
+   "instruments": "Guitar, Synths",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Silver%20Blue%20Light.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100718"
+  },
+  {
+   "title": "Porch Swing Days - slower",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Guitars, Bass, Drum Kit, Percussion, Voice",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Swing%20Days%20-%20slower.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100715"
+  },
+  {
+   "title": "Somewhere Sunny (ver 2)",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Guitar",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Somewhere%20Sunny%20%28ver%202%29.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100567"
+  },
+  {
+   "title": "Water Droplets on the River",
+   "group": "calm",
+   "feel": [
+    "Bright",
+    "Calming",
+    "Uplifting"
+   ],
+   "instruments": "Piano",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Water%20Droplets%20on%20the%20River.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100427"
+  },
+  {
+   "title": "Ranz des Vaches",
+   "group": "calm",
+   "feel": [
+    "Calming",
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "English Horn, Flute, Bassoons, Strings",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ranz%20des%20Vaches.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100676"
+  },
+  {
+   "title": "Simple Duet",
+   "group": "calm",
+   "feel": [
+    "Relaxed",
+    "Uplifting"
+   ],
+   "instruments": "Piano, Violin",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Simple%20Duet.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100074"
+  },
+  {
+   "title": "Aggressor",
+   "group": "tense",
+   "feel": [
+    "Action",
+    "Driving",
+    "Dark"
+   ],
+   "instruments": "Drums, Violins, Violas, Cellos, Basses, Tubas, Trombones, French Horns, Cimbasso, Trumpet, Xylophone",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Aggressor.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700051"
+  },
+  {
+   "title": "Darkling",
+   "group": "tense",
+   "feel": [
+    "Action",
+    "Driving",
+    "Dark"
+   ],
+   "instruments": "Percussion, Violins, Violas, Cellos, Basses, Flutes, Clarinets",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkling.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700050"
+  },
+  {
+   "title": "Division",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Driving",
+    "Intense"
+   ],
+   "instruments": "Piano, Basses, Cellos, Flutes, Clarinets, Oboes, English Horn, Percussion",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Division.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700027"
+  },
+  {
+   "title": "Crypto",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Eerie",
+    "Unnerving",
+    "Suspenseful"
+   ],
+   "instruments": "Flute, Percussion, Synths",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crypto.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600013"
+  },
+  {
+   "title": "Drums of the Deep",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Suspenseful",
+    "Unnerving"
+   ],
+   "instruments": "Percussion, Strings",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Drums%20of%20the%20Deep.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400021"
+  },
+  {
+   "title": "Hitman",
+   "group": "tense",
+   "feel": [
+    "Action",
+    "Dark",
+    "Driving",
+    "Epic",
+    "Intense"
+   ],
+   "instruments": "Basses, Violins, Choir, Percussion",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300013"
+  },
+  {
+   "title": "Summon the Rawk",
+   "group": "tense",
+   "feel": [
+    "Aggressive",
+    "Dark",
+    "Driving",
+    "Grooving",
+    "Intense"
+   ],
+   "instruments": "Bass, Guitar, Drum Kit, Synth",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Summon%20the%20Rawk.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200050"
+  },
+  {
+   "title": "Club Diver",
+   "group": "tense",
+   "feel": [
+    "Aggressive",
+    "Dark",
+    "Driving",
+    "Grooving",
+    "Intense",
+    "Unnerving"
+   ],
+   "instruments": "Synths, Percussion, Drum Kit",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Club%20Diver.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200020"
+  },
+  {
+   "title": "Volatile Reaction",
+   "group": "tense",
+   "feel": [
+    "Action",
+    "Aggressive",
+    "Dark",
+    "Intense"
+   ],
+   "instruments": "Brass, Trombone, French Horn, Tuba, Contrabassoon, Bassoon, Bass Clarinet, Clarinet, Flute, Piccolo, Violin, Viola, Cello, Bass, Percussion",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400039"
+  },
+  {
+   "title": "Stormfront",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Epic",
+    "Intense",
+    "Suspenseful",
+    "Unnerving"
+   ],
+   "instruments": "Percussion, Synths",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Stormfront.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200043"
+  },
+  {
+   "title": "Satiate - only strings",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Intense",
+    "Suspenseful",
+    "Unnerving"
+   ],
+   "instruments": "Strings",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Satiate%20Strings.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200056"
+  },
+  {
+   "title": "Hall of the Mountain King",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Driving",
+    "Epic",
+    "Intense"
+   ],
+   "instruments": "Orchestra",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hall%20of%20the%20Mountain%20King.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200072"
+  },
+  {
+   "title": "Constance",
+   "group": "tense",
+   "feel": [
+    "Action",
+    "Dark",
+    "Epic",
+    "Intense",
+    "Mysterious",
+    "Suspenseful"
+   ],
+   "instruments": "Marimba, Xylophone, Basses, Percussion, Synths",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Constance.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100850"
+  },
+  {
+   "title": "The Escalation",
+   "group": "tense",
+   "feel": [
+    "Dark",
+    "Driving",
+    "Action",
+    "Intense"
+   ],
+   "instruments": "Percussion, Basses, Strings",
+   "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Escalation.mp3",
+   "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400041"
+  }
+ ]
+}
