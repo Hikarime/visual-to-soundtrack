@@ -160,3 +160,16 @@ def test_health_names_where_images_and_questions_are_sent(client, monkeypatch):
                                                               gemini_model="gemini-3.5-flash-lite"))
     h = client.get("/api/health").json()
     assert h["chat_provider"] == "Gemini API" and h["chat_model"] == "gemini-3.5-flash-lite"
+
+
+def test_ranking_follows_the_predictions_it_is_given():
+    """Swap test in miniature (eval/swap_test.py runs it for every mood target): exchanging two tracks'
+    predicted values exchanges their places and leaves the others where they were."""
+    ids = list(catalog.tracks())
+    preds = {t: {"valence": -0.9 + 0.05 * i, "arousal": -0.9 + 0.05 * i} for i, t in enumerate(ids)}
+    rank = lambda p: [r["track_id"] for r in recommend(-0.9, -0.9, "personal", lambda tids: [p[t] for t in tids],
+                                                       k=len(ids))["recommendations"]]
+    base = rank(preds)
+    a, b = base[0], base[-1]
+    swapped = rank({**preds, a: preds[b], b: preds[a]})
+    assert swapped[0] == b and swapped[-1] == a and swapped[1:-1] == base[1:-1]

@@ -1,0 +1,20 @@
+{
+ "targets": 22,
+ "uses": [
+  "noncommercial",
+  "commercial"
+ ],
+ "seed": 7,
+ "pair_swaps": {
+  "runs": 132,
+  "swapped_places": 132,
+  "others_unchanged": 132,
+  "top5_changed_when_first_and_last_swap": 44,
+  "first_last_runs": 44
+ },
+ "permutations": {
+  "runs": 880,
+  "follows_new_values": 880,
+  "with_ties": 140
+ }
+}
