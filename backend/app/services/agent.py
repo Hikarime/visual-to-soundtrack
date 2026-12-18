@@ -187,16 +187,22 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
                                  track["segment_seconds"]))
             # Render and write to temporary files first, so a failure leaves the previous video intact.
             tmp = uuid.uuid4().hex  # unique temporary names: concurrent exports cannot clash
-            media.render_video(folder / "image.jpg", s.audio_dir / track["audio_file"],
-                               track["segment_start_s"], duration, folder / f"video.{tmp}.mp4")
-            (folder / f"attribution.{tmp}.txt").write_text(
-                media.attribution_text(track, track["segment_start_s"], duration), encoding="utf-8")
-            os.replace(folder / f"video.{tmp}.mp4", folder / "video.mp4")
-            os.replace(folder / f"attribution.{tmp}.txt", folder / "attribution.txt")
+            tmp_video, tmp_credit = folder / f"video.{tmp}.mp4", folder / f"attribution.{tmp}.txt"
+            try:
+                on_screen = media.render_video(folder / "image.jpg", s.audio_dir / track["audio_file"],
+                                               track["segment_start_s"], duration, tmp_video,
+                                               credit=media.credit_lines(track))
+                tmp_credit.write_text(media.attribution_text(track, track["segment_start_s"], duration, on_screen),
+                                      encoding="utf-8")
+                os.replace(tmp_video, folder / "video.mp4")
+                os.replace(tmp_credit, folder / "attribution.txt")
+            finally:  # a failed render leaves no partial files behind
+                tmp_video.unlink(missing_ok=True)
+                tmp_credit.unlink(missing_ok=True)
             video = {"track_id": track_id, "title": track["title"], "duration_s": duration,
                      "video_url": f"/api/projects/{project['_id']}/files/video.mp4",
                      "attribution_url": f"/api/projects/{project['_id']}/files/attribution.txt",
-                     "license": track["license"]["code"], "created_at": db.now()}
+                     "license": track["license"]["code"], "credit_on_screen": on_screen, "created_at": db.now()}
             res = db.sync_database().projects.update_one({"_id": project["_id"]}, {"$set": {"video": video}})
             if res.matched_count != 1:
                 raise ValueError("project record not found")

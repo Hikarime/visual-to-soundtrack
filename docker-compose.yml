@@ -3,14 +3,14 @@
 #   open http://localhost:8080 (app) or http://localhost:8080/docs (API); only this computer can reach it
 services:
   frontend:
-    image: hikarime/visual-to-soundtrack-frontend:${VTS_TAG:-v1.0}
+    image: hikarime/visual-to-soundtrack-frontend:${VTS_TAG:-v1.1}
     ports: ["127.0.0.1:8080:8080"]
     depends_on:
       backend: { condition: service_healthy }
     restart: unless-stopped
 
   backend:
-    image: hikarime/visual-to-soundtrack-backend:${VTS_TAG:-v1.0}
+    image: hikarime/visual-to-soundtrack-backend:${VTS_TAG:-v1.1}
     env_file: [.env]
     environment:
       MONGO_URL: mongodb://mongo:27017

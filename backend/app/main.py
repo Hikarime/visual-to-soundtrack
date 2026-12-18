@@ -6,10 +6,11 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.concurrency import run_in_threadpool
 
 from app.api import agent, predict, projects, qa, tracks
 from app.config import get_settings
-from app.services import catalog, db, emotion_model, rag
+from app.services import catalog, db, emotion_model, media, rag
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -18,6 +19,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 async def lifespan(app: FastAPI):
     emotion_model.bundle()  # load the model once at startup
     catalog.tracks()
+    await run_in_threadpool(media.drawtext_supported)  # warm the probe, so health checks answer at once
     try:
         rag.ensure_index()  # first start: load precomputed vectors into Qdrant
     except rag.RAGUnavailable as e:  # Qdrant down: start anyway and keep loading the index in the background
@@ -48,7 +50,9 @@ async def health() -> dict:
     status = {"model": True, "catalog_tracks": len(catalog.tracks()),
               # where uploaded images and questions are sent (shown next to the upload box)
               "chat_provider": "OpenRouter" if s.provider == "openrouter" else "Gemini API",
-              "chat_model": s.provider_model(s.chat_models[0])}
+              "chat_model": s.provider_model(s.chat_models[0]),
+              # whether exported videos can show the end credit (the Docker image can)
+              "video_credit": await run_in_threadpool(media.drawtext_supported)}
     try:
         await db.database().command("ping")
         status["mongo"] = True

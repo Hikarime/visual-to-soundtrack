@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import io
+import os
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -79,6 +81,88 @@ def test_render_video_produces_h264_aac(tmp_path):
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name", "-of", "csv=p=0",
                             str(out)], capture_output=True, text=True, check=True).stdout.split()
     assert probe == ["h264", "aac"]
+
+
+def test_credit_lines_name_title_artist_licence_and_source():
+    track = catalog.get("mac_colossus")
+    title, who, where = media.credit_lines(track)
+    assert title == track["title"] and who == "Kevin MacLeod  ·  CC BY 4.0"
+    assert where == "incompetech.com  ·  creativecommons.org/licenses/by/4.0"
+
+
+@pytest.mark.parametrize("seconds", [5, 20, 45])
+def test_end_credit_is_fully_visible_before_the_fade_to_black(seconds):
+    credit_at, fade_out = media.credit_timing(seconds)
+    visible = (seconds - fade_out) - (credit_at + 0.8)  # after the text has faded in, before the fade-out
+    assert visible >= 1.5 and credit_at >= seconds * 0.4
+
+
+def test_attribution_says_whether_the_video_shows_the_credit():
+    track = catalog.get("mac_colossus")
+    assert "shows this credit at the end" in media.attribution_text(track, 0, 10, on_screen=True)
+    assert "shows this credit" not in media.attribution_text(track, 0, 10, on_screen=False)
+
+
+def test_failed_text_probe_is_retried_later(monkeypatch):
+    calls = []
+
+    def timeout(*a, **kw):
+        calls.append(1)
+        raise subprocess.TimeoutExpired("ffmpeg", 30)
+
+    monkeypatch.setattr(media, "_drawtext", {"ok": False, "checked_at": float("-inf")})
+    monkeypatch.setattr(media.subprocess, "run", timeout)
+    assert media.drawtext_supported() is False and media.drawtext_supported() is False and len(calls) == 1
+    media._drawtext["checked_at"] -= media.PROBE_RETRY_S + 1
+    assert media.drawtext_supported() is False and len(calls) == 2
+
+
+def test_a_failed_credited_render_is_redone_without_the_credit(tmp_path, monkeypatch):
+    media.save_image(_png_bytes((320, 240)), tmp_path / "image.jpg")
+    calls = []
+
+    def ffmpeg(cmd, **kw):
+        out = Path(cmd[-1])
+        with_credit = "drawtext" in " ".join(cmd)
+        calls.append(with_credit)
+        out.write_bytes(b"partial" if with_credit else b"complete video")
+        return subprocess.CompletedProcess(cmd, 1 if with_credit else 0, "", "drawtext failed" if with_credit else "")
+
+    monkeypatch.setattr(media, "drawtext_supported", lambda: True)
+    monkeypatch.setattr(media.subprocess, "run", ffmpeg)
+    out = tmp_path / "video.mp4"
+    shown = media.render_video(tmp_path / "image.jpg", tmp_path / "tone.mp3", 0, 5, out,
+                               credit=media.credit_lines(catalog.get("mac_colossus")))
+    assert shown is False and calls == [True, False] and out.read_bytes() == b"complete video"
+
+
+# In the Docker image the credit must render: run there with VTS_REQUIRE_DRAWTEXT=1 so the test cannot be skipped.
+@pytest.mark.skipif(not media.drawtext_supported() and not os.environ.get("VTS_REQUIRE_DRAWTEXT"),
+                    reason="this FFmpeg cannot draw text (the Docker image can)")
+def test_render_draws_the_end_credit(tmp_path):
+    media.save_image(_png_bytes((600, 900)), tmp_path / "image.jpg")  # portrait: blurred fill at the sides
+    tone = tmp_path / "tone.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=8",
+                    str(tone)], check=True)
+    plain, credited = tmp_path / "plain.mp4", tmp_path / "credited.mp4"
+    media.render_video(tmp_path / "image.jpg", tone, 0, 5, plain)
+    assert media.render_video(tmp_path / "image.jpg", tone, 0, 5, credited,
+                              credit=media.credit_lines(catalog.get("mac_colossus")))
+
+    def frame(video, at):
+        return subprocess.run(["ffmpeg", "-v", "error", "-ss", str(at), "-i", str(video), "-frames:v", "1",
+                               "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+
+    assert frame(plain, 1.0) == frame(credited, 1.0)  # identical before the credit starts
+    lit, bare = frame(credited, 3.6), frame(plain, 3.6)  # credit fully visible, before the fade to black
+
+    def brightest(img, top, height):
+        rows = range(top, top + height)
+        return max(max(img[r * media.WIDTH + 560: r * media.WIDTH + 1360]) for r in rows)
+
+    # each of the three lines puts near-white text where the plain video and the shade alone are darker
+    for top, height in [(648, 110), (776, 46), (834, 34)]:
+        assert brightest(lit, top, height) > 200 and brightest(lit, top, height) > brightest(bare, top, height) + 40
 
 
 # ---- agent tools ------------------------------------------------------------------------------
@@ -191,9 +275,28 @@ def test_create_video_renders_and_saves(fake_db, monkeypatch, tmp_path):
     out = _tools({"_id": "p2", "use": "personal"}, [], state)["create_video"].invoke(
         {"track_id": "mac_lithium", "duration_seconds": 6})
     assert out["video_url"].endswith("video.mp4") and (folder / "video.mp4").stat().st_size > 1000
-    assert not (folder / "video.tmp.mp4").exists()
+    assert not list(folder.glob("video.*.mp4")) and not list(folder.glob("attribution.*.txt"))
     assert "Kevin MacLeod" in (folder / "attribution.txt").read_text(encoding="utf-8")
     assert fake_db.updates and state["video"]["track_id"] == "mac_lithium"
+    on_screen = "shows this credit at the end" in (folder / "attribution.txt").read_text(encoding="utf-8")
+    assert state["video"]["credit_on_screen"] is on_screen  # the record and the credits file agree
+
+
+def test_failed_render_leaves_no_partial_files(fake_db, monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "media_dir", tmp_path)
+    folder = tmp_path / "projects" / "p2b"
+    media.save_image(_png_bytes((320, 240)), folder / "image.jpg")
+    fake_db.doc = {"recommendation": {"track_ids": ["mac_lithium"]}}
+
+    def half_written(image, audio, start, seconds, out, credit=None):
+        out.write_bytes(b"partial")
+        raise media.MediaError("ffmpeg failed: disk full")
+
+    monkeypatch.setattr(media, "render_video", half_written)
+    out = _tools({"_id": "p2b", "use": "personal"}, [], {})["create_video"].invoke(
+        {"track_id": "mac_lithium", "duration_seconds": 6})
+    assert "ffmpeg failed" in out["error"]
+    assert not list(folder.glob("video*")) and not list(folder.glob("attribution*"))
 
 
 def test_save_project_requires_recommendation_and_licence_lookups(fake_db, monkeypatch):

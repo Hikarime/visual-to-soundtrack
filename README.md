@@ -44,7 +44,7 @@ Offline steps, which are not part of the running app: DEAM feature extraction, m
 5. **Agent.** A LangGraph agent with four tools:
    - `recommend_music` (prediction; calls `/api/predict` over HTTP)
    - `search_license_knowledge` (retrieval)
-   - `create_video` (action; FFmpeg render plus attribution)
+   - `create_video` (action; FFmpeg render: a slow push-in over the image, fitted on a blurred copy of itself when it is not 16:9, fades, and an end credit with title, artist, licence and source; plus an attribution file)
    - `save_project` (action; MongoDB)
 
    It picks only the tools a request needs. For a soundtrack request, its reply explains each pick with the model's predicted emotion and the retrieved license conditions. Every request, tool call and reply is stored.
@@ -69,7 +69,7 @@ Python 3.13 · FastAPI · scikit-learn · opensmile · LangGraph + `langchain-op
 | M4 Frontend | Studio page, License assistant, Saved projects | ✅ Done |
 | M5 Data mining & evaluation | Algorithm and feature-set selection on the development set, offline recommendation evaluation, catalog vs DEAM comparison, larger catalog, RAG and agent evaluation, chat-model selection | ✅ Done |
 | M6 Deployment | Dockerfiles, Compose, Docker Hub images, fresh-environment test | ✅ Done (v1.0) |
-| M6.5 Extensions | Swap test, video styling and on-screen credits, second catalog expansion (calm-positive and tense gaps), target adjustment on the emotion map; optional: usability fixes, an image-emotion or external-transfer evaluation, multi-layer MERT | ☐ |
+| M6.5 Extensions | ✓ swap test, ✓ video styling and on-screen credits (v1.1); next: second catalog expansion (calm-positive and tense gaps), target adjustment on the emotion map; optional: usability fixes, an image-emotion or external-transfer evaluation, multi-layer MERT | ⏳ |
 | M7 Report & submission | Architecture diagram, report, demo video | ☐ |
 
 Verified so far:
@@ -134,7 +134,7 @@ On first start the backend loads the precomputed licence-document vectors into Q
 
 To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison).
 
-To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend:v1.0 .` and `docker build -t hikarime/visual-to-soundtrack-frontend:v1.0 frontend` (Compose uses the `v1.0` tag; set `VTS_TAG` to use another).
+To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend:v1.1 .` and `docker build -t hikarime/visual-to-soundtrack-frontend:v1.1 frontend` (Compose uses the `v1.1` tag; set `VTS_TAG` to use another).
 
 ---
 

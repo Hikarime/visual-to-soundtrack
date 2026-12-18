@@ -56,7 +56,15 @@ export type Video = {
   video_url: string
   attribution_url: string
   license: string
+  credit_on_screen?: boolean
+  created_at?: string
 }
+
+/** A video file URL that changes with every export, so a re-export of the same track is never served from cache. */
+export const exportUrl = (url: string, v: Video) =>
+  `${url}?v=${encodeURIComponent(v.created_at ?? `${v.track_id}-${v.duration_s}`)}`
+
+export type Health = { chat_provider: string; chat_model: string; video_credit: boolean }
 
 export type Step = { tool: string; args: Record<string, unknown>; ok: boolean; ms: number; error?: string }
 
@@ -116,6 +124,8 @@ export function explain(e: unknown): string {
   return 'The API could not be reached. Check that the backend is running, then try again.'
 }
 
+let healthOnce: Promise<Health> | null = null
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   let resp: Response
   try {
@@ -144,7 +154,7 @@ const json = (body: unknown): RequestInit => ({
 
 export const api = {
   tracks: () => call<Track[]>('/api/tracks'),
-  health: () => call<{ chat_provider: string; chat_model: string }>('/api/health'),
+  health: () => (healthOnce ??= call<Health>('/api/health').catch((e) => { healthOnce = null; throw e })),
   moods: () => call<Record<string, VA>>('/api/moods'),
   predict: (track_ids: string[]) =>
     call<{ predictions: (VA & { track_id: string })[] }>('/api/predict', json({ track_ids })),

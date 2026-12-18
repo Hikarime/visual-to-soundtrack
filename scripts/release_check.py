@@ -176,6 +176,7 @@ def full(c: httpx.Client) -> dict:
     video = c.get(f"/api/projects/{pid}").json().get("video") or {}
     check(r.status_code == 200 and video.get("track_id") == nc["first"] and video.get("duration_s") == 5,
           "agent exports a 5-second video with the requested track", f"{video.get('track_id')}, {video.get('duration_s')} s")
+    check(video.get("credit_on_screen") is True, "the video shows the end credit")
     v = c.get(f"/api/projects/{pid}/files/video.mp4")
     t = c.get(f"/api/projects/{pid}/files/attribution.txt")
     secs = video_seconds(v.content) if v.status_code == 200 else None
@@ -186,7 +187,8 @@ def full(c: httpx.Client) -> dict:
     check(vr.status_code == 206 and vr.headers.get("content-range") == f"bytes 0-99/{len(v.content)}"
           and vr.content == v.content[:100], "video answers range requests (seeking in the player)")
     title = nc["first_title"] or ""
-    check(t.status_code == 200 and "License:" in t.text and title in t.text, "attribution file names the track and licence")
+    check(t.status_code == 200 and "License:" in t.text and title in t.text and "shows this credit at the end" in t.text,
+          "attribution file names the track and licence")
     files = {"video": media(v, "video/mp4"), "attribution": media(t, "text/plain"),
              "image": media(c.get(f"/api/projects/{pid}/image"), "image/")}
     check(all(files.values()), "video, attribution and image served with their types")

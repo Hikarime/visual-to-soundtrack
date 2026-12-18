@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import {
-  api, explain, licenseLabel, signed, USES,
+  api, explain, exportUrl, licenseLabel, signed, USES,
   type AgentResult, type Citation, type Project, type Rec, type Track, type Use, type VA, type Video,
 } from './api'
 import { excerptPeaks } from './audio'
@@ -31,6 +31,8 @@ function useElapsed(running: boolean, since: number) {
 }
 
 export function Studio({ projectId, onProject }: { projectId?: string; onProject: (id: string) => void }) {
+  const [videoCredit, setVideoCredit] = useState<boolean | null>(null)
+  useEffect(() => { api.health().then((h) => setVideoCredit(h.video_credit)).catch(() => setVideoCredit(null)) }, [])
   // The project this page was opened for; later address updates (onProject) do not reload it.
   const [openedProject] = useState(projectId)
   // Catalog, its predicted emotions (from the prediction API) and the mood vocabulary.
@@ -312,7 +314,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
           <aside className="export" aria-label="Export the video">
             <h2 className="h3">Export the video</h2>
             {selectedRec ? <>
-              <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>, plus an attribution file with the credit to publish alongside it.</p>
+              <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>,{' '}
+                {videoCredit === true ? 'credited at the end of the video and in a text file.' : 'with a credits file to publish alongside it.'}</p>
               <label className="field">
                 <span>Length: {duration} seconds</span>
                 <input id="duration" type="range" min={5} max={45} step={5} value={duration} onChange={(e) => setDuration(Number(e.target.value))} />
@@ -329,8 +332,10 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
             {video && (
               <div className="downloads">
                 <span className="hint">Exported: {video.title}, {Math.round(video.duration_s)} s</span>
-                <a className="secondary" href={video.video_url} download>Download video</a>
-                <a className="secondary" href={video.attribution_url} target="_blank" rel="noreferrer">Credits file</a>
+                {video.credit_on_screen === false &&
+                  <span className="hint">This video has no on-screen credit: publish the credits file with it.</span>}
+                <a className="secondary" href={exportUrl(video.video_url, video)} download>Download video</a>
+                <a className="secondary" href={exportUrl(video.attribution_url, video)} target="_blank" rel="noreferrer">Credits file</a>
               </div>
             )}
           </aside>
@@ -438,7 +443,7 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
   return (
     <div className="stage" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { if (busy) e.preventDefault(); else drop(e) }}>
       {showVideo
-        ? <video key={video.video_url} src={`${video.video_url}?v=${video.track_id}-${video.duration_s}`} controls poster={imageUrl} />
+        ? <video key={exportUrl(video.video_url, video)} src={exportUrl(video.video_url, video)} controls poster={imageUrl} />
         : <img src={imageUrl} alt="Your image" />}
       {!busy && <button type="button" className="replace" onClick={() => input.current?.click()}>Replace image</button>}
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
@@ -490,7 +495,7 @@ function Caption({ track }: { track: Rec }) {
   return (
     <div className="caption">
       <span className="caption-title">{track.title}</span>
-      <span className="caption-meta">{track.artist}, {licenseLabel(track.license.code)}, credit in the attribution file</span>
+      <span className="caption-meta">{track.artist}, {licenseLabel(track.license.code)}</span>
       <div className="player">
         <button type="button" className="play" aria-label={playing ? 'Pause preview' : 'Play preview'} onClick={toggle}>
           {playing
