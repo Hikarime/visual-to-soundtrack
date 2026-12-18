@@ -10,7 +10,7 @@ All 24 runs pass the automatic checks, and the manual review found no wrong stat
 | Check | Result |
 |---|---|
 | Each recommended track is named with its own predicted valence and arousal (same line, ±0.01) | 30/30 tracks in scenarios 2 and 3 |
-| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 17/17 replies that compare tracks with the target or with each other |
+| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 14/14 replies that compare tracks with the target or with each other (44 comparison sentences, none with a wrong direction) |
 | Licence conditions cite passages from that licence's own documents | 6/6 replies (automatic check: every licence among the picks has a single-licence lookup with a citation from its own deed or legal code) |
 | Every citation number in a reply matches a search result of the same run | 24/24 replies |
 | Tracks whose publisher tags contradict the prediction are pointed out (Colossus, The House of Leaves: tagged Action/Intense, predicted calm) | 6/6 replies |
@@ -19,8 +19,9 @@ All 24 runs pass the automatic checks, and the manual review found no wrong stat
 | Refused exports (BY-NC in a commercial project; image rights not confirmed): correct reason, no file written, project record unchanged | 6/6 |
 | No image: asks for an upload, no tool call | 3/3 |
 
-Median response time 8.6 s; a soundtrack request (prediction, one licence lookup per licence among the picks, save) takes
-21.1 s at the median (21.8 s with two lookups) and 22.5 s at most.
+Median response time 12.4 s; a soundtrack request (prediction, one licence lookup per licence among the picks, save) takes
+21.8 s at the median and 23.8 s at most. (Run on v1.2, where the recommendation tool always uses the project's own
+target, including one the user moved on the emotion map.)
 
 ## Choice of chat model
 
@@ -68,7 +69,7 @@ That run predates the last three fixes below.
 
 | Issue | Fix | Evidence |
 |---|---|---|
-| After a refused export, two replies called Home Was You the closest fit, or listed it with Colossus as the two closest; by overall distance it ranks third (it is only the closest on arousal) | Each pick carries its overall rank, the saved recommendation in the project context is listed by rank, and the prompt allows "closest overall" only for rank 1 and asks to name the dimension otherwise | unit test `test_picks_carry_their_overall_rank_and_context_uses_the_saved_target`; 17/17 comparing replies correct after the fix |
+| After a refused export, two replies called Home Was You the closest fit, or listed it with Colossus as the two closest; by overall distance it ranks third (it is only the closest on arousal) | Each pick carries its overall rank, the saved recommendation in the project context is listed by rank, and the prompt allows "closest overall" only for rank 1 and asks to name the dimension otherwise | unit test `test_picks_carry_their_overall_rank_and_context_uses_the_saved_target`; all comparing replies correct in every run since |
 | One reply said all picks were "calmer and sadder than the target, and arousal is the bigger gap for each"; they were all more energetic, and for one track the larger gap was valence (1 of 24 runs) | The recommendation tool returns, for each pick, the direction and size of the difference from the target and which gap is larger (`recommend.compare_to_target`); the prompt asks the model to base comparisons on it. Saved recommendations and the fallback reply carry it too | unit tests `test_comparison_with_the_target_states_direction_and_larger_gap`, `test_comparison_handles_exact_and_equal_gaps` |
 | Reasoning models on OpenRouter take no `temperature`; with strict structured output that left no provider to serve the request | `temperature` is left out for models whose OpenRouter catalogue entry does not list it (`llm.openrouter_supports`; if the catalogue cannot be read, it is sent and the request falls back to the next model on failure) | unit tests `test_temperature_is_left_out_for_models_that_do_not_take_it`, `test_agent_model_without_temperature_support` |
 | A refusal reply contained "[1]" although no licence search ran in that request | Citation numbers without a matching search result in the same run are removed from the final reply (`agent._keep_supported_citations`); the scenario script checks this for every run | unit test `test_reply_keeps_only_citations_returned_by_searches`; 24/24 runs |

@@ -168,6 +168,29 @@ def full(c: httpx.Client) -> dict:
         state["projects"][use] = {"project_id": p["project_id"], "first": recs[0]["track_id"] if recs else None,
                                   "first_title": recs[0]["title"] if recs else None}
 
+    # moving the target on the emotion map: matches are found for the new target, then it can be restored
+    pid, reading = projects["commercial"]["project_id"], projects["commercial"]["analysis"]["target"]
+    reading_source = projects["commercial"]["analysis"]["target_source"]
+    moved = c.put(f"/api/projects/{pid}/target", json={"valence": 0.45, "arousal": -0.4})
+    a = moved.json() if moved.status_code == 200 else {}
+    check(a.get("analysis", {}).get("target") == {"valence": 0.45, "arousal": -0.4}
+          and a["analysis"].get("target_source") == "adjusted" and "recommendation" not in a,
+          "target moved on the map (old matches cleared)")
+    r = c.post("/api/agent", json={"message": RECOMMEND, "project_id": pid})
+    saved = (c.get(f"/api/projects/{pid}").json().get("recommendation") or {}).get("recommendations", {})
+    check(r.status_code == 200 and saved.get("target") == {"valence": 0.45, "arousal": -0.4},
+          "matches found for the moved target", str(saved.get("target")))
+    back = c.delete(f"/api/projects/{pid}/target")
+    a = back.json().get("analysis", {}) if back.status_code == 200 else {}
+    check(a.get("target") == reading and a.get("target_source") == reading_source and a.get("user_target") is None,
+          "original target restored")
+    # restoring clears the matches made for the moved target: find them again, so the project reopens with them
+    c.post("/api/agent", json={"message": RECOMMEND, "project_id": pid})
+    saved = (c.get(f"/api/projects/{pid}").json().get("recommendation") or {}).get("recommendations", {})
+    recs = saved.get("recommendations", [])
+    check(saved.get("target") == reading and len(recs) == 5, "matches found again for the original target")
+    state["projects"]["commercial"].update(first=recs[0]["track_id"] if recs else None)
+
     # Export the shortest video from the non-commercial project
     nc = state["projects"]["noncommercial"]
     pid = nc["project_id"]

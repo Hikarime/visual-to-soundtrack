@@ -8,6 +8,8 @@ from pathlib import Path
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+from pymongo import ReturnDocument
 
 from app.config import get_settings
 from app.services import db, image_analysis, licensing, llm, media
@@ -60,6 +62,56 @@ async def list_projects(limit: int = 20) -> list[dict]:
 async def get_project(project_id: str) -> dict:
     _project_dir(project_id)
     doc = await db.database().projects.find_one({"_id": project_id})
+    if doc is None:
+        raise HTTPException(404, "unknown project")
+    return _public(doc)
+
+
+class TargetRequest(BaseModel):
+    valence: float = Field(ge=-1, le=1, strict=True, description="negative -> positive", examples=[0.45])
+    arousal: float = Field(ge=-1, le=1, strict=True, description="calm -> energetic", examples=[-0.4])
+
+
+def _reading(analysis: dict) -> tuple[dict, str]:
+    """The target read from the user's words or the image, as at creation."""
+    if analysis.get("intent_target"):
+        return analysis["intent_target"], "intent"
+    if analysis.get("image_target"):
+        return analysis["image_target"], "image"
+    return {"valence": 0.0, "arousal": 0.0}, "neutral"
+
+
+@router.put("/{project_id}/target", summary="Move the project's target emotion (adjusted on the emotion map)")
+async def set_target(project_id: str, req: TargetRequest) -> dict:
+    """The next recommendation uses this target. The saved recommendation, made for the previous target, is
+    cleared (an exported video is kept). The reading from the image and words is kept, so the adjustment can be
+    undone (DELETE)."""
+    target = {"valence": round(req.valence, 3), "arousal": round(req.arousal, 3)}
+    return await _update_target(project_id, target, "adjusted", user_target=target)
+
+
+@router.delete("/{project_id}/target", summary="Restore the original target, read from the user's words or the image")
+async def reset_target(project_id: str) -> dict:
+    doc = await _project(project_id)
+    target, source = _reading(doc.get("analysis", {}))
+    return await _update_target(project_id, target, source, user_target=None)
+
+
+async def _project(project_id: str) -> dict:
+    _project_dir(project_id)
+    doc = await db.database().projects.find_one({"_id": project_id})
+    if doc is None:
+        raise HTTPException(404, "unknown project")
+    return doc
+
+
+async def _update_target(project_id: str, target: dict, source: str, user_target: dict | None) -> dict:
+    _project_dir(project_id)
+    doc = await db.database().projects.find_one_and_update(
+        {"_id": project_id},
+        {"$set": {"analysis.target": target, "analysis.target_source": source, "analysis.user_target": user_target},
+         "$unset": {"recommendation": ""}},  # matches found for another target no longer apply
+        return_document=ReturnDocument.AFTER)
     if doc is None:
         raise HTTPException(404, "unknown project")
     return _public(doc)

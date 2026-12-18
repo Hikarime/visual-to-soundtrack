@@ -111,14 +111,17 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
     @tool
     def recommend_music(target_valence: float, target_arousal: float, use: str) -> dict:
         """Recommend catalog music for a target emotion. target_valence and target_arousal are in [-1, 1];
-        use is 'personal', 'noncommercial' or 'commercial' (a project's own intended use always applies).
+        use is 'personal', 'noncommercial' or 'commercial' (a project's own target and intended use always
+        apply, including a target the user moved on the emotion map).
         Tracks whose license does not allow the use are excluded; the trained model predicts valence/arousal
         for the rest via the prediction API, and the top 5 by emotion distance are returned."""
         def run():
             effective_use = project["use"] if project is not None else use
             if effective_use not in licensing.USES:
                 raise ValueError(f"use must be one of {licensing.USES}")
-            res = recommend(target_valence, target_arousal, effective_use, predict_fn, k=5)
+            target = ((project or {}).get("analysis") or {}).get("target") or {
+                "valence": target_valence, "arousal": target_arousal}
+            res = recommend(target["valence"], target["arousal"], effective_use, predict_fn, k=5)
             state["recommendations"] = res
             return {
                 "target": res["target"], "use": effective_use,
@@ -247,6 +250,10 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
     return [recommend_music, search_license_knowledge, create_video, save_project]
 
 
+SOURCES = {"intent": "from the user's words", "image": "from the image", "neutral": "neutral default",
+           "adjusted": "set by the user on the emotion map"}
+
+
 def project_context(project: dict | None) -> str:
     if project is None:
         return "No project: the user has not uploaded an image."
@@ -259,7 +266,8 @@ def project_context(project: dict | None) -> str:
         f"image: {a.get('scene_description', '')} Style: {a.get('visual_style', '')}. "
         f"Light/colour: {a.get('colors_and_lighting', '')}",
         f"image moods: {moods('image_moods')}; intent moods: {moods('intent_moods')}",
-        f"target emotion ({a.get('target_source')}): valence {a['target']['valence']}, "
+        f"target emotion ({SOURCES.get(a.get('target_source'), a.get('target_source'))}): "
+        f"valence {a['target']['valence']}, "
         f"arousal {a['target']['arousal']}" if a.get("target") else "target emotion: unknown",
     ]
     saved_rec = (project.get("recommendation") or {}).get("recommendations", {})

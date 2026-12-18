@@ -173,3 +173,63 @@ def test_ranking_follows_the_predictions_it_is_given():
     a, b = base[0], base[-1]
     swapped = rank({**preds, a: preds[b], b: preds[a]})
     assert swapped[0] == b and swapped[-1] == a and swapped[1:-1] == base[1:-1]
+
+
+class _AsyncProjects:
+    """Just enough of the projects collection for the target endpoints."""
+
+    def __init__(self, doc):
+        self.doc = doc
+
+    async def find_one(self, flt):
+        return self.doc if flt["_id"] == self.doc["_id"] else None
+
+    async def find_one_and_update(self, flt, update, return_document=None):
+        if flt["_id"] != self.doc["_id"]:
+            return None
+        for key, value in update.get("$set", {}).items():
+            node = self.doc
+            *path, last = key.split(".")
+            for part in path:
+                node = node[part]
+            node[last] = value
+        for key in update.get("$unset", {}):
+            self.doc.pop(key, None)
+        return self.doc
+
+
+def test_target_can_be_moved_on_the_map_and_reset(client, monkeypatch):
+    import uuid
+    from types import SimpleNamespace
+
+    pid = str(uuid.uuid4())
+    doc = {"_id": pid, "use": "personal", "intent": "", "recommendation": {"track_ids": ["mac_lithium"]},
+           "video": {"track_id": "mac_lithium"},
+           "analysis": {"image_target": {"valence": -0.4, "arousal": -0.5}, "intent_target": None,
+                        "target": {"valence": -0.4, "arousal": -0.5}, "target_source": "image"}}
+    monkeypatch.setattr(db, "database", lambda: SimpleNamespace(projects=_AsyncProjects(doc)))
+    r = client.put(f"/api/projects/{pid}/target", json={"valence": 0.45, "arousal": -0.4})
+    a = r.json()["analysis"]
+    assert r.status_code == 200 and a["target"] == {"valence": 0.45, "arousal": -0.4} and a["target_source"] == "adjusted"
+    assert a["image_target"] == {"valence": -0.4, "arousal": -0.5}  # the reading is kept
+    assert "recommendation" not in r.json() and r.json()["video"]  # old matches go, the exported video stays
+    for bad in ({"valence": True, "arousal": 0}, {"valence": -1.01, "arousal": 0}):
+        assert client.put(f"/api/projects/{pid}/target", json=bad).status_code == 422
+    edge = client.put(f"/api/projects/{pid}/target", json={"valence": -1, "arousal": 0.12345}).json()["analysis"]
+    assert edge["target"] == {"valence": -1, "arousal": 0.123}
+    edge = client.put(f"/api/projects/{pid}/target", json={"valence": 1, "arousal": 1}).json()["analysis"]
+    assert edge["target"] == {"valence": 1, "arousal": 1}
+    assert client.put(f"/api/projects/{pid}/target", json={"valence": 1.5, "arousal": 0}).status_code == 422
+    a = client.delete(f"/api/projects/{pid}/target").json()["analysis"]
+    assert a["target"] == {"valence": -0.4, "arousal": -0.5} and a["target_source"] == "image" and a["user_target"] is None
+    assert client.put(f"/api/projects/{uuid.uuid4()}/target", json={"valence": 0, "arousal": 0}).status_code == 404
+
+
+
+def test_reset_prefers_the_users_words_then_the_image_then_neutral():
+    from app.api.projects import _reading
+
+    words, image = {"valence": 0.5, "arousal": 0.2}, {"valence": -0.4, "arousal": -0.5}
+    assert _reading({"intent_target": words, "image_target": image}) == (words, "intent")
+    assert _reading({"intent_target": None, "image_target": image}) == (image, "image")
+    assert _reading({}) == ({"valence": 0.0, "arousal": 0.0}, "neutral")

@@ -1,6 +1,7 @@
 // Valence/arousal plane: the mood vocabulary, every catalog track at its predicted emotion,
 // how the image reads, the target, and the ranked matches.
 
+import type { MouseEvent } from 'react'
 import type { VA } from './api'
 
 type Dot = { id: string; title: string; va: VA; allowed: boolean }
@@ -14,6 +15,9 @@ type Props = {
   imageTarget: VA | null
   highlight: { yours: string[]; image: string[] }
   onPick: (id: string) => void
+  /** When set, clicking the map proposes a new target there. */
+  onTarget?: (va: VA) => void
+  pending?: VA | null
 }
 
 const W = 640, H = 580
@@ -22,12 +26,21 @@ const NUDGE: Record<string, number> = { excited: -8, energetic: 4, triumphant: 1
 const X = (v: number) => 24 + ((v + 1) / 2) * (W - 48)
 const Y = (a: number) => 12 + ((1 - a) / 2) * (H - 24)
 
-export function EmotionMap({ moods, dots, ranked, selected, target, imageTarget, highlight, onPick }: Props) {
+const clamp = (x: number) => Math.round(Math.max(-1, Math.min(1, x)) * 100) / 100
+
+export function EmotionMap({ moods, dots, ranked, selected, target, imageTarget, highlight, onPick, onTarget, pending }: Props) {
   const sel = dots.find((d) => d.id === selected)
+  const place = (e: MouseEvent<SVGSVGElement>) => {
+    const ctm = e.currentTarget.getScreenCTM()
+    if (!onTarget || !ctm) return
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse())
+    onTarget({ valence: clamp(((p.x - 24) / (W - 48)) * 2 - 1), arousal: clamp(1 - ((p.y - 12) / (H - 24)) * 2) })
+  }
   const showImage = imageTarget && target && Math.hypot(imageTarget.valence - target.valence, imageTarget.arousal - target.arousal) > 0.03
   return (
-    <svg className="map" viewBox={`0 0 ${W} ${H}`} role="img"
-      aria-label="Valence and arousal map with the mood vocabulary, the catalog tracks at their predicted emotion, and your target">
+    <svg className={onTarget ? 'map editable' : 'map'} viewBox={`0 0 ${W} ${H}`} role="img" onClick={place}
+      aria-label={'Valence and arousal map with the mood vocabulary, the catalog tracks at their predicted emotion, and your target'
+        + (onTarget ? '. Click to move the target.' : '')}>
       <rect x="0" y="0" width={W} height={H} rx="6" className="map-ground" />
       <line x1="0" y1={Y(0)} x2={W} y2={Y(0)} className="map-axis" />
       <line x1={X(0)} y1="0" x2={X(0)} y2={H} className="map-axis" />
@@ -47,7 +60,7 @@ export function EmotionMap({ moods, dots, ranked, selected, target, imageTarget,
         const cls = !d.allowed ? 'dot excluded' : isSel ? 'dot selected' : rank >= 0 ? 'dot top' : 'dot'
         return (
           <circle key={d.id} cx={X(d.va.valence)} cy={Y(d.va.arousal)} r={isSel ? 8.5 : rank >= 0 ? 6.5 : 4.5} className={cls}
-            onClick={rank >= 0 ? () => onPick(d.id) : undefined}>
+            onClick={rank >= 0 ? (e) => { e.stopPropagation(); onPick(d.id) } : undefined}>
             <title>{`${d.title}: valence ${d.va.valence.toFixed(2)}, arousal ${d.va.arousal.toFixed(2)}${d.allowed ? '' : ' (not allowed for this use)'}`}</title>
           </circle>
         )
@@ -67,6 +80,13 @@ export function EmotionMap({ moods, dots, ranked, selected, target, imageTarget,
           <circle cx={X(target.valence)} cy={Y(target.arousal)} r="30" className="map-glow" />
           <circle cx={X(target.valence)} cy={Y(target.arousal)} r="11" className="map-target" />
           <text x={X(target.valence) + 18} y={Y(target.arousal) + 30} className="map-label strong">your target</text>
+        </g>
+      )}
+      {pending && (
+        <g className="map-pending">
+          {target && <line x1={X(target.valence)} y1={Y(target.arousal)} x2={X(pending.valence)} y2={Y(pending.arousal)} className="map-link" />}
+          <circle cx={X(pending.valence)} cy={Y(pending.arousal)} r="11" className="map-target pending" />
+          <text x={X(pending.valence) + 18} y={Y(pending.arousal) - 14} className="map-label strong">new target</text>
         </g>
       )}
       {ranked.map((id, i) => {

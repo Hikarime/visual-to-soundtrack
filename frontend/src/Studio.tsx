@@ -58,6 +58,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
   const [duration, setDuration] = useState(20)
   const [rights, setRights] = useState(false)
   const [question, setQuestion] = useState('')
+  const [pending, setPending] = useState<VA | null>(null)  // a target proposed on the map, not applied yet
 
   const elapsed = useElapsed(phase === 'reading' || phase === 'choosing' || phase === 'rendering', since)
   // Each new image or request bumps this; a response from an older one is ignored.
@@ -90,7 +91,9 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       if (r) {
         setRecs(r.recommendations.recommendations)
         setExcluded(r.recommendations.excluded.map((x) => x.track_id))
-        setSelected(p.video?.track_id ?? r.highlighted[0] ?? r.track_ids[0] ?? null)
+        const shown = r.recommendations.recommendations.map((x) => x.track_id)
+        const inResults = (id?: string | null) => (id && shown.includes(id) ? id : null)
+        setSelected(inResults(p.video?.track_id) ?? inResults(r.highlighted[0]) ?? shown[0] ?? null)
         setRun({ run_id: '', reply: r.summary, trace: [], recommendations: r.recommendations, license_answers: [], video: null, model: '' })
       }
       setVideo(p.video ?? null)
@@ -119,6 +122,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     setRights(false)
     setImageUrl(URL.createObjectURL(f))
     setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null); setError(null)
+    setPending(null)
     setPhase('idle')
   }
 
@@ -145,6 +149,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     if (!file) { setError('Choose an image first: drop one on the left, or try a sample.'); return }
     const gen = ++generation.current
     setError(null); setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null)
+    setPending(null)
     try {
       setPhase('reading')
       const p = await api.createProject(file, intent.trim(), use)
@@ -161,6 +166,35 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       setError(explain(e))
       setPhase('done')
     }
+  }
+
+  /** Apply a target moved on the map (or go back to the reading with null), then recommend for it again. */
+  const retarget = async (va: VA | null) => {
+    if (!project) return
+    const gen = ++generation.current
+    setError(null)
+    try {
+      setPhase('choosing')
+      const p = va ? await api.setTarget(project.project_id, va) : await api.resetTarget(project.project_id)
+      if (gen !== generation.current) return
+      // the server dropped the matches made for the previous target; so does the page, until new ones arrive
+      setRun(null); setRecs([]); setExcluded([]); setSelected(null)
+      setProject(p); setPending(null)
+      const r = await api.agent(RECOMMEND, p.project_id)
+      if (gen !== generation.current) return
+      takeRun(r)
+      setPhase('done')
+    } catch (e) {
+      if (gen !== generation.current) return
+      setError(explain(e))
+      setPhase('done')
+    }
+  }
+  const nudge = (dv: number, da: number) => {
+    const base = pending ?? analysis?.target
+    if (!base) return
+    const c = (x: number) => Math.round(Math.max(-1, Math.min(1, x)) * 100) / 100
+    setPending({ valence: c(base.valence + dv), arousal: c(base.arousal + da) })
   }
 
   const selectedRec = recs.find((r) => r.track_id === selected) ?? null
@@ -256,8 +290,26 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
             <EmotionMap moods={moods} dots={dots} ranked={ranked} selected={selected}
               target={analysis?.target ?? null} imageTarget={analysis?.image_target ?? null}
               highlight={{ yours: analysis?.intent_moods.map((m) => m.word) ?? [], image: analysis?.image_moods.map((m) => m.word) ?? [] }}
-              onPick={setSelected} />
+              onPick={setSelected} onTarget={project && !busy && !stale ? setPending : undefined} pending={stale ? null : pending} />
           ) : <div className="map placeholder">Loading predictions…</div>}
+          {project && analysis && !stale && (
+            <div className="target-bar" aria-label="Adjust the target">
+              {pending ? <>
+                <span className="hint" aria-live="polite">New target: valence {signed(pending.valence)}, arousal {signed(pending.arousal)}</span>
+                <button type="button" className="primary" disabled={busy} onClick={() => void retarget(pending)}>Find matches here</button>
+                <button type="button" className="secondary" disabled={busy} onClick={() => setPending(null)}>Cancel</button>
+              </> : analysis.target_source === 'adjusted' ? <>
+                <span className="hint" aria-live="polite">You moved the target on the map.</span>
+                <button type="button" className="secondary" disabled={busy} onClick={() => void retarget(null)}>Restore original target</button>
+              </> : <span className="hint">Click the map to move your target, or nudge it:</span>}
+              <span className="nudges">
+                <button type="button" className="secondary" disabled={busy} onClick={() => nudge(0, -0.15)}>Calmer</button>
+                <button type="button" className="secondary" disabled={busy} onClick={() => nudge(0, 0.15)}>More energetic</button>
+                <button type="button" className="secondary" disabled={busy} onClick={() => nudge(0.15, 0)}>Brighter</button>
+                <button type="button" className="secondary" disabled={busy} onClick={() => nudge(-0.15, 0)}>More melancholic</button>
+              </span>
+            </div>
+          )}
         </div>
         <div className="list-col">
           <div className="list-head">
@@ -368,7 +420,7 @@ function MoodReading({ analysis }: { analysis: NonNullable<Project['analysis']> 
         </div>
       ))}
       <p className="hint">
-        Target: valence {signed(analysis.target.valence)}, arousal {signed(analysis.target.arousal)}, from {analysis.target_source === 'intent' ? 'your words (they take priority over the image)' : analysis.target_source === 'image' ? 'the image' : 'a neutral default'}.
+        Target: valence {signed(analysis.target.valence)}, arousal {signed(analysis.target.arousal)}, from {analysis.target_source === 'adjusted' ? 'your adjustment on the map' : analysis.target_source === 'intent' ? 'your words (they take priority over the image)' : analysis.target_source === 'image' ? 'the image' : 'a neutral default'}.
       </p>
     </div>
   )

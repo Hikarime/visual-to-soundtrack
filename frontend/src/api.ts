@@ -29,7 +29,8 @@ export type Analysis = {
   image_target: VA | null
   intent_target: VA | null
   target: VA
-  target_source: 'intent' | 'image' | 'neutral'
+  target_source: 'intent' | 'image' | 'neutral' | 'adjusted'
+  user_target?: VA | null
 }
 
 export type Rec = Track & {
@@ -166,6 +167,9 @@ export const api = {
     return call<Project>('/api/projects', { method: 'POST', body: form })
   },
   project: (id: string) => call<Project>(`/api/projects/${encodeURIComponent(id)}`),
+  setTarget: (id: string, va: VA) =>
+    call<Project>(`/api/projects/${encodeURIComponent(id)}/target`, { ...json(va), method: 'PUT' }),
+  resetTarget: (id: string) => call<Project>(`/api/projects/${encodeURIComponent(id)}/target`, { method: 'DELETE' }),
   projects: () => call<Project[]>('/api/projects?limit=30'),
   agent: (message: string, project_id: string | null, image_rights_confirmed = false) =>
     call<AgentResult>('/api/agent', json({ message, project_id, image_rights_confirmed })),

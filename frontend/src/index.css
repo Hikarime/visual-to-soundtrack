@@ -161,6 +161,12 @@ textarea::placeholder, input::placeholder { color: var(--faint); }
 .map-glow { fill: var(--accent); opacity: 0.13; }
 .map-target { fill: none; stroke: var(--accent); stroke-width: 2.4; }
 .map-rank { fill: var(--ink); font-size: 12px; font-weight: 600; pointer-events: none; }
+.map.editable { cursor: crosshair; }
+.map-target.pending { stroke-dasharray: 4 3; }
+.map-pending, .map-glow, .map-target, .map-link, .map-image, .map-label, .map-pick, .map-word { pointer-events: none; }
+.target-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.target-bar .nudges { display: flex; flex-wrap: wrap; gap: 6px; }
+.target-bar button { font-size: 13px; padding: 5px 10px; }
 
 .list-col { flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }

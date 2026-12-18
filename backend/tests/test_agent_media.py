@@ -543,3 +543,18 @@ def test_picks_carry_their_overall_rank_and_context_uses_the_saved_target():
     line = next(l for l in text.splitlines() if l.startswith("- rank 1:"))
     assert first["title"] in line
     assert compare_to_target(first["predicted_valence"], first["predicted_arousal"], -0.4, -0.5) in line
+
+
+def test_project_context_says_when_the_user_moved_the_target():
+    text = agent.project_context({"_id": "p11", "use": "personal",
+                                  "analysis": {"target": {"valence": 0.45, "arousal": -0.4}, "target_source": "adjusted"}})
+    assert "set by the user on the emotion map" in text and "valence 0.45" in text
+
+
+
+def test_recommendation_uses_the_projects_target_not_the_models_arguments():
+    project = {"_id": "p12", "use": "personal", "analysis": {"target": {"valence": 0.45, "arousal": -0.4},
+                                                              "target_source": "adjusted"}}
+    out = _tools(project, [], {})["recommend_music"].invoke({"target_valence": -0.9, "target_arousal": 0.9,
+                                                              "use": "personal"})
+    assert out["target"] == {"valence": 0.45, "arousal": -0.4}
