@@ -1,22 +1,23 @@
 {
-  "note": "Sample images offered on the Studio page. All are public domain or CC0; credited here anyway.",
+  "note": "Sample images offered on the Studio page: public domain or CC0, except the museum photograph of Munch's painting, which is CC BY 4.0 and credited.",
   "images": [
     {
-      "file": "rainy-paris.jpg",
-      "title": "Paris Street; Rainy Day",
-      "creator": "Gustave Caillebotte, 1877",
+      "file": "melancholy.jpg",
+      "title": "Melancholy",
+      "creator": "Edvard Munch, 1892",
       "kind": "painting",
-      "license": "Public domain",
-      "holder": "Art Institute of Chicago, which releases its public-domain images under CC0 (https://www.artic.edu/artworks/20684)",
-      "source": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+      "license": "Public domain (painting); photograph CC BY 4.0, Nasjonalmuseet",
+      "holder": "Nasjonalmuseet for kunst, arkitektur og design, Oslo (NG.M.02813), museum photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_-_NG.M.02813_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
     },
     {
-      "file": "foggy-forest.jpg",
-      "title": "Light rays in a foggy forest",
-      "creator": "Ted Moravec",
-      "kind": "photograph",
-      "license": "CC0 1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Light_rays_in_a_foggy_forest_(55092954957).jpg"
+      "file": "moulin-de-la-galette.jpg",
+      "title": "Bal du moulin de la Galette",
+      "creator": "Pierre-Auguste Renoir, 1876",
+      "kind": "painting",
+      "license": "Public domain",
+      "holder": "Musée d'Orsay, Paris (Google Art Project scan)",
+      "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg"
     },
     {
       "file": "fireworks.jpg",

@@ -91,12 +91,13 @@ Credit lines as the publishers ask for them:
 
 ## Sample images
 
-Offered on the Studio page (`frontend/public/samples/`), resized; all public domain or CC0.
+Offered on the Studio page (`frontend/public/samples/`), resized. The museum photograph of the Munch painting is
+CC BY 4.0; the others are public domain or CC0.
 
 | Image | Creator | Kind | Licence | Source |
 |---|---|---|---|---|
-| Paris Street; Rainy Day | Gustave Caillebotte, 1877 | painting | Public domain | <https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg> |
-| Light rays in a foggy forest | Ted Moravec | photograph | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Light_rays_in_a_foggy_forest_(55092954957).jpg> |
+| Melancholy | Edvard Munch, 1892 | painting | Public domain (painting); photograph CC BY 4.0, Nasjonalmuseet | <https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_-_NG.M.02813_-_National_Museum_of_Art,_Architecture_and_Design.jpg> |
+| Bal du moulin de la Galette | Pierre-Auguste Renoir, 1876 | painting | Public domain | <https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg> |
 | Fireworks display at night | IIP Photo Archive | photograph | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Fireworks_display_at_night.jpg> |
 
 ## Other material

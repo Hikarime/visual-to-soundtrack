@@ -204,7 +204,7 @@ Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> f
 
 - **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. It is not included in this repository or in the Docker images; download it from the official site.
 - **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits are listed in [`ATTRIBUTION.md`](ATTRIBUTION.md).
-- **Sample images** on the Studio page: a public-domain painting (Gustave Caillebotte, *Paris Street; Rainy Day*, Art Institute of Chicago) and two CC0 photographs from Wikimedia Commons; credits in [`ATTRIBUTION.md`](ATTRIBUTION.md).
+- **Sample images** on the Studio page: two public-domain paintings (Edvard Munch, *Melancholy*; Pierre-Auguste Renoir, *Bal du moulin de la Galette*) (the Munch reproduction is the Nasjonalmuseet's own photograph, CC BY 4.0) and a CC0 photograph, from Wikimedia Commons; credits in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 - **Fonts**: Instrument Serif and Instrument Sans (SIL Open Font License 1.1), self-hosted through Fontsource.
 - **Creative Commons documents** (RAG): the license legal code is dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0.
 - License checks in this app are an aid only, **not legal advice**.

@@ -12,12 +12,12 @@ import { applyTheme, DEFAULT_THEME, themeFromImage } from './palette'
 
 type Phase = 'idle' | 'reading' | 'choosing' | 'done' | 'rendering'
 
-// A painting, a wallpaper-style photograph and an event photograph; all public domain or CC0
-// (credits in public/samples/sources.json and ATTRIBUTION.md).
+// Two paintings and a photograph, public domain, CC0 or CC BY (credits in public/samples/sources.json and
+// ATTRIBUTION.md). Their moods lie where the catalog's predicted emotions agree with the publishers' tags.
 const SAMPLES = [
-  { file: 'rainy-paris.jpg', label: 'Rainy Paris (painting)', credit: 'Gustave Caillebotte, Paris Street; Rainy Day, 1877. Public domain, Art Institute of Chicago' },
-  { file: 'foggy-forest.jpg', label: 'Foggy forest', credit: 'Ted Moravec, Light rays in a foggy forest. CC0' },
-  { file: 'fireworks.jpg', label: 'Fireworks', credit: 'IIP Photo Archive, Fireworks display at night. CC0' },
+  { file: 'melancholy.jpg', label: 'Melancholy (Munch)', credit: 'Edvard Munch, Melancholy, 1892. Painting public domain; photo: Nasjonalmuseet, Oslo, CC BY 4.0' },
+  { file: 'moulin-de-la-galette.jpg', label: 'Dance at the Moulin (Renoir)', credit: "Pierre-Auguste Renoir, Bal du moulin de la Galette, 1876. Public domain, Musée d'Orsay" },
+  { file: 'fireworks.jpg', label: 'Fireworks (photo)', credit: 'IIP Photo Archive, Fireworks display at night. CC0' },
 ]
 
 const RECOMMEND = 'Please recommend a soundtrack for this image and explain the license conditions of your picks.'
