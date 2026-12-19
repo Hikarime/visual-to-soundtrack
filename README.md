@@ -120,14 +120,14 @@ Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, includ
 [`hikarime/visual-to-soundtrack-frontend`](https://hub.docker.com/r/hikarime/visual-to-soundtrack-frontend).
 
 1. Put `docker-compose.yml` and `.env.example` in a folder (or clone this repository).
-2. Copy `.env.example` to `.env` and set the keys: `GEMINI_API_KEY` is required (RAG embeddings; a free key from <https://aistudio.google.com/apikey> works). `OPENROUTER_API_KEY` is recommended (default chat model `anthropic/claude-sonnet-5.5`, key from <https://openrouter.ai/keys>); without it the app uses the free Gemini Flash-Lite for chat.
+2. Copy `.env.example` to `.env` and put a Gemini API key after `GEMINI_API_KEY=` (a free key from <https://aistudio.google.com/apikey> is enough). **This is the only value you need to set**: with it, image reading, licence answers and the agent use `gemini-3.5-flash-lite` through the Gemini API (it passed all 24 agent-scenario runs on the free tier), and the licence search uses Gemini embeddings. Optionally, also set `OPENROUTER_API_KEY` (<https://openrouter.ai/keys>, billed per token) to use `anthropic/claude-sonnet-5.5`, the model chosen in the evaluation and used in the demo video. Both are hosted LLM APIs; no model runs locally.
 3. Start everything with one command:
 
    ```powershell
    docker compose up -d
    ```
 
-4. Check that it is ready: `docker compose ps` shows all four services up and `backend` and `frontend` as healthy (about a minute on first start), and <http://localhost:8080/api/health> reports `"mongo": true` and `"rag_chunks": 245`.
+4. Check that it is ready: `docker compose ps` shows all four services up and `backend` and `frontend` as healthy (about a minute on first start), and <http://localhost:8080/api/health> reports `"mongo": true`, `"rag_chunks": 245` and the chat provider in use (`"Gemini API"` with only a Gemini key, `"OpenRouter"` with an OpenRouter key). The same provider and model are named under the upload box on the Studio page.
 5. Open <http://localhost:8080> for the app and <http://localhost:8080/docs> for the API (prediction, question answering and agent endpoints, with runnable examples). The port is bound to this computer only.
 
 On first start the backend loads the precomputed licence-document vectors into Qdrant (no embedding calls), so it is ready in about a minute. Projects, uploaded images and videos persist in Docker volumes; `docker compose down` keeps them, `docker compose down -v` deletes them. The upload box shows which provider and model images are sent to (`/api/health`).

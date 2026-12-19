@@ -213,6 +213,8 @@ def test_auto_provider_follows_the_openrouter_key():
     assert Settings(_env_file=None, openrouter_api_key="k").chat_models[0] == "anthropic/claude-sonnet-5.5"
     free = Settings(_env_file=None)
     assert free.provider == "gemini" and free.chat_models[0] == "gemini-3.5-flash-lite"
+    # .env copied from .env.example with only the Gemini key filled in: OPENROUTER_API_KEY= is empty
+    assert Settings(_env_file=None, gemini_api_key="g", openrouter_api_key="").provider == "gemini"
     assert Settings(_env_file=None, llm_provider="gemini", openrouter_api_key="k").provider == "gemini"
 
 
