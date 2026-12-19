@@ -619,3 +619,19 @@ def test_run_reports_unsaved_when_the_target_moved_before_it_finished(monkeypatc
     out = agent.run("Recommend and save", {"_id": "p11", "use": "personal", "analysis": {}})
     assert out["saved"] is False and any(t["tool"] == "save_project" and t["ok"] for t in out["trace"])
     assert agent.NOT_CURRENT_NOTE in out["reply"] and agent.SAVED_NOTE not in out["reply"]
+
+
+def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch):
+    two_models = get_settings().model_copy(update={"llm_provider": "gemini", "gemini_model": "first",
+                                                   "gemini_fallback_models": "second"})
+    monkeypatch.setattr(agent, "get_settings", lambda: two_models)
+    used = []
+
+    def factory(model):
+        used.append(model)
+        cut = AIMessage(content="Half an ans", response_metadata={"finish_reason": "length"})
+        return _ScriptedModel(messages=iter([cut] if len(used) == 1 else [AIMessage(content="A whole answer.")]))
+
+    monkeypatch.setattr(agent, "_chat_model", factory)
+    out = agent.run("What is CC0?", None)
+    assert used == ["first", "second"] and out["reply"] == "A whole answer."

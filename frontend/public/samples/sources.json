@@ -1,0 +1,30 @@
+{
+  "note": "Sample images offered on the Studio page. All are public domain or CC0; credited here anyway.",
+  "images": [
+    {
+      "file": "rainy-paris.jpg",
+      "title": "Paris Street; Rainy Day",
+      "creator": "Gustave Caillebotte, 1877",
+      "kind": "painting",
+      "license": "Public domain",
+      "holder": "Art Institute of Chicago, which releases its public-domain images under CC0 (https://www.artic.edu/artworks/20684)",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+    },
+    {
+      "file": "foggy-forest.jpg",
+      "title": "Light rays in a foggy forest",
+      "creator": "Ted Moravec",
+      "kind": "photograph",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Light_rays_in_a_foggy_forest_(55092954957).jpg"
+    },
+    {
+      "file": "fireworks.jpg",
+      "title": "Fireworks display at night",
+      "creator": "IIP Photo Archive",
+      "kind": "photograph",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fireworks_display_at_night.jpg"
+    }
+  ]
+}

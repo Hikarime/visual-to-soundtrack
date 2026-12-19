@@ -89,6 +89,16 @@ Credit lines as the publishers ask for them:
 - 'The Long Dark' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - 'Uprising' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 
+## Sample images
+
+Offered on the Studio page (`frontend/public/samples/`), resized; all public domain or CC0.
+
+| Image | Creator | Kind | Licence | Source |
+|---|---|---|---|---|
+| Paris Street; Rainy Day | Gustave Caillebotte, 1877 | painting | Public domain | <https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg> |
+| Light rays in a foggy forest | Ted Moravec | photograph | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Light_rays_in_a_foggy_forest_(55092954957).jpg> |
+| Fireworks display at night | IIP Photo Archive | photograph | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Fireworks_display_at_night.jpg> |
+
 ## Other material
 
 - Creative Commons licence deeds, legal code, FAQ and guidance pages (RAG knowledge base): the legal code is

@@ -28,7 +28,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "eval" / "results" / "release_state.json"
-IMAGE = ROOT / "frontend" / "public" / "samples" / "dusk.jpg"
+IMAGE = ROOT / "eval" / "images" / "test_dusk.jpg"  # a fixed test image, independent of the app's samples
 INTENT = "A calm and melancholic instrumental soundtrack."
 RECOMMEND = "Please recommend a soundtrack for this image and explain the license conditions of your picks."
 ACTION_TOOLS = {"create_video", "save_project"}

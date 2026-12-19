@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf-8"))
+    samples = json.loads((ROOT / "frontend" / "public" / "samples" / "sources.json").read_text(encoding="utf-8"))
     tracks = sorted(catalog["tracks"], key=lambda t: (t["artist"], t["title"]))
     counts = Counter(t["license"]["code"] for t in tracks)
     lines = [
@@ -44,6 +45,17 @@ def main() -> None:
         lines.append("- " + " ".join(t["attribution"].split()))
     lines += [
         "",
+        "## Sample images",
+        "",
+        "Offered on the Studio page (`frontend/public/samples/`), resized; all public domain or CC0.",
+        "",
+        "| Image | Creator | Kind | Licence | Source |",
+        "|---|---|---|---|---|",
+    ]
+    for s in samples["images"]:
+        lines.append(f"| {s['title']} | {s['creator']} | {s['kind']} | {s['license']} | <{s['source']}> |")
+    lines += [
+        "",
         "## Other material",
         "",
         "- Creative Commons licence deeds, legal code, FAQ and guidance pages (RAG knowledge base): the legal code is",
@@ -57,7 +69,7 @@ def main() -> None:
         "License checks in this app are an aid, not legal advice.",
         "",
     ]
-    (ROOT / "ATTRIBUTION.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "ATTRIBUTION.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"ATTRIBUTION.md: {len(tracks)} tracks")
 
 

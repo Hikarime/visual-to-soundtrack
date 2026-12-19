@@ -84,6 +84,7 @@ def test_structured_answer_with_image_through_openrouter(monkeypatch):
     assert resp.model_version == "google/gemini-3.5-flash-lite"
     sent = calls.calls[0]
     assert sent["model"] == "google/gemini-3.5-flash-lite" and sent["temperature"] == 0.2
+    assert sent["max_tokens"] == llm.OPENROUTER_MAX_TOKENS  # caps the credit held per in-flight request
     schema = sent["response_format"]["json_schema"]["schema"]
     assert schema["additionalProperties"] is False and schema["required"] == ["word", "weight"]
     system, user = sent["messages"]
@@ -229,3 +230,17 @@ def test_shared_client_is_built_once_under_concurrent_first_calls():
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         got = list(pool.map(lambda _: make(), range(8)))
     assert len(built) == 1 and all(g is built[0] for g in got)
+
+
+def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch):
+    completions = _use_openrouter(monkeypatch, ["unused", "ok"], openrouter_fallback_models="gemini-3.5-flash")
+    create = completions.create
+
+    def cut_first(**kw):  # the first model stops at max_tokens mid-answer
+        resp = create(**kw)
+        if len(completions.calls) == 1:
+            resp.choices[0].finish_reason = "length"
+        return resp
+    completions.create = cut_first
+    assert llm.generate("Hi.").text == "ok"
+    assert [c["model"] for c in completions.calls] == ["google/gemini-3.5-flash-lite", "google/gemini-3.5-flash"]

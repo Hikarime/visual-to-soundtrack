@@ -12,9 +12,12 @@ import { applyTheme, DEFAULT_THEME, themeFromImage } from './palette'
 
 type Phase = 'idle' | 'reading' | 'choosing' | 'done' | 'rendering'
 
+// A painting, a wallpaper-style photograph and an event photograph; all public domain or CC0
+// (credits in public/samples/sources.json and ATTRIBUTION.md).
 const SAMPLES = [
-  { file: 'dusk.jpg', label: 'Sea at dusk', intent: 'A calm and melancholic instrumental soundtrack.' },
-  { file: 'meadow.jpg', label: 'Summer meadow', intent: 'Bright, joyful and full of energy.' },
+  { file: 'rainy-paris.jpg', label: 'Rainy Paris (painting)', credit: 'Gustave Caillebotte, Paris Street; Rainy Day, 1877. Public domain, Art Institute of Chicago' },
+  { file: 'foggy-forest.jpg', label: 'Foggy forest', credit: 'Ted Moravec, Light rays in a foggy forest. CC0' },
+  { file: 'fireworks.jpg', label: 'Fireworks', credit: 'IIP Photo Archive, Fireworks display at night. CC0' },
 ]
 
 const RECOMMEND = 'Please recommend a soundtrack for this image and explain the license conditions of your picks.'
@@ -135,8 +138,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     const gen = ++generation.current
     const blob = await (await fetch(`/samples/${s.file}`)).blob()
     if (gen !== generation.current) return
-    choose(new File([blob], s.file, { type: 'image/jpeg' }))
-    setIntent(s.intent)
+    choose(new File([blob], s.file, { type: 'image/jpeg' }))  // the mood is read from the image itself
   }
 
   const takeRun = (r: AgentResult) => {
@@ -521,7 +523,7 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
         <div className="samples">
           <span>Or try a sample</span>
           {SAMPLES.map((s) => (
-            <button key={s.file} type="button" onClick={() => void onSample(s)}>
+            <button key={s.file} type="button" title={s.credit} onClick={() => void onSample(s)}>
               <img src={`/samples/${s.file}`} alt="" />{s.label}
             </button>
           ))}

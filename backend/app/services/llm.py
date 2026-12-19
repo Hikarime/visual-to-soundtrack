@@ -34,6 +34,12 @@ log = logging.getLogger(__name__)
 RETRIES_PER_MODEL = 2
 BACKOFF_SECONDS = (2, 5)
 OPENROUTER_TIMEOUT_S = 120
+# Output cap per request. OpenRouter checks each in-flight request against the remaining credit using an
+# estimate based on max_tokens (a fixed estimate without it), so with a low balance parallel requests were
+# refused (HTTP 402) although each costs a few cents. Replies here are short (JSON image reading, a cited
+# answer, a reply under 220 words), with room for the model's own reasoning; a reply cut off at the cap is
+# treated as a failure.
+OPENROUTER_MAX_TOKENS = 8192
 
 
 class LLMUnavailable(RuntimeError):
@@ -210,11 +216,13 @@ def _openrouter_generate(model: str, contents, config: types.GenerateContentConf
     elif config and config.response_mime_type == "application/json":
         kwargs["response_format"] = {"type": "json_object"}
     resp = openrouter_client().chat.completions.create(
-        model=model_id, messages=_openai_messages(contents, config), **kwargs)
+        model=model_id, messages=_openai_messages(contents, config), max_tokens=OPENROUTER_MAX_TOKENS, **kwargs)
     choice = resp.choices[0] if resp.choices else None
     message = getattr(choice, "message", None)
     if getattr(message, "refusal", None) or getattr(choice, "finish_reason", None) == "content_filter":
         raise EmptyReply("the model refused or the reply was filtered", code=400)
+    if getattr(choice, "finish_reason", None) == "length":  # truncated JSON or answer: use another model
+        raise EmptyReply("the reply was cut off at the output limit", code=400)
     text = message.content if message is not None else None
     if not text or not text.strip():
         raise EmptyReply("the model returned no content")

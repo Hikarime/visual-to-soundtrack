@@ -327,7 +327,7 @@ def _chat_model(model: str):
         model_id = s.provider_model(model)
         return ChatOpenAI(model=model_id, api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
                           temperature=0.2 if llm.openrouter_supports(model_id, "temperature") else None,
-                          max_retries=2,
+                          max_tokens=llm.OPENROUTER_MAX_TOKENS, max_retries=2,
                           timeout=llm.OPENROUTER_TIMEOUT_S)
     return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
 
@@ -421,6 +421,8 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
             reply = _text(final).strip()
             if not reply:
                 raise RuntimeError("the model returned an empty answer")
+            if (getattr(final, "response_metadata", None) or {}).get("finish_reason") == "length":
+                raise RuntimeError("the reply was cut off at the output limit")  # never save a partial reply
             served = (getattr(final, "response_metadata", None) or {}).get("model_name", model)
             return _keep_explanation(project, state, _result(reply, trace, state, served))
         except Exception as e:
