@@ -64,7 +64,7 @@ class _Answer(BaseModel):
     insufficient_context: bool
 
 
-@lru_cache
+@llm.shared
 def qdrant() -> QdrantClient:
     return QdrantClient(url=get_settings().qdrant_url, timeout=10)
 
@@ -273,7 +273,7 @@ def answer(question: str, license_code: str | None = None) -> dict:
                        "url": passages[r - 1]["url"], "license": passages[r - 1].get("license")} for r in refs],
         "insufficient_context": insufficient,
         "retrieved": [{"ref": i, "chunk_id": p["chunk_id"], "title": p["title"], "section": p["section"],
-                       "score": p["score"]} for i, p in enumerate(passages, 1)],
+                       "url": p["url"], "score": p["score"]} for i, p in enumerate(passages, 1)],
         "model": resp.model_version,
         "licenses": sorted(licenses),
         "citation_retries": retries,

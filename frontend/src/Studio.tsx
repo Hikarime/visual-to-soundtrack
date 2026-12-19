@@ -51,6 +51,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
   const [error, setError] = useState<string | null>(null)
   const [project, setProject] = useState<Project | null>(null)
   const [run, setRun] = useState<AgentResult | null>(null)
+  const [exportRun, setExportRun] = useState<AgentResult | null>(null)  // the export request's own note and trace
+  const [saved, setSaved] = useState(false)  // the shown matches are saved to the project, so they can be exported
   const [recs, setRecs] = useState<Rec[]>([])
   const [excluded, setExcluded] = useState<string[]>([])
   const [selected, setSelected] = useState<string | null>(null)
@@ -94,7 +96,9 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
         const shown = r.recommendations.recommendations.map((x) => x.track_id)
         const inResults = (id?: string | null) => (id && shown.includes(id) ? id : null)
         setSelected(inResults(p.video?.track_id) ?? inResults(r.highlighted[0]) ?? shown[0] ?? null)
-        setRun({ run_id: '', reply: r.summary, trace: [], recommendations: r.recommendations, license_answers: [], video: null, model: '' })
+        setRun({ run_id: '', reply: r.reply ?? r.summary, trace: r.trace ?? [], recommendations: r.recommendations,
+          license_answers: r.license_answers ?? [], video: null, model: r.model ?? '' })
+        setSaved(true)
       }
       setVideo(p.video ?? null)
       if (p.video) setDuration(Math.round(p.video.duration_s))
@@ -122,7 +126,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     setRights(false)
     setImageUrl(URL.createObjectURL(f))
     setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null); setError(null)
-    setPending(null)
+    setExportRun(null); setSaved(false); setPending(null)
     setPhase('idle')
   }
 
@@ -141,6 +145,9 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       setRecs(r.recommendations.recommendations)
       setExcluded(r.recommendations.excluded.map((x) => x.track_id))
       setSelected(r.recommendations.recommendations[0].track_id)
+      // export accepts only saved matches that are still current for the project's target
+      setSaved(r.saved ?? false)
+      setExportRun(null)
     }
     if (r.video) setVideo(r.video)
   }
@@ -149,7 +156,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     if (!file) { setError('Choose an image first: drop one on the left, or try a sample.'); return }
     const gen = ++generation.current
     setError(null); setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null)
-    setPending(null)
+    setExportRun(null); setSaved(false); setPending(null)
     try {
       setPhase('reading')
       const p = await api.createProject(file, intent.trim(), use)
@@ -168,17 +175,18 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     }
   }
 
-  /** Apply a target moved on the map (or go back to the reading with null), then recommend for it again. */
-  const retarget = async (va: VA | null) => {
+  /** Recommend again for this project, after applying `change` (a target moved on the map, or restored). */
+  const rerun = async (change?: (id: string) => Promise<Project>) => {
     if (!project) return
     const gen = ++generation.current
     setError(null)
     try {
       setPhase('choosing')
-      const p = va ? await api.setTarget(project.project_id, va) : await api.resetTarget(project.project_id)
+      // the project as stored now: its target may have been moved elsewhere since this page loaded it
+      const p = change ? await change(project.project_id) : await api.project(project.project_id)
       if (gen !== generation.current) return
-      // the server dropped the matches made for the previous target; so does the page, until new ones arrive
-      setRun(null); setRecs([]); setExcluded([]); setSelected(null)
+      // the old matches are dropped (the server drops them when the target changes) until new ones arrive
+      setRun(null); setRecs([]); setExcluded([]); setSelected(null); setExportRun(null); setSaved(false)
       setProject(p); setPending(null)
       const r = await api.agent(RECOMMEND, p.project_id)
       if (gen !== generation.current) return
@@ -190,6 +198,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       setPhase('done')
     }
   }
+  const retarget = (va: VA | null) => rerun((id) => (va ? api.setTarget(id, va) : api.resetTarget(id)))
   const nudge = (dv: number, da: number) => {
     const base = pending ?? analysis?.target
     if (!base) return
@@ -202,7 +211,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
   const stale = Boolean(project && (use !== project.use || intent.trim() !== project.intent))
 
   const createVideo = async () => {
-    if (!project || !selectedRec || stale) return
+    if (!project || !selectedRec || stale || !saved) return
     if (!rights) { setError('Confirm that you have the right to use this image before exporting.'); return }
     const gen = generation.current
     setError(null)
@@ -210,7 +219,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     try {
       const r = await api.agent(`I choose "${selectedRec.title}" (track_id ${selectedRec.track_id}). Please create a ${duration}-second video.`, project.project_id, rights)
       if (gen !== generation.current) return
-      setRun(r)
+      setExportRun(r)  // the recommendation's explanation stays in place
       if (r.video) setVideo(r.video)
       else setError('The video was not created. The agent’s note below says why.')
     } catch (e) {
@@ -241,11 +250,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     id: t.track_id, title: t.title, va: preds[t.track_id], allowed: !excluded.includes(t.track_id),
   })), [tracks, preds, excluded])
 
-  const citations: Citation[] = useMemo(() => {
-    const seen = new Map<number, Citation>()
-    for (const a of run?.license_answers ?? []) for (const c of a.citations) seen.set(c.ref, c)
-    return [...seen.values()].sort((a, b) => a.ref - b.ref)
-  }, [run])
+  const citations = useMemo(() => citationsOf(run), [run])
+  const exportCitations = useMemo(() => citationsOf(exportRun), [exportRun])  // numbered per run
 
   const status = phase === 'reading' ? 'Reading the image and your words'
     : phase === 'choosing' ? 'The agent is predicting, ranking and checking licenses'
@@ -298,6 +304,11 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
                 <span className="hint" aria-live="polite">New target: valence {signed(pending.valence)}, arousal {signed(pending.arousal)}</span>
                 <button type="button" className="primary" disabled={busy} onClick={() => void retarget(pending)}>Find matches here</button>
                 <button type="button" className="secondary" disabled={busy} onClick={() => setPending(null)}>Cancel</button>
+              </> : recs.length === 0 && !busy ? <>
+                <span className="hint" aria-live="polite">No matches are shown for this target.</span>
+                <button type="button" className="primary" onClick={() => void rerun()}>Find matches</button>
+                {analysis.target_source === 'adjusted' &&
+                  <button type="button" className="secondary" onClick={() => void retarget(null)}>Restore original target</button>}
               </> : analysis.target_source === 'adjusted' ? <>
                 <span className="hint" aria-live="polite">You moved the target on the map.</span>
                 <button type="button" className="secondary" disabled={busy} onClick={() => void retarget(null)}>Restore original target</button>
@@ -316,6 +327,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
             <h2 className="h3">Closest matches</h2>
             {excluded.length > 0 && <span className="hint">{excluded.length} set aside for this use</span>}
           </div>
+          {recs.length > 0 && recs[0].distance > FAR &&
+            <p className="hint">Few catalog tracks are predicted near this target, so even the closest differ noticeably. Listen before choosing.</p>}
           {recs.length === 0 && <p className="empty">{busy ? 'The ranked tracks appear here.' : 'Choose an image and press Find a soundtrack. The five tracks nearest your target appear here.'}</p>}
           <ol className="tracklist">
             {recs.map((r, i) => (
@@ -344,15 +357,16 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
           <div className="note">
             <h2>The agent’s note</h2>
             {run ? <Markdown text={run.reply} sourcesId="sources" /> : <p className="empty">The agent’s explanation appears here.</p>}
-            {citations.length > 0 && (
-              <ul id="sources" className="sources">
-                {citations.map((c) => (
-                  <li key={c.ref}>[{c.ref}] <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.section}</li>
-                ))}
-                <li>License checks are an aid, not legal advice.</li>
-              </ul>
-            )}
+            {citations.length > 0 && <Sources id="sources" citations={citations} />}
             {run && run.trace.length > 0 && <Trace steps={run.trace} />}
+            {exportRun && (
+              <div className="export-note">
+                <span className="label">Export</span>
+                <Markdown text={exportRun.reply} sourcesId="export-sources" />
+                {exportCitations.length > 0 && <Sources id="export-sources" citations={exportCitations} />}
+                {exportRun.trace.length > 0 && <Trace steps={exportRun.trace} />}
+              </div>
+            )}
             <form className="ask" onSubmit={(e) => { e.preventDefault(); void askAgent() }}>
               <label htmlFor="ask">Ask the agent about this project</label>
               <div className="row">
@@ -376,9 +390,13 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
                 <input id="rights" type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} />
                 <span>I own this image or have the right to use it.</span>
               </label>
-              <button className="primary" type="button" onClick={() => void createVideo()} disabled={busy || stale}>
+              <button className="primary" type="button" onClick={() => void createVideo()} disabled={busy || stale || !saved}>
                 {phase === 'rendering' ? `Rendering… ${elapsed} s` : 'Create video'}
               </button>
+              {!saved && !busy && <>
+                <span className="hint" role="status">These matches were not saved to the project, so they cannot be exported yet.</span>
+                <button type="button" className="secondary" disabled={stale} onClick={() => void rerun()}>Find and save the matches again</button>
+              </>}
               <span className="hint">MP4, 1920 × 1080, H.264 and AAC</span>
             </> : <p className="empty">Pick one of the matches to export it.</p>}
             {video && (
@@ -397,9 +415,29 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
   )
 }
 
+function citationsOf(run: AgentResult | null): Citation[] {
+  const seen = new Map<number, Citation>()
+  for (const a of run?.license_answers ?? []) for (const c of a.citations) seen.set(c.ref, c)
+  return [...seen.values()].sort((a, b) => a.ref - b.ref)
+}
+
+function Sources({ id, citations }: { id: string; citations: Citation[] }) {
+  return (
+    <ul id={id} className="sources">
+      {citations.map((c) => (
+        <li key={c.ref}>[{c.ref}] <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.section}</li>
+      ))}
+      <li>License checks are an aid, not legal advice.</li>
+    </ul>
+  )
+}
+
+/** Nearest match farther than this (on the [-1, 1] map) means the catalog has little near the target. */
+const FAR = 0.4
+
 function headlineFor(t: VA) {
-  const feel = t.arousal < -0.2 ? (t.valence < 0.1 ? 'quiet, sad' : 'calm, gentle') : t.arousal > 0.2 ? (t.valence > 0.1 ? 'bright, energetic' : 'tense, dark') : 'even-tempered'
-  return `Your target sits among the ${feel} tracks`
+  const feel = t.arousal < -0.2 ? (t.valence < 0.1 ? 'quiet and sad' : 'calm and gentle') : t.arousal > 0.2 ? (t.valence > 0.1 ? 'bright and energetic' : 'tense and dark') : 'even-tempered'
+  return `Your target feels ${feel}`
 }
 
 function MoodReading({ analysis }: { analysis: NonNullable<Project['analysis']> }) {

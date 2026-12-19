@@ -1,5 +1,6 @@
 """Chat provider switch: the OpenRouter path returns what callers read from a Gemini response."""
 
+import time
 from types import SimpleNamespace
 
 import httpx
@@ -212,3 +213,19 @@ def test_auto_provider_follows_the_openrouter_key():
     free = Settings(_env_file=None)
     assert free.provider == "gemini" and free.chat_models[0] == "gemini-3.5-flash-lite"
     assert Settings(_env_file=None, llm_provider="gemini", openrouter_api_key="k").provider == "gemini"
+
+
+def test_shared_client_is_built_once_under_concurrent_first_calls():
+    """Parallel tool calls must not each build a client: the extra ones would be closed while in use."""
+    import concurrent.futures
+    built = []
+
+    @llm.shared
+    def make():
+        time.sleep(0.05)  # widen the window in which a second caller could also build one
+        built.append(object())
+        return built[-1]
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(lambda _: make(), range(8)))
+    assert len(built) == 1 and all(g is built[0] for g in got)

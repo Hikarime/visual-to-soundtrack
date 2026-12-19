@@ -79,6 +79,7 @@ export type AgentResult = {
   license_answers: LicenseAnswer[]
   video: Video | null
   model: string
+  saved?: boolean  // this run's recommendation is saved to the project and still current, so it can be exported
 }
 
 export type Project = {
@@ -94,6 +95,11 @@ export type Project = {
     highlighted: string[]
     recommendations: Recommendation
     license_evidence: Record<string, string>
+    // the full explanation of the run that saved it (records saved before it was kept have only the summary)
+    reply?: string
+    trace?: Step[]
+    license_answers?: LicenseAnswer[]
+    model?: string
   }
   video?: Video
 }

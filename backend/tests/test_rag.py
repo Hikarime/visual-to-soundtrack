@@ -31,6 +31,7 @@ def test_answer_cites_retrieved_passages(monkeypatch):
     assert [c["ref"] for c in out["citations"]] == [1, 2]
     assert out["citations"][1]["url"] == "https://example.org/2"
     assert len(out["retrieved"]) == 5 and out["model"] == "stub-model"
+    assert out["retrieved"][0]["url"] == "https://example.org/1"  # the License assistant links each passage
 
 
 def test_invalid_reference_is_removed_from_text_and_citations(monkeypatch):

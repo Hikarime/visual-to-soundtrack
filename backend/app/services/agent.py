@@ -237,12 +237,24 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
                                               and not a["insufficient_context"] for a in single)
                                else "unconfirmed") for code in sorted(needed)}
             # All recommended ids are saved, so any of them can be chosen for the video later.
+            save_id = uuid.uuid4().hex
             record = {"summary": summary, "track_ids": recommended, "highlighted": track_ids,
-                      "license_evidence": evidence, "recommendations": recs, "saved_at": db.now()}
-            res = db.sync_database().projects.update_one({"_id": project["_id"]},
-                                                         {"$set": {"recommendation": record}})
+                      "license_evidence": evidence, "recommendations": recs, "saved_at": db.now(),
+                      "save_id": save_id}
+            # Saved only if the target is still the one the tracks were ranked for: a target moved on the
+            # emotion map while the agent was working has cleared the old matches and must not get them back.
+            match = {"_id": project["_id"]}
+            target = (project.get("analysis") or {}).get("target")
+            if target:
+                match |= {"analysis.target.valence": target["valence"], "analysis.target.arousal": target["arousal"]}
+            projects = db.sync_database().projects
+            res = projects.update_one(match, {"$set": {"recommendation": record}})
             if res.matched_count != 1:
+                if projects.count_documents({"_id": project["_id"]}, limit=1):
+                    raise ValueError("the target was changed while the agent was working; "
+                                     "the recommendation was not saved")
                 raise ValueError("project record not found")
+            state["save_id"] = save_id
             return {"saved": True, "project_id": project["_id"], "track_ids": recommended,
                     "license_evidence": evidence}
         return traced("save_project", {"summary": summary, "track_ids": track_ids}, run)
@@ -335,7 +347,12 @@ def _keep_supported_citations(reply: str, state: dict) -> str:
 def _result(reply: str, trace: list, state: dict, model: str) -> dict:
     reply = _keep_supported_citations(reply, state)
     return {"reply": reply, "trace": trace, "recommendations": state.get("recommendations"),
-            "license_answers": state.get("citations", []), "video": state.get("video"), "model": model}
+            "license_answers": state.get("citations", []), "video": state.get("video"), "model": model,
+            "saved": False}
+
+
+SAVED_NOTE = "The recommendation was saved to the project."
+NOT_CURRENT_NOTE = "The recommendation was saved, but the target has since changed, so it no longer applies."
 
 
 def _finish_reply(trace: list[dict], state: dict) -> str:
@@ -359,10 +376,29 @@ def _finish_reply(trace: list[dict], state: dict) -> str:
             lines.append(f"Licence conditions ({name}): the documents did not confirm them; check the licence "
                          "page before using the track.")
     if any(t["ok"] and t["tool"] == "save_project" for t in trace):
-        lines.append("The recommendation was saved to the project.")
+        lines.append(SAVED_NOTE)
     if state.get("video"):
         lines.append(f"Video created with \"{state['video']['title']}\" ({state['video']['duration_s']:.0f} s).")
     return "\n".join(lines)
+
+
+def _keep_explanation(project: dict | None, state: dict, result: dict) -> dict:
+    """Store the reply, its citations and the tool trace with the recommendation this run saved, so the project
+    reopens with the full explanation. Written only while that recommendation is still the saved one; `saved`
+    tells the page whether it is (a target moved meanwhile has cleared it, so it cannot be exported)."""
+    result["saved"] = False
+    if project is None or not state.get("save_id"):
+        return result
+    try:
+        res = db.sync_database().projects.update_one(
+            {"_id": project["_id"], "recommendation.save_id": state["save_id"]},
+            {"$set": {"recommendation.reply": result["reply"], "recommendation.trace": result["trace"],
+                      "recommendation.license_answers": result["license_answers"],
+                      "recommendation.model": result["model"]}})
+        result["saved"] = res.matched_count == 1
+    except Exception as e:  # unknown whether it is still saved: the page offers to find and save again
+        log.warning("could not store the explanation with the recommendation: %s", e)
+    return result
 
 
 def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
@@ -386,14 +422,17 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
             if not reply:
                 raise RuntimeError("the model returned an empty answer")
             served = (getattr(final, "response_metadata", None) or {}).get("model_name", model)
-            return _result(reply, trace, state, served)
+            return _keep_explanation(project, state, _result(reply, trace, state, served))
         except Exception as e:
             last_error = e
             log.warning("agent run with %s failed: %s", model, str(e)[:200])
             done = [t["tool"] for t in trace if t["ok"] and t["tool"] in ACTION_TOOLS]
             if done or isinstance(e, GraphRecursionError):
                 if done:
-                    return _result(_finish_reply(trace, state), trace, state, model)
+                    result = _keep_explanation(project, state, _result(_finish_reply(trace, state), trace, state, model))
+                    if not result["saved"]:
+                        result["reply"] = result["reply"].replace(SAVED_NOTE, NOT_CURRENT_NOTE)
+                    return result
                 reason = "it took too many steps" if isinstance(e, GraphRecursionError) else "the model failed"
                 note = f" Completed before stopping: {', '.join(done)}." if done else ""
                 return _result(f"The request could not be finished because {reason}.{note} Please try again.",

@@ -18,6 +18,7 @@ import re
 import threading
 import time
 from dataclasses import dataclass
+import functools
 from functools import lru_cache
 from typing import Any
 
@@ -56,7 +57,21 @@ class ChatResponse:
     model_version: str | None
 
 
-@lru_cache
+def shared(fn):
+    """Build a client once and reuse it. The first build is serialised: the agent runs tool calls in parallel,
+    and concurrent first calls would each build a client, keep one, and garbage-collect the others, whose
+    finalisers close the connection pool a request is still using ("the client has been closed")."""
+    cached, lock = lru_cache(fn), threading.Lock()
+
+    @functools.wraps(fn)
+    def get():
+        with lock:
+            return cached()
+    get.cache_clear = cached.cache_clear
+    return get
+
+
+@shared
 def client() -> genai.Client:
     key = get_settings().gemini_api_key
     if not key:
@@ -64,7 +79,7 @@ def client() -> genai.Client:
     return genai.Client(api_key=key)
 
 
-@lru_cache
+@shared
 def openrouter_client() -> openai.OpenAI:
     s = get_settings()
     if not s.openrouter_api_key:

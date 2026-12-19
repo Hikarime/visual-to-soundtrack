@@ -169,11 +169,14 @@ def test_render_draws_the_end_credit(tmp_path):
 
 class _FakeProjects:
     def __init__(self, doc=None):
-        self.updates, self.doc = [], doc or {}
+        self.updates, self.doc, self.matches = [], doc or {}, True
 
     def update_one(self, flt, update):
         self.updates.append((flt, update))
-        return SimpleNamespace(matched_count=1)
+        return SimpleNamespace(matched_count=1 if self.matches else 0)
+
+    def count_documents(self, flt, limit=0):
+        return 1
 
     def find_one(self, flt):
         return self.doc
@@ -401,7 +404,14 @@ def test_agent_does_not_rerun_after_an_action_succeeded(monkeypatch, fake_db):
     out = agent.run("Recommend and save", {"_id": "p5", "use": "personal", "analysis": {}})
     assert len(used) == 1 and "save_project" in out["reply"]
     assert [t["tool"] for t in out["trace"]][0] == "recommend_music" and out["trace"][-1]["tool"] == "save_project"
-    assert len(fake_db.updates) == 1
+    # the saved recommendation, then the reply and trace kept with it (only while it is still the saved one)
+    assert len(fake_db.updates) == 2
+    save_id = fake_db.updates[0][1]["$set"]["recommendation"]["save_id"]
+    flt, update = fake_db.updates[1]
+    assert flt == {"_id": "p5", "recommendation.save_id": save_id}
+    assert update["$set"]["recommendation.reply"] == out["reply"]
+    assert out["saved"] is True
+    assert [t["tool"] for t in update["$set"]["recommendation.trace"]] == [t["tool"] for t in out["trace"]]
 
 
 # ---- agent endpoint ---------------------------------------------------------------------------
@@ -489,7 +499,9 @@ def test_reply_is_finished_from_existing_results_after_an_action(monkeypatch, fa
     monkeypatch.setattr(llm, "generate", no_llm)
     out = agent.run("Recommend and save", {"_id": "p10", "use": "personal", "analysis": {}})
     reply = out["reply"]
-    assert "saved" in reply and len(fake_db.updates) == 1  # saved once, not repeated
+    saves = [u for u in fake_db.updates if "recommendation" in u[1]["$set"]]
+    assert "saved" in reply and len(saves) == 1  # saved once, not repeated
+    assert fake_db.updates[-1][1]["$set"]["recommendation.reply"] == reply  # the assembled reply is kept with it
     for r in recs:  # every listed track is a real recommendation, with its own predicted values
         assert f"{r['title']} by {r['artist']}" in reply
         assert f"valence {r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}" in reply
@@ -558,3 +570,52 @@ def test_recommendation_uses_the_projects_target_not_the_models_arguments():
     out = _tools(project, [], {})["recommend_music"].invoke({"target_valence": -0.9, "target_arousal": 0.9,
                                                               "use": "personal"})
     assert out["target"] == {"valence": 0.45, "arousal": -0.4}
+
+
+def _ranked_and_looked_up(project, monkeypatch):
+    monkeypatch.setattr(rag, "answer", _fake_rag)
+    state = {}
+    tools = _tools(project, [], state)
+    recs = tools["recommend_music"].invoke({"target_valence": 0.0, "target_arousal": 0.0, "use": "personal"})
+    for code in {r["license"] for r in recs["recommendations"]}:
+        tools["search_license_knowledge"].invoke({"question": "conditions?", "license_code": code})
+    return tools, state, [r["track_id"] for r in recs["recommendations"]]
+
+
+def test_save_only_applies_while_the_target_is_the_one_ranked_for(fake_db, monkeypatch):
+    project = {"_id": "p9", "use": "personal", "analysis": {"target": {"valence": -0.4, "arousal": -0.5}}}
+    tools, state, ids = _ranked_and_looked_up(project, monkeypatch)
+    assert tools["save_project"].invoke({"summary": "x", "track_ids": ids})["saved"]
+    assert fake_db.updates[-1][0] == {"_id": "p9", "analysis.target.valence": -0.4, "analysis.target.arousal": -0.5}
+    assert state["save_id"] == fake_db.updates[-1][1]["$set"]["recommendation"]["save_id"]
+
+
+def test_save_is_refused_when_the_target_moved_during_the_run(fake_db, monkeypatch):
+    project = {"_id": "p10", "use": "personal", "analysis": {"target": {"valence": -0.4, "arousal": -0.5}}}
+    tools, state, ids = _ranked_and_looked_up(project, monkeypatch)
+    fake_db.matches = False  # the user moved the target on the map while the agent was working
+    out = tools["save_project"].invoke({"summary": "x", "track_ids": ids})
+    assert "target was changed" in out["error"] and "save_id" not in state
+
+
+def test_run_reports_unsaved_when_the_target_moved_before_it_finished(monkeypatch, fake_db):
+    """The save succeeded, but a target change cleared it before the reply: the page must not offer export."""
+    monkeypatch.setattr(agent, "_http_predict", _local_predict)
+    monkeypatch.setattr(rag, "answer", _fake_rag)
+    ids = [r["track_id"] for r in
+           _tools(None, [], {})["recommend_music"].invoke({"target_valence": -0.4, "target_arousal": -0.5,
+                                                          "use": "personal"})["recommendations"]]
+    script = [_call("recommend_music", {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"}, 1),
+              *[_call("search_license_knowledge", {"question": "conditions?", "license_code": c}, 10 + i)
+                for i, c in enumerate(sorted({catalog.get(t)["license"]["code"] for t in ids}))],
+              _call("save_project", {"summary": "s", "track_ids": ids}, 2)]
+    monkeypatch.setattr(agent, "_chat_model", lambda m: _ScriptedModel(messages=iter(list(script))))
+    real_update = fake_db.update_one
+
+    def update_one(flt, update):  # the saved record is gone by the time the reply is kept with it
+        res = real_update(flt, update)
+        return SimpleNamespace(matched_count=0) if "recommendation.save_id" in flt else res
+    monkeypatch.setattr(fake_db, "update_one", update_one)
+    out = agent.run("Recommend and save", {"_id": "p11", "use": "personal", "analysis": {}})
+    assert out["saved"] is False and any(t["tool"] == "save_project" and t["ok"] for t in out["trace"])
+    assert agent.NOT_CURRENT_NOTE in out["reply"] and agent.SAVED_NOTE not in out["reply"]

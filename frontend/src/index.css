@@ -197,6 +197,7 @@ textarea::placeholder, input::placeholder { color: var(--faint); }
 .cite { text-decoration: none; font-size: 0.85em; }
 .sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 .trace { display: flex; flex-direction: column; gap: 10px; }
+.export-note { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; }
 .step { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 48px; gap: 14px; align-items: center; font-size: 14px; }
 .step .tool { display: flex; flex-direction: column; }
 .step .tool b { font-weight: 600; overflow-wrap: anywhere; }
