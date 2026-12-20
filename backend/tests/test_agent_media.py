@@ -100,7 +100,8 @@ def test_end_credit_is_fully_visible_before_the_fade_to_black(seconds):
 def test_attribution_says_whether_the_video_shows_the_credit():
     track = catalog.get("mac_colossus")
     assert "shows this credit at the end" in media.attribution_text(track, 0, 10, on_screen=True)
-    assert "shows this credit" not in media.attribution_text(track, 0, 10, on_screen=False)
+    without = media.attribution_text(track, 0, 10, on_screen=False)
+    assert "shows this credit" not in without and "no on-screen credit: publish this credit with it" in without
 
 
 def test_failed_text_probe_is_retried_later(monkeypatch):

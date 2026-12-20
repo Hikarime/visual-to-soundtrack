@@ -401,7 +401,9 @@ def _finish_reply(trace: list[dict], state: dict) -> str:
     if any(t["ok"] and t["tool"] == "save_project" for t in trace):
         lines.append(SAVED_NOTE)
     if state.get("video"):
-        lines.append(f"Video created with \"{state['video']['title']}\" ({state['video']['duration_s']:.0f} s).")
+        lines.append(f"Video created with \"{state['video']['title']}\" ({state['video']['duration_s']:.0f} s)."
+                     + ("" if state["video"].get("credit_on_screen", True)
+                        else " It has no on-screen credit: publish the attribution file with it."))
     return "\n".join(lines)
 
 
