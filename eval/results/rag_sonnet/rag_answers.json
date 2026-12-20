@@ -1,0 +1,1403 @@
+{
+ "rows": [
+  {
+   "id": "q01",
+   "run": 1,
+   "seconds": 8.0,
+   "answer": "Under CC BY 4.0 you may share and adapt the song for any purpose, even commercially, so using it as background music in a video is allowed [2][4]. You must give appropriate credit, provide a link to the license, and indicate if changes were made, without suggesting the licensor endorses you [1]. You may do this in any reasonable manner, such as in the video and in the description text [4]. Good practice is to name the musician and track and state the CC license, e.g. in an end-of-video credit [5]. You also may not add legal terms or technological measures that restrict others from doing what the license permits [1]. In this app, CC BY 4.0 tracks can be exported for any use, with attribution required [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q01",
+   "run": 2,
+   "seconds": 7.6,
+   "answer": "Under CC BY 4.0 you may share and adapt the song for any purpose, even commercially, so using it as background music in a video is allowed [2][4]. You must give appropriate credit, provide a link to the license, and indicate if changes were made, without suggesting the licensor endorses you [1]. You can place the credit in the video and in the description, whichever is reasonable for the platform [4]. For example, name the song and artist and state the CC license [5]. You also may not add legal terms or technological measures that restrict others from doing what the license permits [1]. In this app, CC BY 4.0 tracks can be exported for any use, with attribution required [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q01",
+   "run": 3,
+   "seconds": 7.3,
+   "answer": "Under CC BY 4.0 you must give appropriate credit, provide a link to the license, and indicate if changes were made, in any reasonable manner that doesn't suggest the licensor endorses you [1]. Using the song in a video is an adaptation, which CC BY permits, even commercially [2][4]. You can put the credit in the video itself and in the video's description, depending on what is reasonable for the platform [4]; an example is a line naming the song, the musician, and the license [5]. You also may not add legal terms or technological measures that restrict others from doing what the license permits [1]. For this app, CC BY 4.0 tracks can be exported for any use, with attribution required [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-deed#1",
+    "by-legalcode#6",
+    "attribution#14",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 1,
+   "seconds": 7.4,
+   "answer": "Probably not safely. CC BY-NC 4.0 does not allow use for commercial purposes [1], and CC defines this as uses primarily intended for or directed toward commercial advantage or monetary compensation [4]. Whether a monetized YouTube video counts depends on the specifics and your intentions, and CC cannot say definitively; if unsure, contact the rights holder or choose a work that permits commercial use [4]. Using the track commercially requires the licensor's permission [5]. In this app, BY-NC tracks can be exported only for personal or non-commercial use, with attribution, so exporting for a monetized video would likely fall outside the app's policy [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > Business models > Can I still make money from a work I make available under a Creative Commons license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 2,
+   "seconds": 7.4,
+   "answer": "Probably not safely. CC BY-NC 4.0 forbids uses that are commercial purposes [1], and the CC FAQ defines this as uses 'primarily intended for or directed toward commercial advantage or monetary compensation' [4]. A monetized YouTube video is likely to fall on the commercial side, though CC says whether a use is commercial depends on the specifics and it cannot advise on borderline cases; if unsure, contact the rights holder [4]. If someone wants to use an NC work commercially, they must first get the rights holder's permission [5]. In this app, CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES], so a monetized video would not fit the app's policy. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > Business models > Can I still make money from a work I make available under a Creative Commons license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q02",
+   "run": 3,
+   "seconds": 8.0,
+   "answer": "Probably not safely. CC BY-NC 4.0 prohibits uses that are commercial, and the license says you may not use the material for commercial purposes [1]. CC defines this as uses \"primarily intended for or directed toward commercial advantage or monetary compensation,\" and whether a use qualifies depends on the specifics and your intentions [4]. A monetized YouTube video is likely aimed at monetary compensation, so it would likely be treated as commercial. CC cannot say definitively what counts, so if you're unsure, contact the rights holder or choose a work that permits commercial use [4]. If you want commercial use, you must get the licensor's permission first [5]. In this app, CC BY-NC 4.0 tracks can be exported only for personal or non-commercial use, with attribution [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Using licensed material > Does my use violate the NonCommercial clause of the licenses?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > Business models > Can I still make money from a work I make available under a Creative Commons license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nc-deed#2",
+    "by-nc-deed#1",
+    "by-nc-legalcode#6",
+    "faq#78",
+    "faq#52"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 1,
+   "seconds": 7.4,
+   "answer": "Generally no. CC BY-ND 4.0 lets you copy and redistribute the material unmodified, but it does not let you distribute modified material if you remix, transform, or build upon it [1][2]. CC's attribution guidance says using a song as background music in a video is considered an adaptation, and ND licenses do not allow adaptations [4]. So publishing a video with the song would generally not be permitted under the license alone, unless you have the author's permission or a legal exception such as fair use applies [3][4]. Separately, this app does not export tracks under CC BY-ND, and only explains why, and it treats syncing music to a still image in a video as an adaptation [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Notices:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 2,
+   "seconds": 7.1,
+   "answer": "Generally no. CC BY-ND 4.0 lets you share the song unmodified, with attribution [1][2], but it does not let you distribute modified material if you remix, transform, or build upon it [2]. CC's attribution guidance says that using a song as background music in a video is considered an adaptation, and BY-ND does not allow adaptations (unless you have legal authority such as fair use, or get the author's permission separately) [4][5]. The app also does not export CC BY-ND tracks; it only explains why, and it treats syncing music to a still image in a video as creating an adaptation [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Combining and adapting CC material > If I derive or adapt material offered under a Creative Commons license, which CC license(s) can I use?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q03",
+   "run": 3,
+   "seconds": 7.0,
+   "answer": "Generally no. CC BY-ND 4.0 lets you share the song unmodified, even commercially, with attribution [1][2], but if you remix, transform, or build upon it you may not distribute the modified material [2]. CC's guidance says that using a song as background music in a video is considered an adaptation, which ND licenses do not allow you to publish [4][5]. The exceptions are if a legal exception such as fair use applies, or if you get the author's separate permission [3][4]. In this app, CC BY-ND tracks are not exported, and syncing music to a still image is treated as creating an adaptation [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Notices:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Combining and adapting CC material > If I derive or adapt material offered under a Creative Commons license, which CC license(s) can I use?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-nd-deed#3",
+    "attribution#14",
+    "faq#95"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 1,
+   "seconds": 7.5,
+   "answer": "Under CC BY-SA 4.0, if you remix, transform, or build upon the track, you must distribute your contributions under the same license (ShareAlike), and you must give attribution, link to the license, and indicate changes [2]. Passage [5] says syncing music to images amounts to transforming it, and [4] says adaptations must be shared under the same terms (or a compatible license), so your video would likely need to be CC BY-SA 4.0 (or a compatible license). You also may not add legal or technological restrictions that limit what the license permits [2]. As for export, this app does not export CC BY-SA 4.0 tracks: its rules only allow CC BY 4.0, CC BY-NC 4.0, and CC0 1.0, and tracks under any other license are not exported, with the app only explaining why [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "About CC Licenses",
+     "section": "The CC Licenses",
+     "url": "https://creativecommons.org/about/cclicenses/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 2,
+   "seconds": 7.3,
+   "answer": "Under CC BY-SA 4.0, if your video remixes or builds upon the track (and the app treats syncing music to video as an adaptation), you must distribute your contributions under the same license (BY-SA) [2][4][5]. You must also give attribution, link to the license, indicate changes, and not add legal or technological restrictions that limit what the license permits [2]. As for export, the app's rules only allow CC BY 4.0, CC BY-NC 4.0, and CC0 1.0 tracks; tracks under any other license, including CC BY-SA 4.0, are not exported and the app only explains why [APP RULES]. So this app would not export your video with a CC BY-SA 4.0 track. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "About CC Licenses",
+     "section": "The CC Licenses",
+     "url": "https://creativecommons.org/about/cclicenses/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q04",
+   "run": 3,
+   "seconds": 7.5,
+   "answer": "Under CC BY-SA 4.0, if you remix, transform, or build upon the track, you must distribute your contributions under the same license as the original [2]; the license summary says adaptations must be shared under the same terms or a compatible license [4]. Syncing music to images counts as transforming it under CC licenses [5], and the app treats syncing to a still image as an adaptation [APP RULES], so ShareAlike would apply to your video's contribution. You must also give credit, link to the license, and indicate changes [2], and you may not add legal or technological restrictions that limit what the license permits [2]. As for export, this app does not export CC BY-SA 4.0 tracks: only CC BY 4.0, CC BY-NC 4.0, and CC0 1.0 are exported, and tracks under any other license are only explained [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "About CC Licenses",
+     "section": "The CC Licenses",
+     "url": "https://creativecommons.org/about/cclicenses/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Legal Music for Videos",
+     "section": "What is Creative Commons? > Can I use any song with a CC license on it?",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "by-sa-legalcode#6",
+    "about-licenses#5",
+    "music-for-videos#4"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 1,
+   "seconds": 7.2,
+   "answer": "Yes. Under CC0 1.0 the creator has waived their rights, so you can copy, modify, distribute and perform the work, even for commercial purposes, without asking permission [1]. CC0 does not require attribution; the deed only says you should not imply endorsement by the author [2]. Crediting the artist is therefore optional, though the app still credits the source when you export [APP RULES]. CC0 does not affect patent, trademark, publicity or privacy rights others may have in the work [2]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC0 1.0 — Deed",
+     "section": "Other Information",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 2,
+   "seconds": 7.1,
+   "answer": "Yes. Under CC0 1.0 the person who associated the work with the deed waived all their copyright and related rights, so you can copy, modify, distribute and perform the work, even for commercial purposes, without asking permission [1]. Nothing in the CC0 deed requires you to credit the artist, though you should not imply endorsement by the author [2]. The app also lets you export CC0 tracks for any use and requires no attribution, though the app still credits the source [APP RULES]. Note that CC0 doesn't affect other rights, such as publicity or privacy rights, or patent and trademark rights [2]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC0 1.0 — Deed",
+     "section": "Other Information",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q05",
+   "run": 3,
+   "seconds": 6.9,
+   "answer": "Yes, you can use a CC0 track in a commercial video. CC0 lets you copy, modify, distribute and perform the work, even for commercial purposes, without asking permission [1]. Credit is not required by CC0, since the creator has waived all rights to the extent allowed by law [1]. You should still not imply endorsement by the author [2], and CC0 does not affect publicity or privacy rights others may have in the work [2]. In this app, CC0 tracks can be exported for any use and no attribution is required, though the app still credits the source [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC0 1.0 — Deed",
+     "section": "No Copyright",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC0 1.0 — Deed",
+     "section": "Other Information",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "license": "CC0-1.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "cc0-deed#1",
+    "cc0-deed#2",
+    "cc0-legalcode#7",
+    "music-for-videos#4",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 1,
+   "seconds": 9.1,
+   "answer": "The key difference is commercial use. CC BY 4.0 lets you share and adapt the material for any purpose, even commercially [1], while CC BY-NC 4.0 adds a NonCommercial term: you may not use the material for commercial purposes [4]. Both require attribution (credit, a link to the license, and an indication of changes) [2][4]. In this app, CC BY tracks can be exported for any use with attribution, whereas CC BY-NC tracks can be exported only for personal or non-commercial use, with attribution [APP RULES]. Syncing music to a still image in a video is treated as creating an adaptation [APP RULES], which both licenses allow [1][3]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 2,
+   "seconds": 9.3,
+   "answer": "The key difference is commercial use. CC BY 4.0 lets you share and adapt the material for any purpose, even commercially [1], while CC BY-NC 4.0 lets you share and adapt it but you may not use it for commercial purposes [3][4]. Both require attribution: credit, a link to the license, and an indication of changes [2][4]. In this app, CC BY tracks can be exported for any use with attribution, while CC BY-NC tracks can be exported only for personal or non-commercial use with attribution [APP RULES]. Syncing music to a still image in a video counts as an adaptation in the app, which both licenses permit under their terms [1][3][APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q06",
+   "run": 3,
+   "seconds": 9.7,
+   "answer": "The key difference is commercial use. CC BY 4.0 lets you share and adapt the material for any purpose, even commercially [1], while CC BY-NC 4.0 adds a NonCommercial term: you may not use the material for commercial purposes [4]. Both require attribution (credit, a link to the license, and an indication of changes) [2][4]. In this app, CC BY tracks can be exported for any use with attribution, whereas CC BY-NC tracks can be exported only for personal or non-commercial use, with attribution [APP RULES]. Syncing music to a still image in a video is treated as creating an adaptation, which both licenses allow [1][3][APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-NC 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+     "license": "CC-BY-NC-4.0"
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-deed#2",
+    "by-nc-deed#1",
+    "by-nc-deed#2",
+    "about-licenses#6"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 1,
+   "seconds": 10.6,
+   "answer": "The CC BY-SA 4.0 song is the one that works. It permits adapting the material for any purpose, even commercially [3], and using a song as background music in a video counts as an adaptation [5]. If you adapt it, you must give attribution and release your contributions under the same license [4]. The CC BY-ND 4.0 song does not work: ND forbids distributing modified material [2], and background music in a video is considered an adaptation, so ND licenses do not allow it unless you have other permission or a legal exception like fair use [5]. Separately, this app does not export tracks under either license; it only explains why [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 2,
+   "seconds": 10.0,
+   "answer": "The CC BY-SA 4.0 song is the one that works for background music in a video. Using a song as background music in a video counts as an adaptation [5]. CC BY-ND does not allow you to distribute modified material, and CC BY-ND does not allow adaptations [2][5], so a BY-ND song generally won't work unless you have separate permission or a legal exception such as fair use [5]. CC BY-SA allows adapting, even commercially [3], but you must give attribution and distribute your contributions under the same license as the original [4]. Note that the app's own rules only export CC BY, CC BY-NC, and CC0 tracks, so neither a BY-SA nor a BY-ND track would be exported by the app [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q07",
+   "run": 3,
+   "seconds": 10.1,
+   "answer": "The CC BY-SA 4.0 song is the one that works for background music in a video. Using a song as background music in a video counts as an adaptation [5]. CC BY-ND does not allow you to distribute modified material [2], and CC BY-ND does not allow adaptations [5], so the ND song would not work unless you have separate permission or a legal exception such as fair use [5]. CC BY-SA allows you to adapt and share, even commercially [3], but you must give attribution and distribute your contributions under the same license [4]. Note that this app does not export tracks under either license, since tracks under any other license than CC BY, CC BY-NC, or CC0 are not exported [APP RULES]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 2,
+     "title": "CC BY-ND 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-nd/4.0/",
+     "license": "CC-BY-ND-4.0"
+    },
+    {
+     "ref": 3,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "You are free to:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "CC BY-SA 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "license": "CC-BY-SA-4.0"
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-nd-deed#1",
+    "by-nd-deed#2",
+    "by-sa-deed#1",
+    "by-sa-deed#2",
+    "attribution#14"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 1,
+   "seconds": 6.2,
+   "answer": "Credit the song using TASL: Title, Author, Source, and License [5]. In the video description, include the song's title, the artist's name, links to the author's page and the source/archive page, and the license name (e.g., \"CC BY 3.0\") linked to its deed [1]. Where reasonable, also credit it within the video itself, not just in the description [1][3]. Avoid vague credits like \"Creative Commons music,\" since users must be able to find the specific song [4]. Note that using a song as background music is generally an adaptation, so ND licenses (CC BY-ND, CC BY-NC-ND) don't permit it [3]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a bad attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Basic components of attribution",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 2,
+   "seconds": 5.5,
+   "answer": "Use the TASL format in the video description: Title, Author, Source (with links to the author's page and where the song is hosted), and License (e.g., \"CC BY 3.0\", linked to the license deed) [5][1]. Where reasonable, also credit the song within the video itself, not just the description box [1]. For example, \"Day Bird\" by Broke for Free would list the title, author, source links, and the linked license [1]. Avoid vague credits like \"Creative Commons music,\" which don't let people find the song [4]. Note that using a song as background music counts as an adaptation, so CC BY-ND and CC BY-NC-ND tracks can't be used that way [3]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a bad attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Basic components of attribution",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q08",
+   "run": 3,
+   "seconds": 5.6,
+   "answer": "Use the TASL format in the video's description: Title of the song, Author, Source (a link to the author's or archive's page), and License (e.g., \"CC BY 3.0\", linked to the license deed) [5]. A good example credits \"Day Bird\" by Broke for Free with all four elements and links, in both the description box and the recording itself when reasonable [1]. Avoid vague credits like \"Creative Commons music,\" which don't let people find the song [4]. Note that the title is required for CC licenses 3.0 or earlier and optional for 4.0, and if no title was provided you needn't mention one [5]. Also, using a song as background music counts as an adaptation, so ND licenses (CC BY-ND, CC BY-NC-ND) don't permit it [3]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Recommended Practices for Attribution",
+     "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a bad attribution of background music in a podcast or a video",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Recommended Practices for Attribution",
+     "section": "Basic components of attribution",
+     "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "attribution#15",
+    "attribution#17",
+    "attribution#14",
+    "attribution#16",
+    "attribution#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 1,
+   "seconds": 5.1,
+   "answer": "No. CC licenses are irrevocable, so once you have received a song under a CC license you keep the right to use it under those license terms, even if the musician stops distributing it under CC [1]. The musician may stop offering it under CC, but anyone with a copy may keep using and redistributing it under the license terms for the duration of copyright [2]. The license can end only if you breach its terms, and then only for the breaching licensee [3]. A musician can also require that their name be removed from an adaptation they no longer want to be associated with [4]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Creative Commons FAQ",
+     "section": "General License Information > How do CC licenses operate?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What can I do if I offer my material under a Creative Commons license and I do not like the way someone uses it?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 2,
+   "seconds": 5.2,
+   "answer": "No. CC licenses are irrevocable, so once you have received a song under a CC license you keep the right to use it under those terms, even if the musician stops distributing it under CC [1]. The musician can stop offering it under CC going forward, but anyone with a copy may keep using and redistributing it under the license terms for the duration of copyright [2]. The license can end only if you breach its terms, and then only for the breaching licensee [3]. The musician can also ask that their name be removed from an adaptation they no longer want to be associated with [4]. You may choose to respect their wishes, but you are not required to [1]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Creative Commons FAQ",
+     "section": "General License Information > How do CC licenses operate?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What can I do if I offer my material under a Creative Commons license and I do not like the way someone uses it?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q09",
+   "run": 3,
+   "seconds": 4.9,
+   "answer": "No. CC licenses are irrevocable, so once you've received a song under a CC license you keep the right to use it under those terms, even if the musician stops distributing it under CC [1]. The musician can stop offering it under CC going forward, but existing copies can still be redistributed under the license terms [2]. The license can only end for a licensee who breaches its terms, and then only for that licensee [3][5]. A musician can also ask that their name be removed from adaptations they don't want to be associated with [2][4]. You may still choose to respect their wishes and stop using the work [1]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > What happens if the author decides to revoke the CC license to material I am using?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 2,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What if I change my mind about using a CC license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 3,
+     "title": "Creative Commons FAQ",
+     "section": "General License Information > How do CC licenses operate?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > After licensing > What can I do if I offer my material under a Creative Commons license and I do not like the way someone uses it?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > General license compliance > What happens if I want to use the material in a way that is not permitted by the license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#99",
+    "faq#64",
+    "faq#11",
+    "faq#60",
+    "faq#72"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 1,
+   "seconds": 7.5,
+   "answer": "Yes, you can lose your license rights: all CC licenses terminate if you fail to follow the license conditions, and CC BY requires attribution (credit, a link to the license, and an indication of changes) [1][4][5]. Under CC BY 4.0, however, your rights are automatically reinstated if you correct the failure within 30 days of discovering the violation, whether you find it yourself or someone tells you [4]. If you miss that window, you would need the licensor to expressly grant permission; you can't just re-download the song to get a new license [4]. You may also still be liable for damages for the period you were out of compliance [4]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    },
+    {
+     "ref": 5,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > Attribution > How do I properly attribute material offered under a Creative Commons license?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 2,
+   "seconds": 7.6,
+   "answer": "Yes, you can lose your rights: all CC licenses terminate if you fail to follow the license conditions, and attribution is a condition of CC BY 4.0 [4][1][2]. Under 4.0, your rights are automatically reinstated if you correct the failure (e.g., add proper credit, a link to the license, and indicate any changes) within 30 days of discovering the violation, whether you found it yourself or someone told you [4][1]. If you don't fix it in that window, you'd need the licensor to expressly grant permission; re-downloading the song doesn't give you a new license [4]. You may also still be liable for damages for the period you were out of compliance [4]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Legal Code",
+     "section": "Attribution 4.0 International > Section 3 – License Conditions.",
+     "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q10",
+   "run": 3,
+   "seconds": 7.4,
+   "answer": "Yes, your license can terminate if you fail to follow its conditions, and attribution is a condition of CC BY [1][2]. Once that happens, you no longer have a license to use the material [4]. Under CC BY 4.0, your rights are automatically reinstated if you correct the failure (for example, by adding proper credit) within 30 days of discovering the violation, whether you found it yourself or someone told you [4]. If you miss that window, you would need the licensor to expressly grant you permission, and you can't just re-download the song to get a new license [4]. You may still be liable for damages for the period you were out of compliance [4]. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "CC BY 4.0 — Deed",
+     "section": "Under the following terms:",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 2,
+     "title": "CC BY 4.0 — Legal Code",
+     "section": "Attribution 4.0 International > Section 3 – License Conditions.",
+     "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+     "license": "CC-BY-4.0"
+    },
+    {
+     "ref": 4,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensees > License termination > How can I lose my rights under a Creative Commons license? If that happens, how do I get them back?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": false,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#2",
+    "by-legalcode#10",
+    "by-legalcode#9",
+    "faq#100",
+    "faq#74"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 1,
+   "seconds": 4.0,
+   "answer": "The provided passages do not say how much Spotify pays per stream, so I can't answer that from this material. They only cover Creative Commons licenses and this app's export rules.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 2,
+   "seconds": 4.4,
+   "answer": "The provided passages and app rules don't say how much Spotify pays per stream, so I can't answer that. They only cover what Creative Commons licenses allow and what this app lets users export.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q11",
+   "run": 3,
+   "seconds": 4.6,
+   "answer": "The provided passages and app rules do not say how much Spotify pays per stream, so I can't answer that from this material. They cover only Creative Commons license terms and the app's export rules. This is not legal advice.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "by-deed#1",
+    "by-sa-deed#1",
+    "faq#70",
+    "by-nd-deed#1",
+    "about-licenses#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 1,
+   "seconds": 4.3,
+   "answer": "The provided passages do not say how long copyright in a sound recording lasts in Malaysia. They only discuss how CC licenses work and how copyright attaches, and they give no copyright term for any country. Please consult Malaysian copyright law for the term. This is not legal advice.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 2,
+   "seconds": 4.4,
+   "answer": "The provided passages do not say how many years copyright in a sound recording lasts in Malaysia. They only cover general CC licensing points, such as 4.0 licenses also covering sound recording rights [1], and none of them gives national copyright terms. I can't answer this from the given material; please consult Malaysian copyright law. This is not legal advice.",
+   "citations": [
+    {
+     "ref": 1,
+     "title": "Creative Commons FAQ",
+     "section": "For Licensors > Rights other than copyright > Can I use CC licenses to license rights other than copyright?",
+     "url": "https://creativecommons.org/faq/",
+     "license": null
+    }
+   ],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  },
+  {
+   "id": "q12",
+   "run": 3,
+   "seconds": 4.8,
+   "answer": "The provided passages do not say how many years copyright in a sound recording lasts in Malaysia. They only cover general copyright and CC license topics, not national copyright terms, so I can't answer this from them. Please consult Malaysia's copyright legislation or a legal professional. This is not legal advice.",
+   "citations": [],
+   "insufficient_context": true,
+   "citation_retries": 0,
+   "model": "anthropic/claude-sonnet-5.5",
+   "retrieved": [
+    "faq#44",
+    "faq#111",
+    "by-legalcode#8",
+    "by-deed#1",
+    "by-nd-deed#1"
+   ]
+  }
+ ]
+}

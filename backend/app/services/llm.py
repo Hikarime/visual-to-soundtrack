@@ -4,15 +4,16 @@ Gemini models regularly return HTTP 503 ("high demand"). Each call tries the
 configured models in order; a model is retried twice with growing back-off
 before moving to the next one.
 
-Chat requests go to the native Gemini API, or, with LLM_PROVIDER=openrouter, to the
-same Gemini models through OpenRouter's OpenAI-compatible API. Callers get the same
-response attributes (text, parsed, model_version) either way. Embeddings always use
+Chat requests go to the native Gemini API, the native DeepSeek API or OpenRouter (both
+OpenAI-compatible), as LLM_PROVIDER selects. Callers get the same response attributes
+(text, parsed, model_version) from all three. Embeddings always use
 the native Gemini API, so the RAG index does not depend on the chat provider.
 """
 
 from __future__ import annotations
 
 import base64
+import json
 import logging
 import re
 import threading
@@ -34,12 +35,12 @@ log = logging.getLogger(__name__)
 RETRIES_PER_MODEL = 2
 BACKOFF_SECONDS = (2, 5)
 OPENROUTER_TIMEOUT_S = 120
-# Output cap per request. OpenRouter checks each in-flight request against the remaining credit using an
+# Output cap per request (OpenRouter and DeepSeek). OpenRouter checks each in-flight request against the remaining credit using an
 # estimate based on max_tokens (a fixed estimate without it), so with a low balance parallel requests were
 # refused (HTTP 402) although each costs a few cents. Replies here are short (JSON image reading, a cited
 # answer, a reply under 220 words), with room for the model's own reasoning; a reply cut off at the cap is
 # treated as a failure.
-OPENROUTER_MAX_TOKENS = 8192
+CHAT_MAX_TOKENS = 8192
 
 
 class LLMUnavailable(RuntimeError):
@@ -94,6 +95,19 @@ def openrouter_client() -> openai.OpenAI:
     return openai.OpenAI(api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
                          max_retries=0, timeout=OPENROUTER_TIMEOUT_S)
 
+
+@shared
+def deepseek_client() -> openai.OpenAI:
+    s = get_settings()
+    if not s.deepseek_api_key:
+        raise LLMUnavailable("DEEPSEEK_API_KEY is not set")
+    return openai.OpenAI(api_key=s.deepseek_api_key, base_url=s.deepseek_base_url,
+                         max_retries=0, timeout=OPENROUTER_TIMEOUT_S)
+
+
+# DeepSeek's thinking mode is on by default; with tool calls it needs the reasoning sent back every turn.
+# The replies here are short, so it is turned off.
+DEEPSEEK_EXTRA = {"thinking": {"type": "disabled"}}
 
 RETRYABLE = {408, 409, 429}
 
@@ -216,7 +230,41 @@ def _openrouter_generate(model: str, contents, config: types.GenerateContentConf
     elif config and config.response_mime_type == "application/json":
         kwargs["response_format"] = {"type": "json_object"}
     resp = openrouter_client().chat.completions.create(
-        model=model_id, messages=_openai_messages(contents, config), max_tokens=OPENROUTER_MAX_TOKENS, **kwargs)
+        model=model_id, messages=_openai_messages(contents, config), max_tokens=CHAT_MAX_TOKENS, **kwargs)
+    return _finish(model, schema, resp)
+
+
+def _deepseek_generate(model: str, contents, config: types.GenerateContentConfig | None) -> ChatResponse:
+    schema = config.response_schema if config else None
+    kwargs: dict[str, Any] = {"extra_body": DEEPSEEK_EXTRA}
+    if config and config.temperature is not None:
+        kwargs["temperature"] = config.temperature
+    if schema or (config and config.response_mime_type == "application/json"):
+        kwargs["response_format"] = {"type": "json_object"}
+    resp = deepseek_client().chat.completions.create(
+        model=model, messages=_deepseek_messages(contents, config, schema), max_tokens=CHAT_MAX_TOKENS, **kwargs)
+    return _finish(model, schema, resp)
+
+
+def _deepseek_messages(contents, config, schema) -> list[dict]:
+    """DeepSeek's JSON mode takes no schema and needs the word JSON in the prompt: the system prompt says so and,
+    when there is a schema, gives it to follow."""
+    messages = _openai_messages(contents, config)
+    if isinstance(schema, type) and issubclass(schema, BaseModel):
+        rule = ("Reply with one JSON object only, matching this JSON schema exactly (all fields required):\n"
+                + json.dumps(strict_schema(schema.model_json_schema())))
+    elif config and config.response_mime_type == "application/json":
+        rule = "Reply with one JSON object only."
+    else:
+        return messages
+    if messages[0]["role"] == "system":
+        messages[0] = {"role": "system", "content": messages[0]["content"] + "\n\n" + rule}
+    else:
+        messages.insert(0, {"role": "system", "content": rule})
+    return messages
+
+
+def _finish(model: str, schema, resp) -> ChatResponse:
     choice = resp.choices[0] if resp.choices else None
     message = getattr(choice, "message", None)
     if getattr(message, "refusal", None) or getattr(choice, "finish_reason", None) == "content_filter":
@@ -240,6 +288,8 @@ def generate(contents, config: types.GenerateContentConfig | None = None):
     settings = get_settings()
     if settings.provider == "openrouter":
         return _with_fallback(lambda m: _openrouter_generate(m, contents, config), settings.chat_models)
+    if settings.provider == "deepseek":
+        return _with_fallback(lambda m: _deepseek_generate(m, contents, config), settings.chat_models)
     return _with_fallback(
         lambda m: client().models.generate_content(model=m, contents=contents, config=config),
         settings.chat_models,

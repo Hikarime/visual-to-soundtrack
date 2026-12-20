@@ -152,11 +152,18 @@ def test_health_names_where_images_and_questions_are_sent(client, monkeypatch):
     import app.main as main
     from app.config import Settings
 
-    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", openrouter_api_key="k",
+    # Settings also read exported environment variables: every key is given explicitly
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", deepseek_api_key="d",
+                                                              openrouter_api_key="k"))
+    h = client.get("/api/health").json()
+    assert h["chat_provider"] == "DeepSeek API" and h["chat_model"] == "deepseek-flash"
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", deepseek_api_key="",
+                                                              openrouter_api_key="k",
                                                               openrouter_model="anthropic/claude-sonnet-5.5"))
     h = client.get("/api/health").json()
     assert h["chat_provider"] == "OpenRouter" and h["chat_model"] == "anthropic/claude-sonnet-5.5"
-    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", openrouter_api_key="",
+    monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", deepseek_api_key="",
+                                                              openrouter_api_key="",
                                                               gemini_model="gemini-3.5-flash-lite"))
     h = client.get("/api/health").json()
     assert h["chat_provider"] == "Gemini API" and h["chat_model"] == "gemini-3.5-flash-lite"

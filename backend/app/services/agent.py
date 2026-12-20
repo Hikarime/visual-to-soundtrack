@@ -321,13 +321,19 @@ def _text(message) -> str:
 
 def _chat_model(model: str):
     s = get_settings()
+    if s.provider == "deepseek":
+        if not s.deepseek_api_key:
+            raise llm.LLMUnavailable("DEEPSEEK_API_KEY is not set")
+        return ChatOpenAI(model=model, api_key=s.deepseek_api_key, base_url=s.deepseek_base_url, temperature=0.2,
+                          max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2, timeout=llm.OPENROUTER_TIMEOUT_S,
+                          extra_body=llm.DEEPSEEK_EXTRA)
     if s.provider == "openrouter":
         if not s.openrouter_api_key:
             raise llm.LLMUnavailable("OPENROUTER_API_KEY is not set")
         model_id = s.provider_model(model)
         return ChatOpenAI(model=model_id, api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
                           temperature=0.2 if llm.openrouter_supports(model_id, "temperature") else None,
-                          max_tokens=llm.OPENROUTER_MAX_TOKENS, max_retries=2,
+                          max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2,
                           timeout=llm.OPENROUTER_TIMEOUT_S)
     return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
 

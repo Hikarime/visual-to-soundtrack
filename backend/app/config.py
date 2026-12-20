@@ -23,15 +23,22 @@ class Settings(BaseSettings):
     gemini_embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
 
-    # Where chat requests (agent, licence answers, image analysis) go: "openrouter" (OpenAI-compatible API,
-    # billed per token), "gemini" (native Gemini API, free tier possible), or "auto": OpenRouter when
-    # OPENROUTER_API_KEY is set, else Gemini. Embeddings always use the native Gemini API.
-    llm_provider: Literal["auto", "gemini", "openrouter"] = "auto"
+    # Where chat requests (agent, licence answers, image analysis) go: "deepseek" (native DeepSeek API),
+    # "openrouter" (both OpenAI-compatible, billed per token), "gemini" (native Gemini API, free tier possible),
+    # or "auto": DeepSeek when DEEPSEEK_API_KEY is set, else OpenRouter when OPENROUTER_API_KEY is set, else
+    # Gemini. Embeddings always use the native Gemini API.
+    llm_provider: Literal["auto", "gemini", "openrouter", "deepseek"] = "auto"
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    # Chosen on the agent scenarios (eval/results/model_compare); names without a "/" are Gemini models.
+    # The best of the OpenRouter comparison (eval/results/model_compare); names without a "/" are Gemini models.
     openrouter_model: str = "anthropic/claude-sonnet-5.5"
     openrouter_fallback_models: str = "google/gemini-4-hydrogen,anthropic/claude-haiku-5.5"
+    # Native DeepSeek API (OpenAI-compatible); the default model, chosen on the agent scenarios
+    # (eval/results/agent_review.md). deepseek-flash reads images, calls tools and returns JSON.
+    deepseek_api_key: str = ""
+    deepseek_base_url: str = "https://api.deepseek.com"
+    deepseek_model: str = "deepseek-flash"
+    deepseek_fallback_models: str = ""
 
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "visual_to_soundtrack"
@@ -48,9 +55,11 @@ class Settings(BaseSettings):
     media_dir: Path = REPO_ROOT / "media"
 
     @property
-    def provider(self) -> Literal["gemini", "openrouter"]:
+    def provider(self) -> Literal["gemini", "openrouter", "deepseek"]:
         """The chat provider in effect (resolves "auto")."""
         if self.llm_provider == "auto":
+            if self.deepseek_api_key:
+                return "deepseek"
             return "openrouter" if self.openrouter_api_key else "gemini"
         return self.llm_provider
 
@@ -59,6 +68,8 @@ class Settings(BaseSettings):
         """The provider's chat model, then its fallbacks."""
         if self.provider == "openrouter":
             first, rest = self.openrouter_model, self.openrouter_fallback_models
+        elif self.provider == "deepseek":
+            first, rest = self.deepseek_model, self.deepseek_fallback_models
         else:
             first, rest = self.gemini_model, self.gemini_fallback_models
         return [first, *(m.strip() for m in rest.split(",") if m.strip())]

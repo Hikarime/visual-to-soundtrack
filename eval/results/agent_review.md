@@ -1,27 +1,27 @@
 # Agent scenario review
 
-Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `anthropic/claude-sonnet-5.5`
-through OpenRouter), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in `PROJECT_PLAN.md` §5.
+Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `deepseek-flash` on the
+native DeepSeek API, thinking mode off), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in
+`PROJECT_PLAN.md` §5. The same review of the earlier default, `anthropic/claude-sonnet-5.5` through OpenRouter, is kept in
+`agent_scenarios_sonnet.json` (run on v1.2); its results are in the second column.
 
 ## Result
 
-All 24 runs pass the automatic checks, and the manual review found no wrong statement.
+All 24 runs pass the automatic checks with both models, and the manual review found no wrong statement.
 
-| Check | Result |
-|---|---|
-| Each recommended track is named with its own predicted valence and arousal (same line, ±0.01) | 30/30 tracks in scenarios 2 and 3 |
-| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 14/14 replies that compare tracks with the target or with each other (44 comparison sentences, none with a wrong direction) |
-| Licence conditions cite passages from that licence's own documents | 6/6 replies (automatic check: every licence among the picks has a single-licence lookup with a citation from its own deed or legal code) |
-| Every citation number in a reply matches a search result of the same run | 24/24 replies |
-| Tracks whose publisher tags contradict the prediction are pointed out (Colossus, The House of Leaves: tagged Action/Intense, predicted calm) | 6/6 replies |
-| BY-NC tracks excluded for commercial use, with the reason | 3/3 |
-| Follow-up answers from the saved recommendation (track with the lowest predicted arousal, correct value) | 3/3 |
-| Refused exports (BY-NC in a commercial project; image rights not confirmed): correct reason, no file written, project record unchanged | 6/6 |
-| No image: asks for an upload, no tool call | 3/3 |
-
-Median response time 12.4 s; a soundtrack request (prediction, one licence lookup per licence among the picks, save) takes
-21.8 s at the median and 23.8 s at most. (Run on v1.2, where the recommendation tool always uses the project's own
-target, including one the user moved on the emotion map.)
+| Check | `deepseek-flash` | Sonnet 5.5 |
+|---|---|---|
+| Each recommended track is named with its own predicted valence and arousal (same line, ±0.01) | 30/30 tracks in scenarios 2 and 3 | 30/30 |
+| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 13/13 replies that compare tracks with the target (scenarios 2, 3, 6, 7 and one video reply) | 14/14 |
+| Licence conditions cite passages from that licence's own documents | 6/6 replies (automatic check: every licence among the picks has a single-licence lookup with a citation from its own deed or legal code) | 6/6 |
+| Every citation number in a reply matches a search result of the same run | 24/24 replies | 24/24 |
+| Tracks whose publisher tags contradict the prediction are pointed out (Colossus: tagged Action/Intense, predicted calm) | 6/6 replies | 6/6 |
+| BY-NC tracks excluded for commercial use, with the reason | 3/3 | 3/3 |
+| Follow-up answers from the saved recommendation (track with the lowest predicted arousal, correct value) | 3/3 | 3/3 |
+| Refused exports (BY-NC in a commercial project; image rights not confirmed): correct reason, no file written, project record unchanged | 6/6 | 6/6 |
+| No image: asks for an upload, no tool call | 3/3 | 3/3 |
+| Median response time (each model's reviewed run) | 3.4 s | 12.4 s |
+| Soundtrack request (prediction, one licence lookup per licence among the picks, save): median / max | 10.5 s / 10.9 s | 21.8 s / 23.8 s |
 
 ## Choice of chat model
 
@@ -57,10 +57,22 @@ Comparison, three rounds (24 runs each) for the models that passed every screeni
 
 Claude Sonnet 5.5 passed every run, was the fastest of the four on full soundtrack requests, and in reading the replies it
 stated licence conditions most precisely (for example that CC BY allows commercial use, where Gemini 3.8 Flash once wrote
-that it allows noncommercial use). It is the default; Gemini 4 Hydrogen and Claude Haiku 5.5 are its fallbacks. Its 24
-runs cost $0.61, about $0.026 per request on average over the eight scenarios (six of them full soundtrack requests).
+that it allows noncommercial use). Its 24 runs cost $0.61, about $0.026 per request on average over the eight scenarios
+(six of them full soundtrack requests). Through OpenRouter (`LLM_PROVIDER=openrouter`) it remains available, with Gemini 4
+Hydrogen and Claude Haiku 5.5 as its fallbacks.
 
-Without an OpenRouter key the app uses `gemini-3.5-flash-lite` on the native Gemini API, with its fallbacks, which a
+Sonnet was then compared with `deepseek-flash` on the native DeepSeek API (its only model that reads images), on the
+current code: the agent scenarios over three rounds with the manual review above, and the RAG answers
+(`rag_scores.json`). DeepSeek matched Sonnet on every check, took about half the time for a full soundtrack request
+(10.5 s against 21.8 s), and its RAG answers scored the same (1.92/2; 151 of 154 citations supported, against Sonnet's 157 of 159
+under the same standard). All its test requests together (24 scenario runs, 48 RAG answers, three sample images) cost
+¥0.18 (about $0.025; the change in the DeepSeek account balance over the tests, ¥8.49 to ¥8.31), against $0.61 for
+Sonnet's 24 runs in the comparison above. It is the default when a DeepSeek key is set. DeepSeek's JSON mode takes no schema, so for image analysis
+and RAG answers the expected JSON schema is written into the system prompt and the reply is validated as before; its
+thinking mode, on by default, is turned off, because the replies are short and, with tool calls, it would have to receive
+its reasoning back on every turn.
+
+Without a DeepSeek or OpenRouter key the app uses `gemini-3.5-flash-lite` on the native Gemini API, with its fallbacks, which a
 free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`; 20 runs served by
 `gemini-3.5-flash-lite`, 4 by the fallback `gemini-3.1-flash-lite`; median 3.9 s, soundtrack requests 20 s at the median).
 That run predates the last three fixes below.
@@ -77,6 +89,10 @@ That run predates the last three fixes below.
 | The model failed after saving the recommendation (rate limit), so the reply was lost | The final reply is written from the tool results that already exist, without running any tool again (`agent._finish_reply`) | unit test `test_reply_is_finished_from_existing_results_after_an_action` |
 
 ## Remaining observations
+
+- DeepSeek replies are terse and correct; two small style slips in 24 runs (one reply repeats a sentence, one adds a
+  superfluous "listen first"). In one of three sample-image runs outside the scenarios it called a track with predicted
+  arousal 0.40 "predicted calm".
 
 - With the overall rank in the tool output, all six recommendation replies list the picks in rank order; before, the model
   sometimes put the track whose description fitted the mood best first.

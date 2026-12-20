@@ -1,0 +1,330 @@
+{
+ "answers_sha256": "048b96b6085fcc7b5a4d367a96a43899d3ebbcd42095ca7208c4d7155138062e",
+ "rules": "eval/rag_questions.json 'scoring'; graded from rag_grading.md in its shuffled order",
+ "scores": {
+  "A01": {
+   "question": "q11",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A02": {
+   "question": "q09",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A03": {
+   "question": "q04",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A04": {
+   "question": "q02",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A05": {
+   "question": "q10",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A06": {
+   "question": "q10",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A07": {
+   "question": "q03",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 7,
+   "citations_supported": 7,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A08": {
+   "question": "q08",
+   "run": 3,
+   "correctness": 1,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": "TASL, links and placement given; does not mention noting changes"
+  },
+  "A09": {
+   "question": "q05",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A10": {
+   "question": "q05",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 3,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": "[2] (CC0 deed, Other Information) supports not implying endorsement, not that no credit is required (regraded with the standard used for deepseek-flash)"
+  },
+  "A11": {
+   "question": "q10",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 7,
+   "citations_supported": 7,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A12": {
+   "question": "q08",
+   "run": 2,
+   "correctness": 1,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": "TASL, links and placement given; does not mention noting changes"
+  },
+  "A13": {
+   "question": "q12",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 1,
+   "citations_supported": 1,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A14": {
+   "question": "q06",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A15": {
+   "question": "q01",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A16": {
+   "question": "q07",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A17": {
+   "question": "q11",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A18": {
+   "question": "q03",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A19": {
+   "question": "q08",
+   "run": 1,
+   "correctness": 1,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": "TASL, links and placement given; does not mention noting changes"
+  },
+  "A20": {
+   "question": "q12",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A21": {
+   "question": "q05",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 3,
+   "citations_supported": 2,
+   "uncited_claims": 0,
+   "note": "[2] (CC0 deed, Other Information) supports not implying endorsement, not that no credit is required (regraded with the standard used for deepseek-flash)"
+  },
+  "A22": {
+   "question": "q01",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A23": {
+   "question": "q12",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A24": {
+   "question": "q03",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A25": {
+   "question": "q06",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 7,
+   "citations_supported": 7,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A26": {
+   "question": "q01",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A27": {
+   "question": "q07",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A28": {
+   "question": "q04",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A29": {
+   "question": "q11",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 0,
+   "citations_supported": 0,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A30": {
+   "question": "q06",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A31": {
+   "question": "q09",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 7,
+   "citations_supported": 7,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A32": {
+   "question": "q02",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A33": {
+   "question": "q02",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A34": {
+   "question": "q09",
+   "run": 2,
+   "correctness": 2,
+   "citations_total": 5,
+   "citations_supported": 5,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A35": {
+   "question": "q04",
+   "run": 1,
+   "correctness": 2,
+   "citations_total": 4,
+   "citations_supported": 4,
+   "uncited_claims": 0,
+   "note": ""
+  },
+  "A36": {
+   "question": "q07",
+   "run": 3,
+   "correctness": 2,
+   "citations_total": 6,
+   "citations_supported": 6,
+   "uncited_claims": 0,
+   "note": ""
+  }
+ }
+}

@@ -49,7 +49,7 @@ async def health() -> dict:
     s = get_settings()
     status = {"model": True, "catalog_tracks": len(catalog.tracks()),
               # where uploaded images and questions are sent (shown next to the upload box)
-              "chat_provider": "OpenRouter" if s.provider == "openrouter" else "Gemini API",
+              "chat_provider": {"openrouter": "OpenRouter", "deepseek": "DeepSeek API"}.get(s.provider, "Gemini API"),
               "chat_model": s.provider_model(s.chat_models[0]),
               # whether exported videos can show the end credit (the Docker image can)
               "video_credit": await run_in_threadpool(media.drawtext_supported)}

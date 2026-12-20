@@ -13,7 +13,8 @@ from app.config import Settings
 from app.services import agent, image_analysis, llm, rag
 
 PROVIDER_ENV = ("LLM_PROVIDER", "GEMINI_MODEL", "GEMINI_FALLBACK_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_BASE_URL",
-                "OPENROUTER_MODEL", "OPENROUTER_FALLBACK_MODELS")
+                "OPENROUTER_MODEL", "OPENROUTER_FALLBACK_MODELS", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL",
+                "DEEPSEEK_MODEL", "DEEPSEEK_FALLBACK_MODELS")
 
 
 @pytest.fixture(autouse=True)
@@ -84,7 +85,7 @@ def test_structured_answer_with_image_through_openrouter(monkeypatch):
     assert resp.model_version == "google/gemini-3.5-flash-lite"
     sent = calls.calls[0]
     assert sent["model"] == "google/gemini-3.5-flash-lite" and sent["temperature"] == 0.2
-    assert sent["max_tokens"] == llm.OPENROUTER_MAX_TOKENS  # caps the credit held per in-flight request
+    assert sent["max_tokens"] == llm.CHAT_MAX_TOKENS  # caps the credit held per in-flight request
     schema = sent["response_format"]["json_schema"]["schema"]
     assert schema["additionalProperties"] is False and schema["required"] == ["word", "weight"]
     system, user = sent["messages"]
@@ -208,7 +209,12 @@ def test_agent_model_without_temperature_support(monkeypatch):
     assert agent._chat_model("gemini-3.5-flash-lite").temperature == 0.2
 
 
-def test_auto_provider_follows_the_openrouter_key():
+def test_auto_provider_prefers_deepseek_then_openrouter_then_gemini():
+    both = Settings(_env_file=None, deepseek_api_key="d", openrouter_api_key="k")
+    assert both.provider == "deepseek" and both.chat_models == ["deepseek-flash"]
+    assert both.provider_model("deepseek-flash") == "deepseek-flash"
+    assert Settings(_env_file=None, llm_provider="openrouter", deepseek_api_key="d", openrouter_api_key="k"
+                    ).provider == "openrouter"
     assert Settings(_env_file=None, openrouter_api_key="k").provider == "openrouter"
     assert Settings(_env_file=None, openrouter_api_key="k").chat_models[0] == "anthropic/claude-sonnet-5.5"
     free = Settings(_env_file=None)
@@ -246,3 +252,57 @@ def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch
     completions.create = cut_first
     assert llm.generate("Hi.").text == "ok"
     assert [c["model"] for c in completions.calls] == ["google/gemini-3.5-flash-lite", "google/gemini-3.5-flash"]
+
+
+def _use_deepseek(monkeypatch, replies) -> FakeCompletions:
+    completions = FakeCompletions(replies)
+    monkeypatch.setattr(llm, "get_settings", lambda: Settings(_env_file=None, llm_provider="deepseek",
+                                                              deepseek_api_key="d-key"))
+    monkeypatch.setattr(llm, "deepseek_client", lambda: SimpleNamespace(chat=SimpleNamespace(completions=completions)))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    return completions
+
+
+def test_structured_answer_through_deepseek_names_json_and_the_schema_in_the_prompt(monkeypatch):
+    """DeepSeek's JSON mode takes no schema: the system prompt carries it, thinking mode is off."""
+    calls = _use_deepseek(monkeypatch, ['{"word": "calm", "weight": 0.8}'])
+    resp = llm.generate(
+        [types.Part.from_bytes(data=b"\x89PNG", mime_type="image/png"), "Pick a mood."],
+        types.GenerateContentConfig(system_instruction="Be brief.", response_mime_type="application/json",
+                                    response_schema=Pick, temperature=0.2),
+    )
+    assert resp.parsed == Pick(word="calm", weight=0.8)
+    sent = calls.calls[0]
+    assert sent["model"] == "deepseek-flash" and sent["temperature"] == 0.2
+    assert sent["response_format"] == {"type": "json_object"}
+    assert sent["extra_body"] == {"thinking": {"type": "disabled"}}
+    system, user = sent["messages"]
+    assert system["content"].startswith("Be brief.") and "JSON" in system["content"]
+    assert '"required": ["word", "weight"]' in system["content"]
+    assert user["content"][0]["image_url"]["url"].startswith("data:image/png;base64,")
+
+
+def test_a_blank_deepseek_json_reply_is_retried(monkeypatch):
+    """DeepSeek replaces invalid JSON with spaces: a blank reply is retried like an empty one."""
+    calls = _use_deepseek(monkeypatch, ["   ", '{"word": "calm", "weight": 0.5}'])
+    resp = llm.generate("Pick.", types.GenerateContentConfig(response_mime_type="application/json",
+                                                             response_schema=Pick))
+    assert resp.parsed == Pick(word="calm", weight=0.5) and len(calls.calls) == 2
+
+
+def test_agent_model_on_deepseek_turns_thinking_off(monkeypatch):
+    monkeypatch.setattr(agent, "get_settings", lambda: Settings(_env_file=None, llm_provider="deepseek",
+                                                                deepseek_api_key="d-key"))
+    model = agent._chat_model("deepseek-flash")
+    assert model.model_name == "deepseek-flash" and model.temperature == 0.2
+    assert model.extra_body == {"thinking": {"type": "disabled"}}
+    assert str(model.openai_api_base).startswith("https://api.deepseek.com")
+
+
+def test_deepseek_json_mode_without_a_schema_still_names_json(monkeypatch):
+    """DeepSeek's JSON mode requires the word JSON in the prompt, also when the caller gives no schema."""
+    calls = _use_deepseek(monkeypatch, ['{"ok": true}'])
+    llm.generate("Answer.", types.GenerateContentConfig(response_mime_type="application/json"))
+    sent = calls.calls[0]
+    assert sent["response_format"] == {"type": "json_object"}
+    assert sent["messages"][0] == {"role": "system", "content": "Reply with one JSON object only."}

@@ -102,7 +102,8 @@ def grading_sheet(answers: list[dict]) -> str:
                   f"**Points:** {'; '.join(q['points'])}", f"**Unacceptable:** {'; '.join(q['errors'])}", "",
                   f"**Answer** (insufficient_context: {a['insufficient_context']}):", "", a["answer"], ""]
         for c in a["citations"]:
-            text = chunks.get(a["retrieved"][c["ref"] - 1], {}).get("text", "")[:600].replace("\n", " ")
+            # the whole passage: a cut-off one can hide the sentence that supports the claim
+            text = chunks.get(a["retrieved"][c["ref"] - 1], {}).get("text", "").replace("\n", " ")
             lines += [f"- [{c['ref']}] {c['title']} — {c['section']}: {text}"]
         lines += [""]
     return "\n".join(lines), {f"A{i:02d}": (a["id"], a["run"]) for i, a in enumerate(order, 1)}
