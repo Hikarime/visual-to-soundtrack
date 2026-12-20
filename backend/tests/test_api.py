@@ -154,9 +154,10 @@ def test_health_names_where_images_and_questions_are_sent(client, monkeypatch):
 
     # Settings also read exported environment variables: every key is given explicitly
     monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", deepseek_api_key="d",
-                                                              openrouter_api_key="k"))
+                                                              openrouter_api_key="k", gemini_api_key="g"))
     h = client.get("/api/health").json()
     assert h["chat_provider"] == "DeepSeek API" and h["chat_model"] == "deepseek-flash"
+    assert h["chat_fallbacks"] == ["Gemini API (gemini-3.5-flash-lite)"]  # named under the upload box too
     monkeypatch.setattr(main, "get_settings", lambda: Settings(_env_file=None, llm_provider="auto", deepseek_api_key="",
                                                               openrouter_api_key="k",
                                                               openrouter_model="anthropic/claude-sonnet-5.5"))

@@ -1,4 +1,4 @@
-"""Image + intent -> mood words -> target valence/arousal, using Gemini vision with a fixed vocabulary."""
+"""Image + intent -> mood words -> target valence/arousal, using the configured chat model's vision with a fixed vocabulary."""
 
 from __future__ import annotations
 

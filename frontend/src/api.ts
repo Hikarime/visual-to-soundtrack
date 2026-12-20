@@ -65,7 +65,7 @@ export type Video = {
 export const exportUrl = (url: string, v: Video) =>
   `${url}?v=${encodeURIComponent(v.created_at ?? `${v.track_id}-${v.duration_s}`)}`
 
-export type Health = { chat_provider: string; chat_model: string; video_credit: boolean }
+export type Health = { chat_provider: string; chat_model: string; chat_fallbacks?: string[]; video_credit: boolean }
 
 export type Step = { tool: string; args: Record<string, unknown>; ok: boolean; ms: number; error?: string }
 

@@ -44,13 +44,18 @@ app.include_router(projects.router)
 app.include_router(agent.router)
 
 
+PROVIDERS = {"deepseek": "DeepSeek API", "openrouter": "OpenRouter", "gemini": "Gemini API"}
+
+
 @app.get("/api/health", tags=["system"])
 async def health() -> dict:
     s = get_settings()
     status = {"model": True, "catalog_tracks": len(catalog.tracks()),
               # where uploaded images and questions are sent (shown next to the upload box)
-              "chat_provider": {"openrouter": "OpenRouter", "deepseek": "DeepSeek API"}.get(s.provider, "Gemini API"),
+              "chat_provider": PROVIDERS[s.provider_of(s.chat_models[0])],
               "chat_model": s.provider_model(s.chat_models[0]),
+              # tried in order when the chat model keeps failing, e.g. "Gemini API (gemini-3.5-flash-lite)"
+              "chat_fallbacks": [f"{PROVIDERS[s.provider_of(m)]} ({s.provider_model(m)})" for m in s.chat_models[1:]],
               # whether exported videos can show the end credit (the Docker image can)
               "video_credit": await run_in_threadpool(media.drawtext_supported)}
     try:

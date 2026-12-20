@@ -94,11 +94,13 @@ def test_structured_answer_with_image_through_openrouter(monkeypatch):
     assert user["content"][1] == {"type": "text", "text": "Pick a mood."}
 
 
-def test_json_that_does_not_match_the_schema_is_not_parsed(monkeypatch):
-    _use_openrouter(monkeypatch, ['{"word": "calm"}'])
+def test_json_that_does_not_match_the_schema_moves_to_the_next_model(monkeypatch):
+    calls = _use_openrouter(monkeypatch, ['{"word": "calm"}', '{"word": "calm", "weight": 0.4}'],
+                            openrouter_fallback_models="gemini-3.5-flash")
     resp = llm.generate("Pick.", types.GenerateContentConfig(response_mime_type="application/json",
                                                              response_schema=Pick))
-    assert resp.parsed is None and resp.text == '{"word": "calm"}'
+    assert resp.parsed == Pick(word="calm", weight=0.4)
+    assert [c["model"] for c in calls.calls] == ["google/gemini-3.5-flash-lite", "google/gemini-3.5-flash"]
 
 
 def test_schemas_sent_in_strict_mode_close_every_object():
@@ -168,7 +170,7 @@ def test_agent_uses_an_openai_compatible_model_for_openrouter(monkeypatch):
     assert isinstance(model, agent.ChatOpenAI)
     assert model.model_name == "google/gemini-3.5-flash-lite"
     assert str(model.openai_api_base) == "https://openrouter.ai/api/v1"
-    assert model.request_timeout == llm.OPENROUTER_TIMEOUT_S
+    assert model.request_timeout == llm.CHAT_TIMEOUT_S
 
 
 def test_agent_reports_a_missing_openrouter_key(monkeypatch):
@@ -210,8 +212,10 @@ def test_agent_model_without_temperature_support(monkeypatch):
 
 
 def test_auto_provider_prefers_deepseek_then_openrouter_then_gemini():
-    both = Settings(_env_file=None, deepseek_api_key="d", openrouter_api_key="k")
-    assert both.provider == "deepseek" and both.chat_models == ["deepseek-flash"]
+    both = Settings(_env_file=None, deepseek_api_key="d", openrouter_api_key="k", gemini_api_key="g")
+    # DeepSeek's fallback is another vendor: the Gemini API, whose key the app needs anyway
+    assert both.provider == "deepseek" and both.chat_models == ["deepseek-flash", "gemini-3.5-flash-lite"]
+    assert [both.provider_of(m) for m in both.chat_models] == ["deepseek", "gemini"]
     assert both.provider_model("deepseek-flash") == "deepseek-flash"
     assert Settings(_env_file=None, llm_provider="openrouter", deepseek_api_key="d", openrouter_api_key="k"
                     ).provider == "openrouter"
@@ -219,7 +223,8 @@ def test_auto_provider_prefers_deepseek_then_openrouter_then_gemini():
     assert Settings(_env_file=None, openrouter_api_key="k").chat_models[0] == "anthropic/claude-sonnet-5.5"
     free = Settings(_env_file=None)
     assert free.provider == "gemini" and free.chat_models[0] == "gemini-3.5-flash-lite"
-    # .env copied from .env.example with only the Gemini key filled in: OPENROUTER_API_KEY= is empty
+    # .env copied from .env.example with only the Gemini key filled in: the other keys are empty
+    assert Settings(_env_file=None, gemini_api_key="g", deepseek_api_key="", openrouter_api_key="").provider == "gemini"
     assert Settings(_env_file=None, gemini_api_key="g", openrouter_api_key="").provider == "gemini"
     assert Settings(_env_file=None, llm_provider="gemini", openrouter_api_key="k").provider == "gemini"
 
@@ -257,7 +262,7 @@ def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch
 def _use_deepseek(monkeypatch, replies) -> FakeCompletions:
     completions = FakeCompletions(replies)
     monkeypatch.setattr(llm, "get_settings", lambda: Settings(_env_file=None, llm_provider="deepseek",
-                                                              deepseek_api_key="d-key"))
+                                                              deepseek_api_key="d-key", gemini_api_key="g-key"))
     monkeypatch.setattr(llm, "deepseek_client", lambda: SimpleNamespace(chat=SimpleNamespace(completions=completions)))
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
     return completions
@@ -306,3 +311,33 @@ def test_deepseek_json_mode_without_a_schema_still_names_json(monkeypatch):
     sent = calls.calls[0]
     assert sent["response_format"] == {"type": "json_object"}
     assert sent["messages"][0] == {"role": "system", "content": "Reply with one JSON object only."}
+
+
+def test_deepseek_falls_back_to_the_gemini_api(monkeypatch):
+    """A DeepSeek outage (5xx after the retries) moves the same request to Gemini Flash-Lite on the Gemini API."""
+    calls = _use_deepseek(monkeypatch, [_error(openai.InternalServerError, 503)] * 3)
+    gemini_calls = []
+
+    def generate_content(model, contents, config):
+        gemini_calls.append(model)
+        return SimpleNamespace(text="calm", parsed=None, model_version=model)
+    monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)))
+    resp = llm.generate("Pick a mood.")
+    assert [c["model"] for c in calls.calls] == ["deepseek-flash"] * 3
+    assert gemini_calls == ["gemini-3.5-flash-lite"] and resp.model_version == "gemini-3.5-flash-lite"
+
+
+def test_agent_fallback_from_deepseek_uses_the_gemini_api(monkeypatch):
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    monkeypatch.setattr(agent, "get_settings", lambda: Settings(_env_file=None, llm_provider="deepseek",
+                                                                deepseek_api_key="d-key", gemini_api_key="g-key"))
+    assert isinstance(agent._chat_model("gemini-3.5-flash-lite"), ChatGoogleGenerativeAI)
+
+
+def test_gemini_fallback_of_deepseek_needs_the_gemini_key():
+    """Health and routing never offer a fallback that cannot run; the primary model is never rerouted."""
+    no_key = Settings(_env_file=None, deepseek_api_key="d", gemini_api_key="")
+    assert no_key.chat_models == ["deepseek-flash"]
+    odd = Settings(_env_file=None, deepseek_api_key="d", gemini_api_key="g", deepseek_model="gemini-x")
+    assert odd.provider_of("gemini-x") == "deepseek"
+

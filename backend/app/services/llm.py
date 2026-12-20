@@ -1,13 +1,10 @@
-"""Gemini model access with retry and model fallback.
+"""Hosted LLM access with retry and model fallback.
 
-Gemini models regularly return HTTP 503 ("high demand"). Each call tries the
-configured models in order; a model is retried twice with growing back-off
-before moving to the next one.
-
-Chat requests go to the native Gemini API, the native DeepSeek API or OpenRouter (both
-OpenAI-compatible), as LLM_PROVIDER selects. Callers get the same response attributes
-(text, parsed, model_version) from all three. Embeddings always use
-the native Gemini API, so the RAG index does not depend on the chat provider.
+Chat requests go to the native DeepSeek API, the native Gemini API or OpenRouter (DeepSeek and OpenRouter are
+OpenAI-compatible), as LLM_PROVIDER selects. Each call tries the configured models in order (with DeepSeek, its
+Gemini fallback goes to the Gemini API); a model is retried twice with growing back-off on 429/5xx before moving
+to the next one. Callers get the same response attributes (text, parsed, model_version) from all of them.
+Embeddings always use the native Gemini API, so the RAG index does not depend on the chat provider.
 """
 
 from __future__ import annotations
@@ -34,7 +31,7 @@ from app.config import get_settings
 log = logging.getLogger(__name__)
 RETRIES_PER_MODEL = 2
 BACKOFF_SECONDS = (2, 5)
-OPENROUTER_TIMEOUT_S = 120
+CHAT_TIMEOUT_S = 120
 # Output cap per request (OpenRouter and DeepSeek). OpenRouter checks each in-flight request against the remaining credit using an
 # estimate based on max_tokens (a fixed estimate without it), so with a low balance parallel requests were
 # refused (HTTP 402) although each costs a few cents. Replies here are short (JSON image reading, a cited
@@ -57,7 +54,7 @@ class EmptyReply(RuntimeError):
 
 @dataclass
 class ChatResponse:
-    """The attributes callers read from a Gemini response, for answers that came through OpenRouter."""
+    """The attributes callers read from a Gemini response, for answers from the OpenAI-compatible APIs."""
 
     text: str | None
     parsed: Any
@@ -93,7 +90,7 @@ def openrouter_client() -> openai.OpenAI:
         raise LLMUnavailable("OPENROUTER_API_KEY is not set")
     # Retries are handled by _with_fallback, so the SDK's own retries are turned off.
     return openai.OpenAI(api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
-                         max_retries=0, timeout=OPENROUTER_TIMEOUT_S)
+                         max_retries=0, timeout=CHAT_TIMEOUT_S)
 
 
 @shared
@@ -102,7 +99,7 @@ def deepseek_client() -> openai.OpenAI:
     if not s.deepseek_api_key:
         raise LLMUnavailable("DEEPSEEK_API_KEY is not set")
     return openai.OpenAI(api_key=s.deepseek_api_key, base_url=s.deepseek_base_url,
-                         max_retries=0, timeout=OPENROUTER_TIMEOUT_S)
+                         max_retries=0, timeout=CHAT_TIMEOUT_S)
 
 
 # DeepSeek's thinking mode is on by default; with tool calls it needs the reasoning sent back every turn.
@@ -171,7 +168,7 @@ def _openai_messages(contents, config: types.GenerateContentConfig | None) -> li
     system = config.system_instruction if config else None
     if system is not None:
         if not isinstance(system, str):
-            raise TypeError("only a string system_instruction is supported for OpenRouter")
+            raise TypeError("only a string system_instruction is supported for chat messages")
         messages.append({"role": "system", "content": system})
     content: list[dict] = []
     for part in contents if isinstance(contents, list) else [contents]:
@@ -184,7 +181,7 @@ def _openai_messages(contents, config: types.GenerateContentConfig | None) -> li
         elif isinstance(part, types.Part) and part.text is not None:
             content.append({"type": "text", "text": part.text})
         else:
-            raise TypeError(f"unsupported content part for OpenRouter: {type(part).__name__}")
+            raise TypeError(f"unsupported content part for chat messages: {type(part).__name__}")
     messages.append({"role": "user", "content": content})
     return messages
 
@@ -278,22 +275,25 @@ def _finish(model: str, schema, resp) -> ChatResponse:
     if isinstance(schema, type) and issubclass(schema, BaseModel):
         try:
             parsed = schema.model_validate_json(_json_text(text))
-        except ValidationError as e:
+        except ValidationError as e:  # not usable: let the next model (e.g. DeepSeek's Gemini fallback) answer
             log.warning("model %s returned JSON that does not match %s: %s", model, schema.__name__, str(e)[:200])
+            raise EmptyReply(f"the reply does not match {schema.__name__}", code=400) from e
     return ChatResponse(text=text, parsed=parsed, model_version=resp.model)
 
 
 def generate(contents, config: types.GenerateContentConfig | None = None):
     """generate_content with retry + fallback. The served model is in response.model_version."""
     settings = get_settings()
-    if settings.provider == "openrouter":
-        return _with_fallback(lambda m: _openrouter_generate(m, contents, config), settings.chat_models)
-    if settings.provider == "deepseek":
-        return _with_fallback(lambda m: _deepseek_generate(m, contents, config), settings.chat_models)
-    return _with_fallback(
-        lambda m: client().models.generate_content(model=m, contents=contents, config=config),
-        settings.chat_models,
-    )
+
+    def call(model: str):
+        provider = settings.provider_of(model)
+        if provider == "openrouter":
+            return _openrouter_generate(model, contents, config)
+        if provider == "deepseek":
+            return _deepseek_generate(model, contents, config)
+        return client().models.generate_content(model=model, contents=contents, config=config)
+
+    return _with_fallback(call, settings.chat_models)
 
 
 def embed(texts: list[str], task_type: str = "RETRIEVAL_DOCUMENT") -> list[list[float]]:

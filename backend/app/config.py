@@ -38,7 +38,9 @@ class Settings(BaseSettings):
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_model: str = "deepseek-flash"
-    deepseek_fallback_models: str = ""
+    # DeepSeek's other models cannot stand in for it (no image input), so its fallback is another vendor: names
+    # starting with "gemini-" are served by the native Gemini API, whose key the app needs anyway.
+    deepseek_fallback_models: str = "gemini-3.5-flash-lite"
 
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "visual_to_soundtrack"
@@ -72,7 +74,16 @@ class Settings(BaseSettings):
             first, rest = self.deepseek_model, self.deepseek_fallback_models
         else:
             first, rest = self.gemini_model, self.gemini_fallback_models
-        return [first, *(m.strip() for m in rest.split(",") if m.strip())]
+        fallbacks = [m.strip() for m in rest.split(",") if m.strip()]
+        if self.provider == "deepseek" and not self.gemini_api_key:  # a Gemini fallback needs its key
+            fallbacks = [m for m in fallbacks if not m.startswith("gemini-")]
+        return [first, *fallbacks]
+
+    def provider_of(self, model: str) -> Literal["gemini", "openrouter", "deepseek"]:
+        """The provider that serves one of chat_models: a Gemini fallback of DeepSeek goes to the Gemini API."""
+        if self.provider == "deepseek" and model.startswith("gemini-") and model != self.deepseek_model:
+            return "gemini"
+        return self.provider
 
     def provider_model(self, model: str) -> str:
         """The model id the chat provider expects: OpenRouter names Gemini models google/<name>."""

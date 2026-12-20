@@ -402,7 +402,7 @@ def test_agent_does_not_rerun_after_an_action_succeeded(monkeypatch, fake_db):
 
     monkeypatch.setattr(agent, "_chat_model", factory)
     out = agent.run("Recommend and save", {"_id": "p5", "use": "personal", "analysis": {}})
-    assert len(used) == 1 and "save_project" in out["reply"]
+    assert len(used) == 1 and "saving the project" in out["reply"] and "save_project" not in out["reply"]
     assert [t["tool"] for t in out["trace"]][0] == "recommend_music" and out["trace"][-1]["tool"] == "save_project"
     # the saved recommendation, then the reply and trace kept with it (only while it is still the saved one)
     assert len(fake_db.updates) == 2
@@ -635,3 +635,27 @@ def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch
     monkeypatch.setattr(agent, "_chat_model", factory)
     out = agent.run("What is CC0?", None)
     assert used == ["first", "second"] and out["reply"] == "A whole answer."
+
+
+def test_tag_conflicts_follow_one_fixed_rule():
+    """Replies flag a publisher-tag contradiction only where this rule finds one, whatever the chat model."""
+    from app.services.recommend import tag_conflict
+    assert tag_conflict(["Action", "Dark", "Epic", "Intense"], -0.16, -0.34) == \
+        "tagged Action, Epic, Intense but predicted calm (arousal -0.34)"
+    assert tag_conflict(["Bright", "Calming", "Relaxed"], -0.29, -0.34) == "tagged Bright but predicted negative (valence -0.29)"
+    assert tag_conflict(["Driving", "Action", "Intense", "Uplifting", "Bright"], 0.46, 0.40) == ""  # an energetic match
+    assert tag_conflict(["Calming", "Bright"], -0.08, -0.14) == ""  # near neutral: within the margin
+    assert tag_conflict([], -0.9, 0.9) == ""  # no tags (a description instead): nothing to contradict
+
+
+def test_recommend_tool_and_saved_context_carry_the_tag_conflict(fake_db):
+    trace, state = [], {}
+    recs = _tools(None, trace, state)["recommend_music"].invoke(
+        {"target_valence": -0.16, "target_arousal": -0.34, "use": "personal"})["recommendations"]
+    colossus = next(r for r in recs if r["track_id"] == "mac_colossus")
+    assert colossus["tag_conflict"].startswith("tagged Action")
+    ctx = agent.project_context({"_id": "p12", "use": "personal", "analysis": {"target": {"valence": -0.16, "arousal": -0.34}},
+                                 "recommendation": {"recommendations": state["recommendations"]}})
+    assert "tag conflict: tagged Action, Epic, Intense but predicted calm" in ctx
+    assert "licenses of the saved picks: CC-BY-4.0: " in ctx  # follow-ups copy licences from here
+

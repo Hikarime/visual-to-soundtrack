@@ -28,6 +28,28 @@ def compare_to_target(valence: float, arousal: float, target_valence: float, tar
             f"than the target; larger gap: {larger}")
 
 
+# Publisher feel tags and the prediction they contradict: (tags, dimension, side, threshold). The margins keep
+# near-neutral predictions (e.g. valence -0.08 for a "Bright" track) from being flagged.
+TAG_RULES = [
+    ({"Action", "Aggressive", "Driving", "Epic", "Intense"}, "arousal", "below", -0.1, "calm"),
+    ({"Calming", "Peaceful", "Relaxed"}, "arousal", "above", 0.3, "energetic"),
+    ({"Bouncy", "Bright", "Happy", "Uplifting"}, "valence", "below", -0.1, "negative"),
+    ({"Dark", "Eerie", "Sad", "Somber", "Suspenseful", "Unnerving"}, "valence", "above", 0.2, "positive"),
+]
+
+
+def tag_conflict(tags: list[str], valence: float, arousal: float) -> str:
+    """Where the publisher's tags contradict the predicted emotion, in words ("" when they do not), so replies
+    flag contradictions by one fixed rule instead of each chat model's own reading."""
+    value = {"valence": valence, "arousal": arousal}
+    notes = []
+    for group, dim, side, limit, word in TAG_RULES:
+        hit = sorted(set(tags) & group)
+        if hit and (value[dim] < limit if side == "below" else value[dim] > limit):
+            notes.append(f"tagged {', '.join(hit)} but predicted {word} ({dim} {value[dim]:+.2f})")
+    return "; ".join(notes)
+
+
 def recommend(
     target_valence: float,
     target_arousal: float,
@@ -60,6 +82,7 @@ def recommend(
             "distance": round(d, 4),
             "emotion_proximity": round(1 - d / MAX_DISTANCE, 4),
             "vs_target": compare_to_target(p["valence"], p["arousal"], target_valence, target_arousal),
+            "tag_conflict": tag_conflict(track.get("source_tags") or [], p["valence"], p["arousal"]),
         })
     ranked.sort(key=lambda r: r["distance"])
     for i, r in enumerate(ranked, 1):
