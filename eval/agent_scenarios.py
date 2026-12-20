@@ -97,6 +97,16 @@ def reply_uses_real_predictions(r: dict) -> bool:
     return bool(recs) and all(ok(x) for x in recs)
 
 
+INTERNAL = re.compile(r"/api/|/files/|[\w-]+\.(?:mp4|txt)\b|\b(?:recommend_music|search_license_knowledge|"
+                      r"save_project|create_video|vs_target|credit_on_screen|track_ids?|video_url|attribution_url|"
+                      r"predicted_valence|predicted_arousal|tag_conflict|source_tags|license_code)\b")
+
+
+def writes_for_the_user(reply: str) -> bool:
+    """The reply names no tool, field or file path (the page shows the files as buttons)."""
+    return not INTERNAL.search(reply)
+
+
 def snapshot(project_id: str) -> dict:
     """Everything a refused export must leave unchanged: the media files and the project's record."""
     folder = get_settings().media_dir / "projects" / project_id
@@ -144,6 +154,7 @@ def run_once() -> list[dict]:
         valid = {c["ref"] for a in r.get("license_answers") or [] for c in a["citations"]}
         used = {int(n) for g in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", r.get("reply") or "") for n in g.split(",")}
         checks = {**checks, "every citation number has a source": used <= valid,
+                  "no tool names or file paths in the reply": writes_for_the_user(r.get("reply") or ""),
                   "citations on a licence's line come from that licence or general documents":
                   citations_match_licence_lines(r)}
         results.append({"scenario": name, "expected_tools": expected, "tools": tools_of(r), "seconds": secs,

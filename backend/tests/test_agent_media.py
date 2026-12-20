@@ -659,4 +659,16 @@ def test_recommend_tool_and_saved_context_carry_the_tag_conflict(fake_db):
                                  "recommendation": {"recommendations": state["recommendations"]}})
     assert "tag conflict: tagged Action, Epic, Intense but predicted calm" in ctx
     assert "licenses of the saved picks: CC-BY-4.0: " in ctx  # follow-ups copy licences from here
+    assert "extremes among the saved picks: calmest (lowest arousal): " in ctx
 
+
+
+def test_saved_context_names_the_extreme_picks():
+    """Follow-ups such as "which suits a slower edit?" copy the calmest pick instead of comparing numbers."""
+    picks = [{"title": "Breeze", "predicted_valence": -0.31, "predicted_arousal": -0.38},
+             {"title": "Home Was You", "predicted_valence": -0.33, "predicted_arousal": -0.44},
+             {"title": "Colossus", "predicted_valence": -0.16, "predicted_arousal": -0.34}]
+    assert agent.extremes(picks) == ("calmest (lowest arousal): Home Was You (arousal -0.44); "
+                                     "most energetic (highest arousal): Colossus (arousal -0.34); "
+                                     "saddest (lowest valence): Home Was You (valence -0.33); "
+                                     "happiest (highest valence): Colossus (valence -0.16)")

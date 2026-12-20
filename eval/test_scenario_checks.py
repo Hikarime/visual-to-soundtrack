@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_scenarios import citations_match_licence_lines, reply_uses_real_predictions  # noqa: E402
+from agent_scenarios import citations_match_licence_lines, reply_uses_real_predictions, writes_for_the_user  # noqa: E402,E501
 
 REC = {"recommendations": {"recommendations": [
     {"title": "Colossus", "predicted_valence": -0.16, "predicted_arousal": -0.34},
@@ -26,3 +26,14 @@ def test_citations_on_a_licence_line_belong_to_that_licence_or_general_documents
     assert citations_match_licence_lines({"license_answers": answers, "reply": "CC BY 4.0 needs credit [1, 3]."})
     assert not citations_match_licence_lines({"license_answers": answers, "reply": "CC BY 4.0 needs credit [2]."})
     assert citations_match_licence_lines({"license_answers": answers, "reply": "BY-NC forbids ads [2]."})
+
+
+def test_reply_names_no_tool_field_or_file_path():
+    assert writes_for_the_user("Your 20-second video is ready; download it and the credits file below.")
+    assert not writes_for_the_user("Video: `/api/projects/abc/files/video.mp4`")
+    assert not writes_for_the_user("I called create_video for you.")
+    assert not writes_for_the_user("credit_on_screen is true")
+    for leak in ("video_url", "attribution_url", "track_ids", "predicted_arousal", "tag_conflict",
+                 "files/video.mp4", "https://example.org/video.mp4", "see attribution.txt"):
+        assert not writes_for_the_user(f"Here: {leak}"), leak
+    assert writes_for_the_user("The track ID and the predicted arousal are shown; create a video when ready.")
