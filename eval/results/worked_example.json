@@ -1,0 +1,582 @@
+{
+  "image": "melancholy.jpg",
+  "use": "noncommercial",
+  "chat": "DeepSeek API (deepseek-flash)",
+  "analysis": {
+    "seconds": 1.6,
+    "scene": "A brooding young man sits in the lower right foreground of a rocky shoreline, with a small boat, a pier, and a distant house beneath a sweeping, cloud-streaked sky.",
+    "moods": [
+      {
+        "word": "melancholic",
+        "weight": 0.9
+      },
+      {
+        "word": "somber",
+        "weight": 0.75
+      },
+      {
+        "word": "lonely",
+        "weight": 0.65
+      }
+    ],
+    "target": {
+      "valence": -0.58,
+      "arousal": -0.396
+    },
+    "source": "image"
+  },
+  "mood_anchors": {
+    "melancholic": {
+      "valence": -0.55,
+      "arousal": -0.4
+    },
+    "somber": {
+      "valence": -0.6,
+      "arousal": -0.3
+    },
+    "lonely": {
+      "valence": -0.6,
+      "arousal": -0.5
+    }
+  },
+  "eligible": 37,
+  "excluded": [],
+  "ranking": [
+    {
+      "track_id": "mac_scp_x6x_hopes",
+      "title": "SCP-x6x (Hopes)",
+      "license": "CC-BY-4.0",
+      "valence": -0.5362,
+      "arousal": -0.5037,
+      "distance": 0.1163
+    },
+    {
+      "track_id": "mac_lithium",
+      "title": "Lithium",
+      "license": "CC-BY-4.0",
+      "valence": -0.6502,
+      "arousal": -0.5265,
+      "distance": 0.1482
+    },
+    {
+      "track_id": "sb_penumbra",
+      "title": "Penumbra",
+      "license": "CC-BY-4.0",
+      "valence": -0.4874,
+      "arousal": -0.5278,
+      "distance": 0.1611
+    },
+    {
+      "track_id": "sb_the_long_dark",
+      "title": "The Long Dark",
+      "license": "CC-BY-4.0",
+      "valence": -0.4513,
+      "arousal": -0.5509,
+      "distance": 0.2014
+    },
+    {
+      "track_id": "sb_in_this_moment",
+      "title": "In This Moment",
+      "license": "CC-BY-4.0",
+      "valence": -0.5135,
+      "arousal": -0.5884,
+      "distance": 0.2036
+    },
+    {
+      "track_id": "sb_uprising",
+      "title": "Uprising",
+      "license": "CC-BY-4.0",
+      "valence": -0.3833,
+      "arousal": -0.3434,
+      "distance": 0.2036
+    },
+    {
+      "track_id": "mac_smoother_move",
+      "title": "Smoother Move",
+      "license": "CC-BY-4.0",
+      "valence": -0.4041,
+      "arousal": -0.5076,
+      "distance": 0.2083
+    },
+    {
+      "track_id": "cc_marsh_wrens_instrumental",
+      "title": "Marsh Wrens (Instrumental)",
+      "license": "CC-BY-NC-4.0",
+      "valence": -0.4867,
+      "arousal": -0.5852,
+      "distance": 0.211
+    },
+    {
+      "track_id": "mac_morning",
+      "title": "Morning",
+      "license": "CC-BY-4.0",
+      "valence": -0.3451,
+      "arousal": -0.3571,
+      "distance": 0.2381
+    },
+    {
+      "track_id": "sb_home_was_you",
+      "title": "Home Was You",
+      "license": "CC-BY-4.0",
+      "valence": -0.3292,
+      "arousal": -0.4367,
+      "distance": 0.2541
+    },
+    {
+      "track_id": "cc_the_lake_instrumental",
+      "title": "The Lake (Instrumental)",
+      "license": "CC-BY-NC-4.0",
+      "valence": -0.3492,
+      "arousal": -0.5149,
+      "distance": 0.2596
+    },
+    {
+      "track_id": "mac_clear_air",
+      "title": "Clear Air",
+      "license": "CC-BY-4.0",
+      "valence": -0.3251,
+      "arousal": -0.3316,
+      "distance": 0.2629
+    },
+    {
+      "track_id": "cc_breeze_on_the_meadow_instrumental",
+      "title": "Breeze On The Meadow (Instrumental)",
+      "license": "CC-BY-NC-4.0",
+      "valence": -0.3143,
+      "arousal": -0.3777,
+      "distance": 0.2663
+    },
+    {
+      "track_id": "mac_easy_lemon",
+      "title": "Easy Lemon",
+      "license": "CC-BY-4.0",
+      "valence": -0.2908,
+      "arousal": -0.3424,
+      "distance": 0.2941
+    },
+    {
+      "track_id": "mac_bathed_in_the_light",
+      "title": "Bathed in the Light",
+      "license": "CC-BY-4.0",
+      "valence": -0.3154,
+      "arousal": -0.2481,
+      "distance": 0.3031
+    },
+    {
+      "track_id": "mac_the_house_of_leaves",
+      "title": "The House of Leaves",
+      "license": "CC-BY-4.0",
+      "valence": -0.2654,
+      "arousal": -0.3506,
+      "distance": 0.3179
+    },
+    {
+      "track_id": "mac_almost_bliss",
+      "title": "Almost Bliss",
+      "license": "CC-BY-4.0",
+      "valence": -0.2806,
+      "arousal": -0.2234,
+      "distance": 0.3456
+    },
+    {
+      "track_id": "mac_colossus",
+      "title": "Colossus",
+      "license": "CC-BY-4.0",
+      "valence": -0.1584,
+      "arousal": -0.3393,
+      "distance": 0.4254
+    },
+    {
+      "track_id": "mac_montauk_point",
+      "title": "Montauk Point",
+      "license": "CC-BY-4.0",
+      "valence": -0.1279,
+      "arousal": -0.1036,
+      "distance": 0.5384
+    },
+    {
+      "track_id": "mac_winter_chimes",
+      "title": "Winter Chimes",
+      "license": "CC-BY-4.0",
+      "valence": -0.0783,
+      "arousal": -0.1414,
+      "distance": 0.5626
+    },
+    {
+      "track_id": "mac_carefree",
+      "title": "Carefree",
+      "license": "CC-BY-4.0",
+      "valence": -0.096,
+      "arousal": -0.0573,
+      "distance": 0.5907
+    },
+    {
+      "track_id": "sb_origami",
+      "title": "Origami",
+      "license": "CC-BY-4.0",
+      "valence": -0.0469,
+      "arousal": -0.0634,
+      "distance": 0.6283
+    },
+    {
+      "track_id": "mac_inspired",
+      "title": "Inspired",
+      "license": "CC-BY-4.0",
+      "valence": -0.0373,
+      "arousal": 0.0374,
+      "distance": 0.6945
+    },
+    {
+      "track_id": "mac_impact_allegretto",
+      "title": "Impact Allegretto",
+      "license": "CC-BY-4.0",
+      "valence": 0.0401,
+      "arousal": 0.1008,
+      "distance": 0.7946
+    },
+    {
+      "track_id": "mac_fireflies_and_stardust",
+      "title": "Fireflies and Stardust",
+      "license": "CC-BY-4.0",
+      "valence": 0.0713,
+      "arousal": 0.1373,
+      "distance": 0.8418
+    },
+    {
+      "track_id": "mac_sunshine",
+      "title": "Sunshine",
+      "license": "CC-BY-4.0",
+      "valence": 0.0737,
+      "arousal": 0.1602,
+      "distance": 0.8583
+    },
+    {
+      "track_id": "mac_nonstop",
+      "title": "Nonstop",
+      "license": "CC-BY-4.0",
+      "valence": 0.0907,
+      "arousal": 0.1582,
+      "distance": 0.87
+    },
+    {
+      "track_id": "mac_disco_con_tutti",
+      "title": "Disco con Tutti",
+      "license": "CC-BY-4.0",
+      "valence": 0.1192,
+      "arousal": 0.1786,
+      "distance": 0.905
+    },
+    {
+      "track_id": "mac_future_gladiator",
+      "title": "Future Gladiator",
+      "license": "CC-BY-4.0",
+      "valence": 0.18,
+      "arousal": 0.1327,
+      "distance": 0.9258
+    },
+    {
+      "track_id": "mac_super_power_cool_dude",
+      "title": "Super Power Cool Dude",
+      "license": "CC-BY-4.0",
+      "valence": 0.2003,
+      "arousal": 0.1966,
+      "distance": 0.9798
+    },
+    {
+      "track_id": "mac_happy_bee",
+      "title": "Happy Bee",
+      "license": "CC-BY-4.0",
+      "valence": 0.2669,
+      "arousal": 0.3073,
+      "distance": 1.1008
+    },
+    {
+      "track_id": "mac_funky_chunk",
+      "title": "Funky Chunk",
+      "license": "CC-BY-4.0",
+      "valence": 0.3566,
+      "arousal": 0.2904,
+      "distance": 1.1612
+    },
+    {
+      "track_id": "mac_upbeat_forever",
+      "title": "Upbeat Forever",
+      "license": "CC-BY-4.0",
+      "valence": 0.3206,
+      "arousal": 0.3518,
+      "distance": 1.1706
+    },
+    {
+      "track_id": "mac_beachfront_celebration",
+      "title": "Beachfront Celebration",
+      "license": "CC-BY-4.0",
+      "valence": 0.3753,
+      "arousal": 0.3356,
+      "distance": 1.2033
+    },
+    {
+      "track_id": "mac_motivator",
+      "title": "Motivator",
+      "license": "CC-BY-4.0",
+      "valence": 0.3899,
+      "arousal": 0.35,
+      "distance": 1.2236
+    },
+    {
+      "track_id": "mac_shiny_tech",
+      "title": "Shiny Tech",
+      "license": "CC-BY-4.0",
+      "valence": 0.4617,
+      "arousal": 0.396,
+      "distance": 1.3086
+    },
+    {
+      "track_id": "mac_who_likes_to_party",
+      "title": "Who Likes to Party",
+      "license": "CC-BY-4.0",
+      "valence": 0.4137,
+      "arousal": 0.5022,
+      "distance": 1.3395
+    }
+  ],
+  "agent": {
+    "seconds": 12.4,
+    "model": "deepseek-flash",
+    "trace": [
+      {
+        "tool": "recommend_music",
+        "args": {
+          "target_valence": -0.58,
+          "target_arousal": -0.396,
+          "use": "noncommercial"
+        },
+        "ok": true,
+        "ms": 2580
+      },
+      {
+        "tool": "search_license_knowledge",
+        "args": {
+          "question": "What are the conditions for using a CC-BY-4.0 licensed music track as background music in a noncommercial video? What attribution is required?",
+          "license_code": "CC-BY-4.0"
+        },
+        "ok": true,
+        "ms": 5374
+      },
+      {
+        "tool": "save_project",
+        "args": {
+          "summary": "Recommended five CC-BY-4.0 tracks for the melancholic shoreline painting (target valence -0.58, arousal -0.396), noncommercial use. Top pick: SCP-x6x (Hopes) by Kevin MacLeod (rank 1, closest overall). All picks require attribution.",
+          "track_ids": [
+            "mac_scp_x6x_hopes",
+            "mac_lithium",
+            "sb_penumbra",
+            "sb_the_long_dark",
+            "sb_in_this_moment"
+          ]
+        },
+        "ok": true,
+        "ms": 2
+      }
+    ],
+    "picks": [
+      {
+        "track_id": "mac_scp_x6x_hopes",
+        "title": "SCP-x6x (Hopes)",
+        "artist": "Kevin MacLeod",
+        "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000012",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+        "attribution": "\"SCP-x6x (Hopes)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+        "source_tags": [
+          "Dark",
+          "Mysterious",
+          "Somber"
+        ],
+        "instruments": "Piano, Cello",
+        "duration_s": 209.5,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "mac_scp_x6x_hopes.mp3",
+        "audio_sha256": "97b5969e9379853e1cc14028fbb908d8607f71ebea87f371ad0499ef94a0a414",
+        "predicted_valence": -0.5362,
+        "predicted_arousal": -0.5037,
+        "distance": 0.1163,
+        "emotion_proximity": 0.9589,
+        "vs_target": "valence 0.04 higher (happier), arousal 0.11 lower (calmer) than the target; larger gap: arousal",
+        "tag_conflict": "",
+        "rank": 1
+      },
+      {
+        "track_id": "mac_lithium",
+        "title": "Lithium",
+        "artist": "Kevin MacLeod",
+        "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200085",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://incompetech.com/music/royalty-free/faq.html",
+        "attribution": "\"Lithium\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+        "source_tags": [
+          "Somber"
+        ],
+        "instruments": "Piano, Pipe Organ, Violins",
+        "duration_s": 156.1,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "mac_lithium.mp3",
+        "audio_sha256": "be89ef822d6da3ac050157025e47daceb3139e43bdc05338d256a8f4714606ab",
+        "predicted_valence": -0.6502,
+        "predicted_arousal": -0.5265,
+        "distance": 0.1482,
+        "emotion_proximity": 0.9476,
+        "vs_target": "valence 0.07 lower (sadder), arousal 0.13 lower (calmer) than the target; larger gap: arousal",
+        "tag_conflict": "",
+        "rank": 2
+      },
+      {
+        "track_id": "sb_penumbra",
+        "title": "Penumbra",
+        "artist": "Scott Buckley",
+        "source_page": "https://www.scottbuckley.com.au/library/penumbra/",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://www.scottbuckley.com.au/library/penumbra/",
+        "attribution": "'Penumbra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+        "source_tags": [],
+        "description": "An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.",
+        "duration_s": 449.8,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "sb_penumbra.mp3",
+        "audio_sha256": "bc225a79d41107bce3cb31a177adccf0a7c95933b8263473ca0b7ad00d90bec3",
+        "predicted_valence": -0.4874,
+        "predicted_arousal": -0.5278,
+        "distance": 0.1611,
+        "emotion_proximity": 0.9431,
+        "vs_target": "valence 0.09 higher (happier), arousal 0.13 lower (calmer) than the target; larger gap: arousal",
+        "tag_conflict": "",
+        "rank": 3
+      },
+      {
+        "track_id": "sb_the_long_dark",
+        "title": "The Long Dark",
+        "artist": "Scott Buckley",
+        "source_page": "https://www.scottbuckley.com.au/library/the-long-dark/",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://www.scottbuckley.com.au/library/the-long-dark/",
+        "attribution": "'The Long Dark' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+        "source_tags": [],
+        "description": "A melancholic ambient piano track with strings and atmospheric synth – my response to living through the long, cold darkness of winter in northern Sweden.",
+        "duration_s": 439.8,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "sb_the_long_dark.mp3",
+        "audio_sha256": "fa5bfe904dd4902b9eb66d8df518a91adde41fb6d1687aefb5af1a2de7da28da",
+        "predicted_valence": -0.4513,
+        "predicted_arousal": -0.5509,
+        "distance": 0.2014,
+        "emotion_proximity": 0.9288,
+        "vs_target": "valence 0.13 higher (happier), arousal 0.15 lower (calmer) than the target; larger gap: arousal",
+        "tag_conflict": "",
+        "rank": 4
+      },
+      {
+        "track_id": "sb_in_this_moment",
+        "title": "In This Moment",
+        "artist": "Scott Buckley",
+        "source_page": "https://www.scottbuckley.com.au/library/in-this-moment/",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://www.scottbuckley.com.au/library/in-this-moment/",
+        "attribution": "'In This Moment' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+        "source_tags": [],
+        "description": "A bittersweet meditation for intimate solo piano.",
+        "duration_s": 199.5,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "sb_in_this_moment.mp3",
+        "audio_sha256": "83cbc46b22660533d814a6dba29d50bc02e0ccb102561017e6533fb2db917b9a",
+        "predicted_valence": -0.5135,
+        "predicted_arousal": -0.5884,
+        "distance": 0.2036,
+        "emotion_proximity": 0.928,
+        "vs_target": "valence 0.07 higher (happier), arousal 0.19 lower (calmer) than the target; larger gap: arousal",
+        "tag_conflict": "",
+        "rank": 5
+      }
+    ],
+    "reply": "Here are five tracks matched to your painting's twilight melancholy (target valence -0.58, arousal -0.396). Nothing was excluded for licensing reasons.\n\n1. **SCP-x6x (Hopes)** — Kevin MacLeod — the closest match overall. Predicted valence -0.54, arousal -0.50: valence 0.04 higher (happier), arousal 0.11 lower (calmer) than the target. Described as \"Dark, Mysterious, Somber.\"\n2. **Lithium** — Kevin MacLeod — predicted valence -0.65, arousal -0.53: valence 0.07 lower (sadder), arousal 0.13 lower (calmer). Described as \"Somber.\"\n3. **Penumbra** — Scott Buckley — predicted valence -0.49, arousal -0.53: valence 0.09 higher, arousal 0.13 lower. Described as \"an emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds… steeped in longing and atmosphere.\"\n4. **The Long Dark** — Scott Buckley — predicted valence -0.45, arousal -0.55: valence 0.13 higher, arousal 0.15 lower. Described as \"a melancholic ambient piano track with strings and atmospheric synth.\"\n5. **In This Moment** — Scott Buckley — predicted valence -0.51, arousal -0.59: valence 0.07 higher, arousal 0.19 lower. Described as \"a bittersweet meditation for intimate solo piano.\"\n\nAll five are under CC BY 4.0. You must give appropriate credit, link the license, and indicate if changes were made, without implying the artist endorses your use [1]. Using music as background in a video counts as an adaptation, so the change-indication requirement applies [2]; attributing in both the video and its description — title, author, source, license — is recommended [3]. You may not add legal or technological restrictions on what the license permits [1]. In this app, CC BY 4.0 tracks can be exported for any use with attribution required [APP RULES].\n\nThis is guidance, not legal advice. Tell me which track you'd like and I'll render the video.",
+    "citations": [
+      {
+        "ref": 1,
+        "title": "CC BY 4.0 — Deed",
+        "section": "Under the following terms:",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC-BY-4.0"
+      },
+      {
+        "ref": 2,
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording",
+        "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+        "license": null
+      },
+      {
+        "ref": 3,
+        "title": "Recommended Practices for Attribution",
+        "section": "Examples of attribution > Attributing music > When you incorporate music in an audio or video recording > This is a great attribution of background music in a podcast or a video",
+        "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+        "license": null
+      }
+    ]
+  },
+  "saved": {
+    "summary": "Recommended five CC-BY-4.0 tracks for the melancholic shoreline painting (target valence -0.58, arousal -0.396), noncommercial use. Top pick: SCP-x6x (Hopes) by Kevin MacLeod (rank 1, closest overall). All picks require attribution.",
+    "track_ids": [
+      "mac_scp_x6x_hopes",
+      "mac_lithium",
+      "sb_penumbra",
+      "sb_the_long_dark",
+      "sb_in_this_moment"
+    ],
+    "highlighted": [
+      "mac_scp_x6x_hopes",
+      "mac_lithium",
+      "sb_penumbra",
+      "sb_the_long_dark",
+      "sb_in_this_moment"
+    ],
+    "license_evidence": {
+      "CC-BY-4.0": "cited"
+    }
+  },
+  "export": {
+    "seconds": 4.6,
+    "trace": [
+      "create_video"
+    ],
+    "video": {
+      "title": "SCP-x6x (Hopes)",
+      "duration_s": 10.0,
+      "license": "CC-BY-4.0",
+      "credit_on_screen": false
+    },
+    "attribution": "Visual-to-Soundtrack: music credits\r\n\r\n\"SCP-x6x (Hopes)\" Kevin MacLeod (incompetech.com)\r\nLicensed under Creative Commons: By Attribution 4.0 License\r\nhttp://creativecommons.org/licenses/by/4.0/\r\n\r\nTitle: SCP-x6x (Hopes)\r\nArtist: Kevin MacLeod\r\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000012\r\nLicense: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/)\r\nChanges: excerpt 30s-40s, synchronized with a still image, fade-in and fade-out added.\r\nThe video has no on-screen credit: publish this credit with it.\r\n\r\nImage: provided by the user.\r\nLicense checks in this app are an aid, not legal advice.\r\n"
+  }
+}
