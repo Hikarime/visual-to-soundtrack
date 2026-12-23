@@ -3,7 +3,7 @@
 Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `deepseek-flash` on the
 native DeepSeek API, thinking mode off, run on the current code), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in
 `PROJECT_PLAN.md` §5. The same review of the earlier default, `anthropic/claude-sonnet-5.5` through OpenRouter, is kept in
-`agent_scenarios_sonnet.json` (run on v1.2); its results are in the second column.
+`agent_scenarios_sonnet.json` (run on an earlier build, before the last fixes in the table of issues); its results are in the second column.
 
 ## Result
 
@@ -100,7 +100,7 @@ That run predates the latest prompt and tool changes in the table below; with th
 
 - In the previous reviewed run one follow-up stated a gap correctly and then reversed it in its wording ("its sadness
   sits a bit below your target"); no reply in this run does so.
-- In the screenshot sequence (`docs/figures/screenshots/`, a separate request on the v1.4 images) the export reply says
+- In the screenshot sequence (`docs/figures/screenshots/`, a separate request on the published images) the export reply says
   the licence requires the credit to appear on screen; CC BY 4.0 asks for credit in any reasonable manner, of which an
   on-screen credit is one. Stating the licence's own wording for credit placement in the prompt could reduce this.
 - DeepSeek fails over to another vendor: its other models cannot read images, so `gemini-3.5-flash-lite` on the Gemini API
