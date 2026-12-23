@@ -182,6 +182,7 @@ def plot(ok: list[dict], summary: dict, path: Path) -> None:
     axes[1].legend(loc="lower right", fontsize=8.5, frameon=True)
     fig.suptitle(f"Image reading vs human ratings on {len(ok)} OASIS images", fontsize=12)
     fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=160)
 
 

@@ -91,7 +91,7 @@ Image reading (`eval/image_emotion_eval.py`): on 108 photos from OASIS (Kurdi, L
 
 RAG evaluation (`eval/rag_eval.py`, 12 questions, 3 answer runs each): licence-aware retrieval and plain top-5 retrieval both reach a Recall@5 of 0.95 (mean per question; 15 of the 16 predefined evidence groups found; a group counts as found when any of its passages is retrieved, so it does not guarantee every point of the answer: the question on credit wording has full recall, yet the passage that says to note changes was not among the five), but on the eight questions that name a licence plain retrieval fills 3 of the 40 passages (7.5%) with another licence's near-identical text, while licence-aware retrieval returns none. Answers (`deepseek-flash`) score 1.92/2 for correctness with no unacceptable errors (33 of 36 full marks; the three others omit that changes must be noted when crediting), 151 of 154 citations support their sentence (the three others attach the true statement that CC0 needs no credit to the deed's passage on endorsement), and all out-of-scope runs say the documents do not cover the question. Claude Sonnet 5.5 scored the same 1.92/2 on the same questions, with 157 of 159 citations supported under the same standard (`eval/results/rag_sonnet/`).
 
-Full analysis: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Figures and result tables: `docs/`.
+Full analysis with all charts: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Result tables: `docs/`.
 
 ---
 
@@ -106,7 +106,7 @@ backend/     FastAPI app, agent, tests
 frontend/    React app
 scripts/     catalog audio download, attribution list, architecture diagram, release checks, screenshots
 eval/        evaluation scripts and their results
-docs/        figures, result tables and context from published studies
+docs/        result tables and context from published studies; the notebook and scripts write figures to docs/figures/
 ```
 
 The implementation plan is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
@@ -134,7 +134,7 @@ Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, includ
 
 On first start the backend loads the precomputed licence-document vectors into Qdrant (no embedding calls), so it is ready in about a minute. Projects, uploaded images and videos persist in Docker volumes; `docker compose down` keeps them, `docker compose down -v` deletes them. The upload box shows which provider and model images are sent to (`/api/health`).
 
-To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison). The run on the published images in a fresh folder, with the image digests, is in `eval/results/release_check.txt` (28/28 checks, and 5/5 after the containers were recreated). Screenshots of one request on these images: `docs/figures/screenshots/` (`scripts/capture_screenshots.py`).
+To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison). The run on the published images in a fresh folder, with the image digests, is in `eval/results/release_check.txt` (28/28 checks, and 5/5 after the containers were recreated). `scripts/capture_screenshots.py` captures screenshots of one request in the running app.
 
 To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend .` and `docker build -t hikarime/visual-to-soundtrack-frontend frontend`, and start them with `docker compose up -d --pull never` so that the local images are used.
 
