@@ -4,7 +4,7 @@
   "chat": "DeepSeek API (deepseek-flash)",
   "analysis": {
     "seconds": 1.8,
-    "scene": "A brooding young man rests his head on his hand in the foreground of a rocky shoreline, with a small boat, a pier, and dark hills beneath a streaked evening sky in the distance.",
+    "scene": "A brooding young man rests his head on his hand in the foreground of a rocky shoreline, with a small boat, a jetty, and a lone house across a quiet bay beneath a streaked sky.",
     "moods": [
       {
         "word": "melancholic",
@@ -16,12 +16,12 @@
       },
       {
         "word": "lonely",
-        "weight": 0.65
+        "weight": 0.6
       }
     ],
     "target": {
       "valence": -0.58,
-      "arousal": -0.396
+      "arousal": -0.393
     },
     "source": "image"
   },
@@ -48,7 +48,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.5362,
       "arousal": -0.5037,
-      "distance": 0.1163
+      "distance": 0.1191
     },
     {
       "track_id": "mac_lithium",
@@ -56,7 +56,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.6502,
       "arousal": -0.5265,
-      "distance": 0.1482
+      "distance": 0.1508
     },
     {
       "track_id": "sb_penumbra",
@@ -64,23 +64,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.4874,
       "arousal": -0.5278,
-      "distance": 0.1611
-    },
-    {
-      "track_id": "sb_the_long_dark",
-      "title": "The Long Dark",
-      "license": "CC-BY-4.0",
-      "valence": -0.4513,
-      "arousal": -0.5509,
-      "distance": 0.2014
-    },
-    {
-      "track_id": "sb_in_this_moment",
-      "title": "In This Moment",
-      "license": "CC-BY-4.0",
-      "valence": -0.5135,
-      "arousal": -0.5884,
-      "distance": 0.2036
+      "distance": 0.1635
     },
     {
       "track_id": "sb_uprising",
@@ -88,7 +72,23 @@
       "license": "CC-BY-4.0",
       "valence": -0.3833,
       "arousal": -0.3434,
-      "distance": 0.2036
+      "distance": 0.2029
+    },
+    {
+      "track_id": "sb_the_long_dark",
+      "title": "The Long Dark",
+      "license": "CC-BY-4.0",
+      "valence": -0.4513,
+      "arousal": -0.5509,
+      "distance": 0.2037
+    },
+    {
+      "track_id": "sb_in_this_moment",
+      "title": "In This Moment",
+      "license": "CC-BY-4.0",
+      "valence": -0.5135,
+      "arousal": -0.5884,
+      "distance": 0.2064
     },
     {
       "track_id": "mac_smoother_move",
@@ -96,7 +96,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.4041,
       "arousal": -0.5076,
-      "distance": 0.2083
+      "distance": 0.2099
     },
     {
       "track_id": "cc_marsh_wrens_instrumental",
@@ -104,7 +104,7 @@
       "license": "CC-BY-NC-4.0",
       "valence": -0.4867,
       "arousal": -0.5852,
-      "distance": 0.211
+      "distance": 0.2136
     },
     {
       "track_id": "mac_morning",
@@ -112,7 +112,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.3451,
       "arousal": -0.3571,
-      "distance": 0.2381
+      "distance": 0.2376
     },
     {
       "track_id": "sb_home_was_you",
@@ -120,7 +120,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.3292,
       "arousal": -0.4367,
-      "distance": 0.2541
+      "distance": 0.2546
     },
     {
       "track_id": "cc_the_lake_instrumental",
@@ -128,7 +128,7 @@
       "license": "CC-BY-NC-4.0",
       "valence": -0.3492,
       "arousal": -0.5149,
-      "distance": 0.2596
+      "distance": 0.261
     },
     {
       "track_id": "mac_clear_air",
@@ -136,7 +136,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.3251,
       "arousal": -0.3316,
-      "distance": 0.2629
+      "distance": 0.2622
     },
     {
       "track_id": "cc_breeze_on_the_meadow_instrumental",
@@ -144,7 +144,7 @@
       "license": "CC-BY-NC-4.0",
       "valence": -0.3143,
       "arousal": -0.3777,
-      "distance": 0.2663
+      "distance": 0.2661
     },
     {
       "track_id": "mac_easy_lemon",
@@ -152,7 +152,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.2908,
       "arousal": -0.3424,
-      "distance": 0.2941
+      "distance": 0.2936
     },
     {
       "track_id": "mac_bathed_in_the_light",
@@ -160,7 +160,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.3154,
       "arousal": -0.2481,
-      "distance": 0.3031
+      "distance": 0.3017
     },
     {
       "track_id": "mac_the_house_of_leaves",
@@ -168,7 +168,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.2654,
       "arousal": -0.3506,
-      "distance": 0.3179
+      "distance": 0.3174
     },
     {
       "track_id": "mac_almost_bliss",
@@ -176,7 +176,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.2806,
       "arousal": -0.2234,
-      "distance": 0.3456
+      "distance": 0.3441
     },
     {
       "track_id": "mac_colossus",
@@ -184,7 +184,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.1584,
       "arousal": -0.3393,
-      "distance": 0.4254
+      "distance": 0.425
     },
     {
       "track_id": "mac_montauk_point",
@@ -192,7 +192,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.1279,
       "arousal": -0.1036,
-      "distance": 0.5384
+      "distance": 0.5368
     },
     {
       "track_id": "mac_winter_chimes",
@@ -200,7 +200,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.0783,
       "arousal": -0.1414,
-      "distance": 0.5626
+      "distance": 0.5613
     },
     {
       "track_id": "mac_carefree",
@@ -208,7 +208,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.096,
       "arousal": -0.0573,
-      "distance": 0.5907
+      "distance": 0.589
     },
     {
       "track_id": "sb_origami",
@@ -216,7 +216,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.0469,
       "arousal": -0.0634,
-      "distance": 0.6283
+      "distance": 0.6268
     },
     {
       "track_id": "mac_inspired",
@@ -224,7 +224,7 @@
       "license": "CC-BY-4.0",
       "valence": -0.0373,
       "arousal": 0.0374,
-      "distance": 0.6945
+      "distance": 0.6927
     },
     {
       "track_id": "mac_impact_allegretto",
@@ -232,7 +232,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.0401,
       "arousal": 0.1008,
-      "distance": 0.7946
+      "distance": 0.7927
     },
     {
       "track_id": "mac_fireflies_and_stardust",
@@ -240,7 +240,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.0713,
       "arousal": 0.1373,
-      "distance": 0.8418
+      "distance": 0.8399
     },
     {
       "track_id": "mac_sunshine",
@@ -248,7 +248,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.0737,
       "arousal": 0.1602,
-      "distance": 0.8583
+      "distance": 0.8564
     },
     {
       "track_id": "mac_nonstop",
@@ -256,7 +256,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.0907,
       "arousal": 0.1582,
-      "distance": 0.87
+      "distance": 0.8681
     },
     {
       "track_id": "mac_disco_con_tutti",
@@ -264,7 +264,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.1192,
       "arousal": 0.1786,
-      "distance": 0.905
+      "distance": 0.9031
     },
     {
       "track_id": "mac_future_gladiator",
@@ -272,7 +272,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.18,
       "arousal": 0.1327,
-      "distance": 0.9258
+      "distance": 0.9241
     },
     {
       "track_id": "mac_super_power_cool_dude",
@@ -280,7 +280,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.2003,
       "arousal": 0.1966,
-      "distance": 0.9798
+      "distance": 0.978
     },
     {
       "track_id": "mac_happy_bee",
@@ -288,7 +288,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.2669,
       "arousal": 0.3073,
-      "distance": 1.1008
+      "distance": 1.0989
     },
     {
       "track_id": "mac_funky_chunk",
@@ -296,7 +296,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.3566,
       "arousal": 0.2904,
-      "distance": 1.1612
+      "distance": 1.1594
     },
     {
       "track_id": "mac_upbeat_forever",
@@ -304,7 +304,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.3206,
       "arousal": 0.3518,
-      "distance": 1.1706
+      "distance": 1.1687
     },
     {
       "track_id": "mac_beachfront_celebration",
@@ -312,7 +312,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.3753,
       "arousal": 0.3356,
-      "distance": 1.2033
+      "distance": 1.2014
     },
     {
       "track_id": "mac_motivator",
@@ -320,7 +320,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.3899,
       "arousal": 0.35,
-      "distance": 1.2236
+      "distance": 1.2218
     },
     {
       "track_id": "mac_shiny_tech",
@@ -328,7 +328,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.4617,
       "arousal": 0.396,
-      "distance": 1.3086
+      "distance": 1.3068
     },
     {
       "track_id": "mac_who_likes_to_party",
@@ -336,7 +336,7 @@
       "license": "CC-BY-4.0",
       "valence": 0.4137,
       "arousal": 0.5022,
-      "distance": 1.3395
+      "distance": 1.3375
     }
   ],
   "agent": {
@@ -347,38 +347,38 @@
         "tool": "recommend_music",
         "args": {
           "target_valence": -0.58,
-          "target_arousal": -0.396,
+          "target_arousal": -0.393,
           "use": "noncommercial"
         },
         "ok": true,
-        "start_ms": 648,
-        "ms": 234
+        "start_ms": 695,
+        "ms": 282
       },
       {
         "tool": "search_license_knowledge",
         "args": {
-          "question": "What are the conditions for using a CC-BY-4.0 licensed track as background music in a noncommercial video?",
+          "question": "What are the conditions for using a CC-BY-4.0 licensed music track as background music in a noncommercial video?",
           "license_code": "CC-BY-4.0"
         },
         "ok": true,
-        "start_ms": 1469,
-        "ms": 1451
+        "start_ms": 1597,
+        "ms": 1369
       },
       {
         "tool": "save_project",
         "args": {
-          "summary": "Five CC-BY-4.0 tracks matched to the image's melancholic, somber twilight mood (target valence -0.58, arousal -0.396). Top pick: SCP-x6x (Hopes) by Kevin MacLeod, the closest overall match. All picks require attribution.",
+          "summary": "Soundtrack for a melancholic, somber shoreline painting (target valence -0.58, arousal -0.393), noncommercial use. Five CC-BY-4.0 picks: SCP-x6x (Hopes), Lithium, Penumbra, Uprising, The Long Dark. All require attribution.",
           "track_ids": [
             "mac_scp_x6x_hopes",
             "mac_lithium",
             "sb_penumbra",
-            "sb_the_long_dark",
-            "sb_in_this_moment"
+            "sb_uprising",
+            "sb_the_long_dark"
           ]
         },
         "ok": true,
-        "start_ms": 3624,
-        "ms": 2
+        "start_ms": 3626,
+        "ms": 6
       }
     ],
     "picks": [
@@ -407,8 +407,8 @@
         "audio_sha256": "97b5969e9379853e1cc14028fbb908d8607f71ebea87f371ad0499ef94a0a414",
         "predicted_valence": -0.5362,
         "predicted_arousal": -0.5037,
-        "distance": 0.1163,
-        "emotion_proximity": 0.9589,
+        "distance": 0.1191,
+        "emotion_proximity": 0.9579,
         "vs_target": "valence 0.04 higher (happier), arousal 0.11 lower (calmer) than the target; larger gap: arousal",
         "tag_conflict": "",
         "rank": 1
@@ -436,8 +436,8 @@
         "audio_sha256": "be89ef822d6da3ac050157025e47daceb3139e43bdc05338d256a8f4714606ab",
         "predicted_valence": -0.6502,
         "predicted_arousal": -0.5265,
-        "distance": 0.1482,
-        "emotion_proximity": 0.9476,
+        "distance": 0.1508,
+        "emotion_proximity": 0.9467,
         "vs_target": "valence 0.07 lower (sadder), arousal 0.13 lower (calmer) than the target; larger gap: arousal",
         "tag_conflict": "",
         "rank": 2
@@ -463,11 +463,38 @@
         "audio_sha256": "bc225a79d41107bce3cb31a177adccf0a7c95933b8263473ca0b7ad00d90bec3",
         "predicted_valence": -0.4874,
         "predicted_arousal": -0.5278,
-        "distance": 0.1611,
-        "emotion_proximity": 0.9431,
+        "distance": 0.1635,
+        "emotion_proximity": 0.9422,
         "vs_target": "valence 0.09 higher (happier), arousal 0.13 lower (calmer) than the target; larger gap: arousal",
         "tag_conflict": "",
         "rank": 3
+      },
+      {
+        "track_id": "sb_uprising",
+        "title": "Uprising",
+        "artist": "Scott Buckley",
+        "source_page": "https://www.scottbuckley.com.au/library/uprising/",
+        "license": {
+          "code": "CC-BY-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "license_evidence": "https://www.scottbuckley.com.au/library/uprising/",
+        "attribution": "'Uprising' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+        "source_tags": [],
+        "description": "Epic cinematic orchestra. Starts out with a dark slow-burn build, towards a heroic backend at 2:07.",
+        "duration_s": 205.7,
+        "segment_start_s": 30.0,
+        "segment_seconds": 45.0,
+        "audio_file": "sb_uprising.mp3",
+        "audio_sha256": "c9b82e7f836c37fdf02899e31c46163f6f20a0a965a7a49c695d2c78f2a60517",
+        "predicted_valence": -0.3833,
+        "predicted_arousal": -0.3434,
+        "distance": 0.2029,
+        "emotion_proximity": 0.9283,
+        "vs_target": "valence 0.20 higher (happier), arousal 0.05 higher (more energetic) than the target; larger gap: valence",
+        "tag_conflict": "",
+        "rank": 4
       },
       {
         "track_id": "sb_the_long_dark",
@@ -490,41 +517,14 @@
         "audio_sha256": "fa5bfe904dd4902b9eb66d8df518a91adde41fb6d1687aefb5af1a2de7da28da",
         "predicted_valence": -0.4513,
         "predicted_arousal": -0.5509,
-        "distance": 0.2014,
-        "emotion_proximity": 0.9288,
-        "vs_target": "valence 0.13 higher (happier), arousal 0.15 lower (calmer) than the target; larger gap: arousal",
-        "tag_conflict": "",
-        "rank": 4
-      },
-      {
-        "track_id": "sb_in_this_moment",
-        "title": "In This Moment",
-        "artist": "Scott Buckley",
-        "source_page": "https://www.scottbuckley.com.au/library/in-this-moment/",
-        "license": {
-          "code": "CC-BY-4.0",
-          "name": "Creative Commons Attribution 4.0 International",
-          "url": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        "license_evidence": "https://www.scottbuckley.com.au/library/in-this-moment/",
-        "attribution": "'In This Moment' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-        "source_tags": [],
-        "description": "A bittersweet meditation for intimate solo piano.",
-        "duration_s": 199.5,
-        "segment_start_s": 30.0,
-        "segment_seconds": 45.0,
-        "audio_file": "sb_in_this_moment.mp3",
-        "audio_sha256": "83cbc46b22660533d814a6dba29d50bc02e0ccb102561017e6533fb2db917b9a",
-        "predicted_valence": -0.5135,
-        "predicted_arousal": -0.5884,
-        "distance": 0.2036,
+        "distance": 0.2037,
         "emotion_proximity": 0.928,
-        "vs_target": "valence 0.07 higher (happier), arousal 0.19 lower (calmer) than the target; larger gap: arousal",
+        "vs_target": "valence 0.13 higher (happier), arousal 0.16 lower (calmer) than the target; larger gap: arousal",
         "tag_conflict": "",
         "rank": 5
       }
     ],
-    "reply": "Here are five tracks matched to your painting's brooding twilight mood (target: valence -0.58, arousal -0.396). No tracks were excluded for licensing.\n\n1. **SCP-x6x (Hopes)** — Kevin MacLeod — the closest overall match. Predicted valence -0.54, arousal -0.50: valence 0.04 higher (happier), arousal 0.11 lower (calmer) than the target; larger gap: arousal. Described as \"Dark, Mysterious, Somber.\"\n2. **Lithium** — Kevin MacLeod — predicted valence -0.65, arousal -0.53: valence 0.07 lower (sadder), arousal 0.13 lower (calmer) than the target; larger gap: arousal. Described as \"Somber.\"\n3. **Penumbra** — Scott Buckley — predicted valence -0.49, arousal -0.53: valence 0.09 higher (happier), arousal 0.13 lower (calmer) than the target; larger gap: arousal. Described as \"An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\"\n4. **The Long Dark** — Scott Buckley — predicted valence -0.45, arousal -0.55: valence 0.13 higher (happier), arousal 0.15 lower (calmer) than the target; larger gap: arousal. Described as \"A melancholic ambient piano track with strings and atmospheric synth – my response to living through the long, cold darkness of winter in northern Sweden.\"\n5. **In This Moment** — Scott Buckley — predicted valence -0.51, arousal -0.59: valence 0.07 higher (happier), arousal 0.19 lower (calmer) than the target; larger gap: arousal. Described as \"A bittersweet meditation for intimate solo piano.\"\n\n**License conditions (all five are CC BY 4.0):** you may share and adapt the track for any purpose, including noncommercial video use, as long as you follow the terms [2]. You must give appropriate credit, provide a link to the license, and indicate if changes were made, in any reasonable manner that does not suggest endorsement [1]. You may not apply legal terms or technological measures that restrict others from doing anything the license permits [1]. Using music as background in a video counts as an adaptation [3], and the recommended practice is to attribute both in the video itself and in the description, covering title, author, source, and license [4]. Under the app's rules, CC BY 4.0 tracks can be exported for any use, with attribution required [APP RULES].\n\nThis is an aid, not legal advice. Tell me which track you'd like and I can render the video.",
+    "reply": "Here are five tracks matched to your painting's somber, low-energy mood (nothing was excluded for licensing):\n\n1. **SCP-x6x (Hopes)** — Kevin MacLeod — the closest match overall. Predicted valence -0.54, arousal -0.50: valence 0.04 higher (happier), arousal 0.11 lower (calmer) than the target; larger gap: arousal. Described as \"Dark, Mysterious, Somber.\"\n2. **Lithium** — Kevin MacLeod — valence -0.65, arousal -0.53: valence 0.07 lower (sadder), arousal 0.13 lower (calmer); larger gap: arousal. Described as \"Somber.\"\n3. **Penumbra** — Scott Buckley — valence -0.49, arousal -0.53: valence 0.09 higher (happier), arousal 0.13 lower (calmer); larger gap: arousal. Described as \"An emotional, bittersweet work for string orchestra, atmospheric synth and field-recorded sounds. A tender, glacial meditation steeped in longing and atmosphere.\"\n4. **Uprising** — Scott Buckley — valence -0.38, arousal -0.34: valence 0.20 higher (happier), arousal 0.05 higher (more energetic); larger gap: valence. Described as \"Epic cinematic orchestra. Starts out with a dark slow-burn build, towards a heroic backend at 2:07.\"\n5. **The Long Dark** — Scott Buckley — valence -0.45, arousal -0.55: valence 0.13 higher (happier), arousal 0.16 lower (calmer); larger gap: arousal. Described as \"A melancholic ambient piano track with strings and atmospheric synth – my response to living through the long, cold darkness of winter in northern Sweden.\"\n\n**License conditions (all five are CC BY 4.0):** you may share and adapt the track for any purpose, including noncommercial video use [2], provided you give appropriate credit, link the license, and indicate if changes were made, without suggesting endorsement [1]. You may not add legal or technological restrictions on what the license permits [1]. Because background music in a video counts as an adaptation, attribution is recommended both in the video and in its description [3][4]. Under this app's rules, CC BY 4.0 tracks can be exported for any use with attribution required [APP RULES].\n\nThis is guidance, not legal advice.",
     "citations": [
       {
         "ref": 1,
@@ -557,27 +557,27 @@
     ]
   },
   "saved": {
-    "summary": "Five CC-BY-4.0 tracks matched to the image's melancholic, somber twilight mood (target valence -0.58, arousal -0.396). Top pick: SCP-x6x (Hopes) by Kevin MacLeod, the closest overall match. All picks require attribution.",
+    "summary": "Soundtrack for a melancholic, somber shoreline painting (target valence -0.58, arousal -0.393), noncommercial use. Five CC-BY-4.0 picks: SCP-x6x (Hopes), Lithium, Penumbra, Uprising, The Long Dark. All require attribution.",
     "track_ids": [
       "mac_scp_x6x_hopes",
       "mac_lithium",
       "sb_penumbra",
-      "sb_the_long_dark",
-      "sb_in_this_moment"
+      "sb_uprising",
+      "sb_the_long_dark"
     ],
     "highlighted": [
       "mac_scp_x6x_hopes",
       "mac_lithium",
       "sb_penumbra",
-      "sb_the_long_dark",
-      "sb_in_this_moment"
+      "sb_uprising",
+      "sb_the_long_dark"
     ],
     "license_evidence": {
       "CC-BY-4.0": "cited"
     }
   },
   "export": {
-    "seconds": 3.6,
+    "seconds": 3.8,
     "trace": [
       "create_video"
     ],

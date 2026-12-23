@@ -120,12 +120,14 @@ Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, includ
 [`hikarime/visual-to-soundtrack-frontend`](https://hub.docker.com/r/hikarime/visual-to-soundtrack-frontend).
 
 1. Put `docker-compose.yml` and `.env.example` in a folder (or clone this repository).
-2. Copy `.env.example` to `.env` and put a Gemini API key after `GEMINI_API_KEY=` (a free key from <https://aistudio.google.com/apikey> is enough). **This is the only value you need to set**: with it, image reading, licence answers and the agent use `gemini-3.5-flash-lite` through the Gemini API (24/24 agent-scenario runs on the free tier, 4 of them served by its fallback model, in a run before the latest prompt and tool changes), and the licence search uses Gemini embeddings. The release checks pass on the published images with only a free Gemini key (28/28, and 5/5 after the containers are recreated; `eval/results/release_check_gemini.txt`). The free tier limits requests per minute; the app then waits and retries, so a request can take noticeably longer. Recommended: also set `DEEPSEEK_API_KEY` (<https://platform.deepseek.com/api_keys>, billed per token; a few cents cover many requests) to use `deepseek-flash`, the default model chosen in the evaluation and planned for the demo video. All of these are hosted LLM APIs; no language model runs locally.
+2. Copy `.env.example` to `.env` and put a Gemini API key after `GEMINI_API_KEY=` (a free key from <https://aistudio.google.com/apikey> is enough). **This is the only value you need to set**: with it, image reading, licence answers and the agent use `gemini-3.5-flash-lite` through the Gemini API (24/24 agent-scenario runs on the free tier, 4 of them served by its fallback model, in a run before the latest prompt and tool changes), and the licence search uses Gemini embeddings. The release checks pass on the published images with only a free Gemini key (28/28, and 5/5 after the containers are recreated; `eval/results/release_check_gemini.txt`). The free tier limits requests per minute; the app then waits and retries, so a request can take noticeably longer. Recommended: also set `DEEPSEEK_API_KEY` (<https://platform.deepseek.com/api_keys>, billed per token; a few cents cover many requests) to use `deepseek-flash`, the default model chosen in the evaluation. All of these are hosted LLM APIs; no language model runs locally.
 3. Start everything with one command:
 
    ```powershell
    docker compose up -d
    ```
+
+   This downloads the current images from Docker Hub; no Docker account is needed. If an earlier copy is already on the computer, `docker compose pull` fetches the current one first.
 
 4. Check that it is ready: `docker compose ps` shows all four services up and `backend` and `frontend` as healthy (about a minute on first start), and <http://localhost:8080/api/health> reports `"mongo": true`, `"rag_chunks": 245` and the chat provider in use (`"Gemini API"` with only a Gemini key, `"DeepSeek API"` with a DeepSeek key). The same provider and model are named under the upload box on the Studio page.
 5. Open <http://localhost:8080> for the app and <http://localhost:8080/docs> for the API (prediction, question answering and agent endpoints, with runnable examples). The port is bound to this computer only.
@@ -134,7 +136,7 @@ On first start the backend loads the precomputed licence-document vectors into Q
 
 To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison). The run on the published images in a fresh folder, with the image digests, is in `eval/results/release_check.txt` (28/28 checks, and 5/5 after the containers were recreated). Screenshots of one request on these images: `docs/figures/screenshots/` (`scripts/capture_screenshots.py`).
 
-To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend .` and `docker build -t hikarime/visual-to-soundtrack-frontend frontend`.
+To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend .` and `docker build -t hikarime/visual-to-soundtrack-frontend frontend`, and start them with `docker compose up -d --pull never` so that the local images are used.
 
 ---
 
