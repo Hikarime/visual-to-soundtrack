@@ -34,7 +34,7 @@ app = FastAPI(
     title="Visual-to-Soundtrack API",
     description="Emotion-aware soundtrack recommendation: music-emotion prediction, "
     "Creative Commons license Q&A (RAG) and an agent that combines them.",
-    version="0.1.0",
+    version="latest",
     lifespan=lifespan,
 )
 app.include_router(predict.router)

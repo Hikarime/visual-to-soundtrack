@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import {
-  api, explain, exportUrl, licenseLabel, signed, USES,
+  api, APP_RULES, explain, exportUrl, licenseLabel, signed, USES,
   type AgentResult, type Citation, type Project, type Rec, type Track, type Use, type VA, type Video,
 } from './api'
 import { excerptPeaks } from './audio'
@@ -15,9 +15,9 @@ type Phase = 'idle' | 'reading' | 'choosing' | 'done' | 'rendering'
 // Two paintings and a photograph, public domain, CC0 or CC BY (credits in public/samples/sources.json and
 // ATTRIBUTION.md). Their moods lie where the catalog's predicted emotions agree with the publishers' tags.
 const SAMPLES = [
-  { file: 'melancholy.jpg', label: 'Melancholy (Munch)', credit: 'Edvard Munch, Melancholy, 1892. Painting public domain; photo: Nasjonalmuseet, Oslo, CC BY 4.0' },
-  { file: 'moulin-de-la-galette.jpg', label: 'Dance at the Moulin (Renoir)', credit: "Pierre-Auguste Renoir, Bal du moulin de la Galette, 1876. Public domain, Musée d'Orsay" },
-  { file: 'fireworks.jpg', label: 'Fireworks (photo)', credit: 'IIP Photo Archive, Fireworks display at night. CC0' },
+  { file: 'melancholy.jpg', label: 'Melancholy (Munch)', credit: 'Edvard Munch, Melancholy, 1892. Painting: public domain. Photograph: Nasjonalmuseet, Oslo, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_-_NG.M.02813_-_National_Museum_of_Art,_Architecture_and_Design.jpg' },
+  { file: 'moulin-de-la-galette.jpg', label: 'Dance at the Moulin (Renoir)', credit: "Pierre-Auguste Renoir, Bal du moulin de la Galette, 1876. Musée d'Orsay, Paris. Public domain. Source: https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg" },
+  { file: 'fireworks.jpg', label: 'Fireworks (photo)', credit: 'IIP Photo Archive, Fireworks display at night. CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:Fireworks_display_at_night.jpg' },
 ]
 
 const RECOMMEND = 'Please recommend a soundtrack for this image and explain the license conditions of your picks.'
@@ -45,6 +45,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
   const [file, setFile] = useState<File | null>(null)
   const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const [imageCredit, setImageCredit] = useState('')  // known for the samples; written into the credits file
   const [intent, setIntent] = useState('')
   const [use, setUse] = useState<Use>('noncommercial')
 
@@ -55,6 +56,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
   const [project, setProject] = useState<Project | null>(null)
   const [run, setRun] = useState<AgentResult | null>(null)
   const [exportRun, setExportRun] = useState<AgentResult | null>(null)  // the export request's own note and trace
+  const [answer, setAnswer] = useState<{ question: string; run: AgentResult } | null>(null)  // the last follow-up
   const [saved, setSaved] = useState(false)  // the shown matches are saved to the project, so they can be exported
   const [recs, setRecs] = useState<Rec[]>([])
   const [excluded, setExcluded] = useState<string[]>([])
@@ -90,6 +92,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       setFile(new File([blob], 'image.jpg', { type: 'image/jpeg' }))
       setProject(p)
       setImageUrl(p.image)
+      setImageCredit(p.image_credit ?? '')
       setIntent(p.intent)
       setUse(p.use)
       const r = p.recommendation
@@ -122,23 +125,31 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
   const busy = phase === 'reading' || phase === 'choosing' || phase === 'rendering'
 
-  const choose = (f: File) => {
+  const choose = (f: File, credit = '') => {
     if (busy) return
     generation.current += 1
     setFile(f)
     setRights(false)
     setImageUrl(URL.createObjectURL(f))
+    setImageCredit(credit)
     setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null); setError(null)
-    setExportRun(null); setSaved(false); setPending(null)
+    setExportRun(null); setAnswer(null); setSaved(false); setPending(null)
     setPhase('idle')
   }
 
   const loadSample = async (s: (typeof SAMPLES)[number]) => {
     if (busy) return
     const gen = ++generation.current
-    const blob = await (await fetch(`/samples/${s.file}`)).blob()
-    if (gen !== generation.current) return
-    choose(new File([blob], s.file, { type: 'image/jpeg' }))  // the mood is read from the image itself
+    try {
+      const resp = await fetch(`/samples/${s.file}`)
+      if (!resp.ok) throw new Error('sample missing')
+      const blob = await resp.blob()
+      if (!blob.type.startsWith('image/')) throw new Error('not an image')  // the web server answers unknown paths with the page itself
+      if (gen !== generation.current) return
+      choose(new File([blob], s.file, { type: 'image/jpeg' }), s.credit)  // the mood is read from the image itself
+    } catch {
+      if (gen === generation.current) setError('The sample image could not be loaded. Try again, or choose your own image.')
+    }
   }
 
   const takeRun = (r: AgentResult) => {
@@ -150,6 +161,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       // export accepts only saved matches that are still current for the project's target
       setSaved(r.saved ?? false)
       setExportRun(null)
+      setAnswer(null)
     }
     if (r.video) setVideo(r.video)
   }
@@ -158,10 +170,10 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     if (!file) { setError('Choose an image first: drop one on the left, or try a sample.'); return }
     const gen = ++generation.current
     setError(null); setProject(null); setRun(null); setRecs([]); setExcluded([]); setSelected(null); setVideo(null)
-    setExportRun(null); setSaved(false); setPending(null)
+    setExportRun(null); setAnswer(null); setSaved(false); setPending(null)
     try {
       setPhase('reading')
-      const p = await api.createProject(file, intent.trim(), use)
+      const p = await api.createProject(file, intent.trim(), use, imageCredit)
       if (gen !== generation.current) return
       setProject(p)
       onProject(p.project_id)  // the address now names this project, so a reload reopens it
@@ -188,7 +200,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       const p = change ? await change(project.project_id) : await api.project(project.project_id)
       if (gen !== generation.current) return
       // the old matches are dropped (the server drops them when the target changes) until new ones arrive
-      setRun(null); setRecs([]); setExcluded([]); setSelected(null); setExportRun(null); setSaved(false)
+      setRun(null); setRecs([]); setExcluded([]); setSelected(null); setExportRun(null); setAnswer(null); setSaved(false)
       setProject(p); setPending(null)
       const r = await api.agent(RECOMMEND, p.project_id)
       if (gen !== generation.current) return
@@ -222,7 +234,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
       const r = await api.agent(`I choose "${selectedRec.title}" (track_id ${selectedRec.track_id}). Please create a ${duration}-second video.`, project.project_id, rights)
       if (gen !== generation.current) return
       setExportRun(r)  // the recommendation's explanation stays in place
-      if (r.video) setVideo(r.video)
+      if (r.video) { setVideo(r.video); setAnswer((a) => (a?.run.video ? null : a)) }
       else setError('The video was not created. The agent’s note below says why.')
     } catch (e) {
       setError(explain(e))
@@ -238,7 +250,11 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     try {
       const r = await api.agent(question.trim(), project?.project_id ?? null, rights)
       if (gen !== generation.current) return
-      takeRun(r)
+      if (r.recommendations?.recommendations.length) takeRun(r)
+      else {  // an answer is shown under the recommendation's explanation, which stays in place
+        setAnswer({ question: question.trim(), run: r })
+        if (r.video) { setVideo(r.video); setExportRun(null) }  // the earlier export was replaced
+      }
       setQuestion('')
     } catch (e) {
       setError(explain(e))
@@ -252,8 +268,6 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
     id: t.track_id, title: t.title, va: preds[t.track_id], allowed: !excluded.includes(t.track_id),
   })), [tracks, preds, excluded])
 
-  const citations = useMemo(() => citationsOf(run), [run])
-  const exportCitations = useMemo(() => citationsOf(exportRun), [exportRun])  // numbered per run
 
   const status = phase === 'reading' ? 'Reading the image and your words'
     : phase === 'choosing' ? 'The agent is predicting, ranking and checking licenses'
@@ -358,15 +372,17 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
         <section className="agent" aria-label="Agent and export">
           <div className="note">
             <h2>The agent’s note</h2>
-            {run ? <Markdown text={run.reply} sourcesId="sources" /> : <p className="empty">The agent’s explanation appears here.</p>}
-            {citations.length > 0 && <Sources id="sources" citations={citations} />}
-            {run && run.trace.length > 0 && <Trace steps={run.trace} />}
+            {run ? <RunNote run={run} id="sources" /> : <p className="empty">The agent’s explanation appears here.</p>}
             {exportRun && (
               <div className="export-note">
                 <span className="label">Export</span>
-                <Markdown text={exportRun.reply} sourcesId="export-sources" />
-                {exportCitations.length > 0 && <Sources id="export-sources" citations={exportCitations} />}
-                {exportRun.trace.length > 0 && <Trace steps={exportRun.trace} />}
+                <RunNote run={exportRun} id="export-sources" />
+              </div>
+            )}
+            {answer && (
+              <div className="export-note" aria-live="polite">
+                <span className="label">You asked: {answer.question}</span>
+                <RunNote run={answer.run} id="answer-sources" />
               </div>
             )}
             <form className="ask" onSubmit={(e) => { e.preventDefault(); void askAgent() }}>
@@ -383,7 +399,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
             <h2 className="h3">Export the video</h2>
             {selectedRec ? <>
               <p>Your image with the analysed excerpt of <strong>{selectedRec.title}</strong>,{' '}
-                {videoCredit === true ? 'credited at the end of the video and in a text file.' : 'with a credits file to publish alongside it.'}</p>
+                {videoCredit === true ? 'credited at the end of the video and in a text file.' : 'with a credits file to publish alongside it.'}
+                {imageCredit && ' The image’s own credit is written into the file too.'}</p>
               <label className="field">
                 <span>Length: {duration} seconds</span>
                 <input id="duration" type="range" min={5} max={45} step={5} value={duration} onChange={(e) => setDuration(Number(e.target.value))} />
@@ -423,12 +440,26 @@ function citationsOf(run: AgentResult | null): Citation[] {
   return [...seen.values()].sort((a, b) => a.ref - b.ref)
 }
 
-function Sources({ id, citations }: { id: string; citations: Citation[] }) {
+/** One agent reply with its sources and tool calls. Citation numbers are per run, so each has its own list. */
+function RunNote({ run, id }: { run: AgentResult; id: string }) {
+  const citations = useMemo(() => citationsOf(run), [run])
+  const rules = run.reply.includes('[APP RULES]')
+  return (
+    <>
+      <Markdown text={run.reply} sourcesId={id} />
+      {(citations.length > 0 || rules) && <Sources id={id} citations={citations} rules={rules} />}
+      {run.trace.length > 0 && <Trace steps={run.trace} />}
+    </>
+  )
+}
+
+function Sources({ id, citations, rules }: { id: string; citations: Citation[]; rules: boolean }) {
   return (
     <ul id={id} className="sources">
       {citations.map((c) => (
         <li key={c.ref}>[{c.ref}] <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.section}</li>
       ))}
+      {rules && <li>[APP RULES] {APP_RULES}</li>}
       <li>License checks are an aid, not legal advice.</li>
     </ul>
   )
@@ -467,11 +498,16 @@ function MoodReading({ analysis }: { analysis: NonNullable<Project['analysis']> 
 }
 
 function Trace({ steps }: { steps: AgentResult['trace'] }) {
-  const total = steps.reduce((s, x) => s + x.ms, 0) || 1
-  const starts = steps.map((_, i) => steps.slice(0, i).reduce((s, x) => s + x.ms, 0))
+  // Calls can overlap (two licence lookups at once), so each bar starts when its call did. Older records have no
+  // start times: their calls are shown one after another.
+  const timed = steps.every((s) => s.start_ms !== undefined)
+  const raw = steps.map((s, i) => (timed ? s.start_ms! : steps.slice(0, i).reduce((sum, x) => sum + x.ms, 0)))
+  const first = Math.min(...raw)
+  const starts = raw.map((s) => s - first)
+  const total = Math.max(...steps.map((s, i) => starts[i] + s.ms)) || 1
   return (
     <div className="trace">
-      <span className="label">How it got there: {steps.length} tool {steps.length === 1 ? 'call' : 'calls'}, {(total / 1000).toFixed(1)} s</span>
+      <span className="label">How it got there: {steps.length} tool {steps.length === 1 ? 'call' : 'calls'}{timed ? ` in ${(total / 1000).toFixed(1)} s` : ''}</span>
       {steps.map((s, i) => {
         const left = (starts[i] / total) * 100
         return (

@@ -20,7 +20,17 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "eval" / "results"
+SAMPLES = ROOT / "frontend" / "public" / "samples"
 RECOMMEND = "Please recommend a soundtrack for this image and explain the license conditions of your picks."
+
+
+def sample_credit(image: Path) -> str:
+    """The credit of a bundled sample (frontend/public/samples/sources.json), or "" for any other image."""
+    if image.resolve().parent != SAMPLES.resolve():
+        return ""
+    listed = json.loads((SAMPLES / "sources.json").read_text(encoding="utf-8"))["images"]
+    s = next(x for x in listed if x["file"] == image.name)
+    return f"{s['title']}, {s['creator']}. {s['license']}. Source: {s['source']}"
 
 
 def main() -> None:
@@ -29,7 +39,7 @@ def main() -> None:
     ap.add_argument("--image", default=str(ROOT / "frontend" / "public" / "samples" / "melancholy.jpg"))
     ap.add_argument("--use", default="noncommercial")
     ap.add_argument("--confirm-image-rights", action="store_true",
-                    help="needed to export a video of an image other than the bundled public-domain/CC0 samples")
+                    help="needed to export a video of an image other than the bundled samples")
     args = ap.parse_args()
     api = httpx.Client(base_url=args.api, timeout=300)
     health = api.get("/api/health").json()
@@ -40,7 +50,7 @@ def main() -> None:
     t0 = time.perf_counter()
     image = Path(args.image)
     project = api.post("/api/projects", files={"image": (image.name, image.read_bytes(), "image/jpeg")},
-                       data={"intent": "", "use": args.use}).raise_for_status().json()
+                       data={"intent": "", "use": args.use, "image_credit": sample_credit(image)}).raise_for_status().json()
     analysis_s = time.perf_counter() - t0
     a = project["analysis"]
     words = a["intent_moods"] or a["image_moods"]
@@ -72,8 +82,8 @@ def main() -> None:
 
     saved = api.get(f"/api/projects/{project['project_id']}").json()["recommendation"]
 
-    # 4. export the first pick; the bundled samples are public domain or CC0, other images need the flag
-    sample = image.resolve().parent == (ROOT / "frontend" / "public" / "samples").resolve()
+    # 4. export the first pick; the bundled samples may be used with their credit (sent above), other images need the flag
+    sample = image.resolve().parent == SAMPLES.resolve()
     if not (sample or args.confirm_image_rights):
         raise SystemExit("pass --confirm-image-rights to export a video of an image you have the right to use")
     t0 = time.perf_counter()
@@ -92,7 +102,7 @@ def main() -> None:
         "mood_anchors": {m["word"]: moods[m["word"]] for m in words},
         "eligible": len(ranking), "excluded": sorted(excluded), "ranking": ranking,
         "agent": {"seconds": round(agent_s, 1), "model": run["model"],
-                  "trace": [{"tool": s["tool"], "args": s["args"], "ok": s["ok"], "ms": s["ms"]} for s in run["trace"]],
+                  "trace": [{"tool": s["tool"], "args": s["args"], "ok": s["ok"], "start_ms": s["start_ms"], "ms": s["ms"]} for s in run["trace"]],
                   "picks": rec["recommendations"], "reply": run["reply"],
                   "citations": [c for ans in run["license_answers"] for c in ans["citations"]]},
         "saved": {k: saved[k] for k in ("summary", "track_ids", "highlighted", "license_evidence")},
@@ -135,7 +145,7 @@ def markdown(r: dict) -> str:
     for i, t in enumerate(r["ranking"][:10], 1):
         lines.append(f"| {i} | {t['title']} | {t['license']} | {sig(t['valence'])} | {sig(t['arousal'])} | "
                      f"{t['distance']:.3f}{' ← pick' if i <= 5 else ''} |")
-    lines += ["", "## 3. Agent", "", f"One request, {g['seconds']} s, model {g['model']}. Tool calls in order:", ""]
+    lines += ["", "## 3. Agent", "", f"One request, {g['seconds']} s, model {g['model']}. Tool calls, in the order they finished (licence lookups can run at the same time):", ""]
     for s in g["trace"]:
         args = ", ".join(f"{k}={v}" for k, v in s["args"].items() if k != "summary")
         lines.append(f"- `{s['tool']}` ({s['ms'] / 1000:.1f} s{', failed' if not s['ok'] else ''}): {args[:160]}")

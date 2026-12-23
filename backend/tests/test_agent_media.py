@@ -176,6 +176,13 @@ class _FakeProjects:
         self.updates.append((flt, update))
         return SimpleNamespace(matched_count=1 if self.matches else 0)
 
+    def find_one_and_update(self, flt, update):  # returns the record as it was before the update, or None
+        self.updates.append((flt, update))
+        if not self.matches:
+            return None
+        before, self.doc = self.doc, {**self.doc, **update["$set"]}
+        return before
+
     def count_documents(self, flt, limit=0):
         return 1
 
@@ -278,11 +285,12 @@ def test_create_video_renders_and_saves(fake_db, monkeypatch, tmp_path):
     state = {}
     out = _tools({"_id": "p2", "use": "personal"}, [], state)["create_video"].invoke(
         {"track_id": "mac_lithium", "duration_seconds": 6})
-    assert out["video_url"].endswith("video.mp4") and (folder / "video.mp4").stat().st_size > 1000
-    assert not list(folder.glob("video.*.mp4")) and not list(folder.glob("attribution.*.txt"))
-    assert "Kevin MacLeod" in (folder / "attribution.txt").read_text(encoding="utf-8")
+    video, credit = media.export_files(folder, state["video"]["export_id"])
+    assert out["video_url"].endswith("/files/video.mp4") and "export_id" not in out and video.stat().st_size > 1000
+    assert sorted(folder.iterdir()) == sorted([folder / "image.jpg", video, credit])
+    assert "Kevin MacLeod" in credit.read_text(encoding="utf-8")
     assert fake_db.updates and state["video"]["track_id"] == "mac_lithium"
-    on_screen = "shows this credit at the end" in (folder / "attribution.txt").read_text(encoding="utf-8")
+    on_screen = "shows this credit at the end" in credit.read_text(encoding="utf-8")
     assert state["video"]["credit_on_screen"] is on_screen  # the record and the credits file agree
 
 
@@ -301,6 +309,74 @@ def test_failed_render_leaves_no_partial_files(fake_db, monkeypatch, tmp_path):
         {"track_id": "mac_lithium", "duration_seconds": 6})
     assert "ffmpeg failed" in out["error"]
     assert not list(folder.glob("video*")) and not list(folder.glob("attribution*"))
+
+
+def test_a_track_only_recommended_in_this_run_is_not_exported_until_saved(fake_db):
+    state = {"recommendations": {"recommendations": [{"track_id": "mac_lithium"}]}}
+    out = _tools({"_id": "p2", "use": "personal"}, [], state)["create_video"].invoke({"track_id": "mac_lithium"})
+    assert "saved" in out["error"] and not fake_db.updates
+
+
+def test_a_recommendation_cleared_during_rendering_keeps_the_previous_export(fake_db, monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "media_dir", tmp_path)
+    folder = tmp_path / "projects" / "p2c"
+    media.save_image(_png_bytes((320, 240)), folder / "image.jpg")
+    (folder / "video.mp4").write_bytes(b"old video")
+    (folder / "attribution.txt").write_text("old credit", encoding="utf-8")
+    fake_db.doc = {"recommendation": {"track_ids": ["mac_lithium"], "save_id": "s1"}}
+
+    def rendered(image, audio, start, seconds, out, credit=None):
+        out.write_bytes(b"new video")
+        fake_db.matches = False  # the target moves now, which clears the saved recommendation
+        return True
+
+    monkeypatch.setattr(media, "render_video", rendered)
+    state = {}
+    out = _tools({"_id": "p2c", "use": "personal"}, [], state)["create_video"].invoke({"track_id": "mac_lithium"})
+    assert "changed while the video was being made" in out["error"] and "video" not in state
+    assert fake_db.updates[-1][0] == {"_id": "p2c", "recommendation.save_id": "s1", "recommendation.track_ids": "mac_lithium"}
+    assert (folder / "video.mp4").read_bytes() == b"old video"
+    assert (folder / "attribution.txt").read_text(encoding="utf-8") == "old credit"
+    assert sorted(p.name for p in folder.iterdir()) == ["attribution.txt", "image.jpg", "video.mp4"]
+
+
+def test_overlapping_exports_keep_each_video_with_its_own_credits(fake_db, monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "media_dir", tmp_path)
+    folder = tmp_path / "projects" / "p2d"
+    media.save_image(_png_bytes((320, 240)), folder / "image.jpg")
+    first, second = [t["track_id"] for t in catalog.tracks().values() if t["license"]["code"] == "CC-BY-4.0"][:2]
+    fake_db.doc = {"recommendation": {"track_ids": [first, second], "save_id": "s1"}}
+    export = lambda track_id: _tools({"_id": "p2d", "use": "personal"}, [], {})["create_video"].invoke({"track_id": track_id})
+    started = []
+
+    def rendered(image, audio, start, seconds, out, credit=None):
+        started.append(audio.name)
+        if len(started) == 1:
+            assert "error" not in export(second)  # a whole second export runs while the first one is still rendering
+        out.write_bytes(audio.name.encode())
+        return True
+
+    monkeypatch.setattr(media, "render_video", rendered)
+    assert "error" not in export(first)
+    saved = fake_db.doc["video"]
+    video, credit = media.export_files(folder, saved["export_id"])
+    assert saved["track_id"] == first and video.read_bytes().decode() == catalog.get(first)["audio_file"].split("/")[-1]
+    assert catalog.get(first)["title"] in credit.read_text(encoding="utf-8")
+    assert sorted(folder.iterdir()) == sorted([folder / "image.jpg", video, credit])  # the replaced export is gone
+
+
+def test_credits_file_carries_the_images_own_credit():
+    track = catalog.get("mac_lithium")
+    assert "Image: Munch, photo CC BY 4.0\n" in media.attribution_text(track, 30, 10, True, "Munch, photo CC BY 4.0")
+    assert "Image: provided by the user" in media.attribution_text(track, 30, 10, True)
+
+
+def test_overlapping_tool_calls_record_their_own_start():
+    trace = []
+    tool = _tools(None, trace, {})["recommend_music"]
+    for _ in range(2):
+        tool.invoke({"target_valence": 0.1, "target_arousal": 0.1, "use": "personal"})
+    assert 0 <= trace[0]["start_ms"] <= trace[1]["start_ms"] and trace[1]["start_ms"] >= trace[0]["ms"] - 1
 
 
 def test_save_project_requires_recommendation_and_licence_lookups(fake_db, monkeypatch):

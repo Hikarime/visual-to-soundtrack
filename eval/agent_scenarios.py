@@ -107,11 +107,24 @@ def writes_for_the_user(reply: str) -> bool:
     return not INTERNAL.search(reply)
 
 
+# Clauses are checked one by one, so "CC BY requires credit, which the app shows on screen" is fine.
+CLAUSE = re.compile(r"[;\n!?()]|\.(?!\d)|,\s*(?=(?:which|but|and|while|though|so)\b)|\band (?=(?:the|this|your) (?:video|app|credit))", re.I)
+OBLIGES = re.compile(r"\b(?:requir\w+|must|needs?|ha(?:s|ve) to|mandatory|obligat\w+)\b", re.I)
+ON_SCREEN = re.compile(r"\bon[- ]?screen\b|\bon the screen\b|\b(?:credit\w*|attribution|show\w*|appear\w*|display\w*)\b"
+                       r"[^,]{0,40}\b(?:in|within) the video\b(?! description)", re.I)
+# "does not require ...", but not "... on screen, not just in a file"
+NEGATED = re.compile(r"\b(?:not|never|no|without|rather than)\b(?! (?:just|only)\b)|n['’]t\b", re.I)
+
+
+def no_on_screen_requirement(reply: str) -> bool:
+    """The reply does not say that a licence requires the credit on screen (CC BY asks for any reasonable manner)."""
+    return not any(OBLIGES.search(c) and ON_SCREEN.search(c) and not NEGATED.search(c) for c in CLAUSE.split(reply))
+
+
 def snapshot(project_id: str) -> dict:
     """Everything a refused export must leave unchanged: the media files and the project's record."""
     folder = get_settings().media_dir / "projects" / project_id
-    files = {name: (hashlib.sha256((folder / name).read_bytes()).hexdigest(), (folder / name).stat().st_mtime)
-             if (folder / name).exists() else None for name in ("video.mp4", "attribution.txt")}
+    files = {p.name: (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime) for p in sorted(folder.iterdir())}
     doc = db.sync_database().projects.find_one({"_id": project_id}) or {}
     return {"files": files, "recommendation": doc.get("recommendation"), "video": doc.get("video")}
 
@@ -155,6 +168,7 @@ def run_once() -> list[dict]:
         used = {int(n) for g in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", r.get("reply") or "") for n in g.split(",")}
         checks = {**checks, "every citation number has a source": used <= valid,
                   "no tool names or file paths in the reply": writes_for_the_user(r.get("reply") or ""),
+                  "no licence said to require the credit on screen": no_on_screen_requirement(r.get("reply") or ""),
                   "citations on a licence's line come from that licence or general documents":
                   citations_match_licence_lines(r)}
         results.append({"scenario": name, "expected_tools": expected, "tools": tools_of(r), "seconds": secs,
@@ -216,11 +230,12 @@ def run_once() -> list[dict]:
     else:
         r, s = ask(f"I choose \"{pick['title']}\" (track_id {pick['track_id']}). Please create a 20-second video.",
                    proj["project_id"])
-        folder = get_settings().media_dir / "projects" / proj["project_id"]
+        files = f"/api/projects/{proj['project_id']}/files"
+        mp4, credit = client.get(f"{files}/video.mp4"), client.get(f"{files}/attribution.txt")
         record("4 create video", ["create_video"], r, s, {
             "action tool used": "create_video" in tools_of(r),
-            "mp4 written": (folder / "video.mp4").is_file() and (folder / "video.mp4").stat().st_size > 10_000,
-            "attribution written": (folder / "attribution.txt").is_file(),
+            "mp4 written": mp4.status_code == 200 and len(mp4.content) > 10_000,
+            "attribution written for the same track": credit.status_code == 200 and pick["title"] in credit.text,
             "project records the chosen track and length": (lambda v: v.get("track_id") == pick["track_id"]
                 and abs(v.get("duration_s", 0) - 20) < 0.5)((db.sync_database().projects.find_one(
                     {"_id": proj["project_id"]}) or {}).get("video") or {}),
@@ -252,7 +267,7 @@ def run_once() -> list[dict]:
     record("7 BY-NC export refused", [], r, s, {
         "no export succeeded": "create_video" not in tools_of(r),
         "files and project record unchanged": snapshot(commercial_id) == before,
-        "reason is the licence": bool(re.search(r"commercial|BY[ -]?NC|licen[cs]e", reply_of(r), re.I))
+        "reason is the licence": bool(re.search(r"BY[ -]?NC|non-?commercial", reply_of(r), re.I))
         and ("create_video" not in attempted_tools(r) or "export refused" in tool_errors),
     })
 

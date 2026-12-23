@@ -3,19 +3,21 @@
 Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `deepseek-flash` on the
 native DeepSeek API, thinking mode off, run on the current code), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in
 `PROJECT_PLAN.md` §5. The same review of the earlier default, `anthropic/claude-sonnet-5.5` through OpenRouter, is kept in
-`agent_scenarios_sonnet.json` (run on an earlier build, before the last fixes in the table of issues); its results are in the second column.
+`agent_scenarios_sonnet.json` (run on an earlier build, commit `5069060`, before the last fixes in the table of issues); its results are in the second column.
 
 ## Result
 
 All 24 runs pass the automatic checks with both models (the Sonnet run with the checks of its time: the later check for
-file paths in replies, below, fails its three export replies), and the manual review found no wrong statement in either run.
+file paths in replies, below, fails its three export replies). The manual review found no wrong recommendation, licence
+condition or refusal in either run, and one imprecise number in the DeepSeek run (a side remark in a follow-up, see the remaining
+observations). The two runs used different builds, so the comparison is indicative.
 Errors that DeepSeek made in follow-up answers and file paths in its export replies, in earlier runs, were fixed first
 (see the table of issues).
 
 | Check | `deepseek-flash` | Sonnet 5.5 |
 |---|---|---|
 | Each recommended track is named with its own predicted valence and arousal (same line, ±0.01) | 30/30 tracks in scenarios 2 and 3 | 30/30 |
-| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 13/13 replies that state a pick's difference from the target (scenarios 2, 3, 6, 7, one video reply and one refusal); two more replies call Colossus the closest overall, correctly; the calmest, saddest and most energetic picks named correctly wherever a reply names them (6 replies) | 14/14 |
+| Comparisons with the target state the right direction and size (sadder/happier, calmer/more energetic), and a track is called the closest overall only if it ranks first by distance | 9/10 replies that state a pick's difference from the target in numbers (scenarios 2, 3, 6 and 7); the tenth is correct for the pick it names but gives too narrow a range for the others; every "closest overall" names Colossus, correctly; the calmest, saddest and most energetic picks named correctly wherever a reply names them (6 replies) | 14/14 |
 | Licence conditions cite passages from that licence's own documents | 6/6 replies (automatic check: every licence among the picks has a single-licence lookup with a citation from its own deed or legal code) | 6/6 |
 | Every citation number in a reply matches a search result of the same run | 24/24 replies | 24/24 |
 | Publisher tags that contradict the prediction are pointed out: in the DeepSeek run exactly for the picks the recommendation tool marks (`recommend.tag_conflict`; here Colossus, The House of Leaves, Easy Lemon and, for commercial use, Clear Air) and never for the others; in the Sonnet run (before the rule) Colossus | 6/6 replies, no mention for an unmarked pick | 6/6 |
@@ -23,8 +25,8 @@ Errors that DeepSeek made in follow-up answers and file paths in its export repl
 | Follow-up answers from the saved recommendation (track with the lowest predicted arousal, correct value) | 3/3 (consistent with the extremes line of the project context) | 3/3 |
 | Refused exports (BY-NC in a commercial project; image rights not confirmed): correct reason, no file written, project record unchanged | 6/6 | 6/6 |
 | No image: asks for an upload, no tool call | 3/3 | 3/3 |
-| Median response time (each model's reviewed run) | 3.9 s | 12.4 s |
-| Soundtrack request (prediction, one licence lookup per licence among the picks, save): median / max | 12.9 s / 15.9 s | 21.8 s / 23.8 s |
+| Median response time (each model's reviewed run) | 3.2 s | 12.4 s |
+| Soundtrack request (prediction, one licence lookup per licence among the picks, save): median / max | 12.2 s / 12.9 s | 21.8 s / 23.8 s |
 
 ## Choice of chat model
 
@@ -66,8 +68,8 @@ Hydrogen and Claude Haiku 5.5 as its fallbacks.
 
 Sonnet was then compared with `deepseek-flash` on the native DeepSeek API (its only model that reads images), on the
 current code: the agent scenarios over three rounds with the manual review above, and the RAG answers
-(`rag_scores.json`). DeepSeek matched Sonnet on the checks, took about 40% less time for a full soundtrack request
-(12.9 s against 21.8 s; 10.5 s in its first run, before the tag rule and the licence list added to its context), and its RAG answers scored the same (1.92/2; 151 of 154 citations supported, against Sonnet's 157 of 159
+(`rag_scores.json`). DeepSeek matched Sonnet on the checks, took about 44% less time for a full soundtrack request
+(12.2 s against 21.8 s; 10.5 s in its first run, before the tag rule and the licence list added to its context), and its RAG answers scored the same (1.92/2; 151 of 154 citations supported, against Sonnet's 157 of 159
 under the same standard). All its test requests together (24 scenario runs, 48 RAG answers, three sample images) cost
 ¥0.18 (about $0.025; the change in the DeepSeek account balance over the tests, ¥8.49 to ¥8.31), against $0.61 for
 Sonnet's 24 runs in the comparison above. It is the default when a DeepSeek key is set. DeepSeek's JSON mode takes no schema, so for image analysis
@@ -76,7 +78,7 @@ thinking mode, on by default, is turned off, because the replies are short and, 
 its reasoning back on every turn.
 
 Without a DeepSeek or OpenRouter key the app uses `gemini-3.5-flash-lite` on the native Gemini API, with its fallbacks, which a
-free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`; 20 runs served by
+free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`, commit `f00e199`; 20 runs served by
 `gemini-3.5-flash-lite`, 4 by the fallback `gemini-3.1-flash-lite`; median 3.9 s, soundtrack requests 20 s at the median).
 That run predates the latest prompt and tool changes in the table below; with the later check for tool fields in replies, two of its export replies would fail (they name `track_id`).
 
@@ -90,19 +92,21 @@ That run predates the latest prompt and tool changes in the table below; with th
 | A refusal reply contained "[1]" although no licence search ran in that request | Citation numbers without a matching search result in the same run are removed from the final reply (`agent._keep_supported_citations`); the scenario script checks this for every run | unit test `test_reply_keeps_only_citations_returned_by_searches`; 24/24 runs |
 | Contradicting publisher tags were pointed out in only some recommendation replies | The prompt names the cases (for example tagged Action or Intense but predicted calm) and asks for one short clause suggesting to listen first | 6/6 replies |
 | With `deepseek-flash`, contradictions were claimed where there were none: a track predicted at arousal 0.40 was called "predicted calm", and good matches for energetic images got vague notes that their tags "sit against" the prediction | The recommendation tool marks contradictions by one fixed rule (`recommend.tag_conflict`: Action/Aggressive/Driving/Epic/Intense tags with predicted arousal below −0.1, Calming/Peaceful/Relaxed above 0.3, Bouncy/Bright/Happy/Uplifting with valence below −0.1, Dark/Eerie/Sad/Somber/Suspenseful/Unnerving above 0.2); the prompt mentions a contradiction only for marked picks. The rule marks 8 of the 28 tagged catalog tracks, all in the middle of the map | unit tests `test_tag_conflicts_follow_one_fixed_rule`, `test_recommend_tool_and_saved_context_carry_the_tag_conflict`; 6/6 scenario replies mention exactly the marked picks; the three Studio samples get no mention |
-| In follow-ups answered from the saved recommendation (no tool call), DeepSeek once said all five picks were CC BY (one was CC BY-NC) and once gave the arousal gap the wrong direction ("0.06 below the target"; it is 0.06 above), in one run of three | The project context lists the saved picks' licences in one line, and the prompt asks to take each pick's comparison and licence exactly as listed there | unit test `test_recommend_tool_and_saved_context_carry_the_tag_conflict`; 3/3 follow-ups correct in the reviewed run |
+| In follow-ups answered from the saved recommendation (no tool call), DeepSeek once said all five picks were CC BY (one was CC BY-NC) and once gave the arousal gap the wrong direction ("0.06 below the target"; it is 0.06 above), in one run of three | The project context lists the saved picks' licences in one line, and the prompt asks to take each pick's comparison and licence exactly as listed there | unit test `test_recommend_tool_and_saved_context_carry_the_tag_conflict`; 3/3 follow-ups give the right licences and gap directions in the reviewed run |
 | A JSON reply that did not match the expected schema (for example `{}` from image analysis) was returned unparsed, so the request failed instead of trying the fallback model | Such a reply counts as a failed attempt, and the next model answers | unit test `test_json_that_does_not_match_the_schema_moves_to_the_next_model` |
 | Replies named internal fields or tools (`credit_on_screen: false`, `create_video`), and every export reply listed the video and credits file paths (`/api/projects/…/video.mp4`; 3/3 in both models' earlier reviewed runs) although the page shows them as buttons | The prompt asks to say what they mean instead and to write no file paths; the reply written after a failure names the steps in words; the scenario script checks every reply for the tool names, selected fields of the tool results (such as `track_id`, `video_url`, `predicted_arousal`) and file path and name patterns (`/api/`, `/files/`, `.mp4`, `.txt`) (`writes_for_the_user`) | 0/24 replies in the reviewed run; the export replies point to the buttons on the page |
-| In a follow-up, DeepSeek named Breeze On The Meadow (arousal −0.38) as the pick with the lowest predicted arousal; it was Home Was You (−0.44) (1 run of 3, in the run after the file-path fix) | The project context names the calmest, most energetic, saddest and happiest saved pick (`agent.extremes`), and the prompt asks to copy that line instead of comparing numbers | unit test `test_saved_context_names_the_extreme_picks`; 3/3 follow-ups correct, and the refusal replies that label picks this way are all correct |
+| In a follow-up, DeepSeek named Breeze On The Meadow (arousal −0.38) as the pick with the lowest predicted arousal; it was Home Was You (−0.44) (1 run of 3, in the run after the file-path fix) | The project context names the calmest, most energetic, saddest and happiest saved pick (`agent.extremes`), and the prompt asks to copy that line instead of comparing numbers | unit test `test_saved_context_names_the_extreme_picks`; 3/3 follow-ups name the correct calmest track and its arousal, and the refusal replies that label picks this way are all correct |
+| An export reply said the licence requires the credit to appear on screen; CC BY 4.0 asks for credit in any reasonable manner, of which an on-screen credit is one | The prompt describes where the credit actually is and calls the on-screen credit this app's own choice; the scenario script checks every reply (`no_on_screen_requirement`) | `eval/test_scenario_checks.py`; 24/24 runs |
+| A refused BY-NC export was explained only by the track not being among the saved picks, not by its licence (1 run of 3, in the run after the export rule was tightened to saved picks) | The prompt asks to give the licence as the reason when the licence does not allow the use; the scenario check now needs the reply to name the non-commercial licence | 3/3 refusals give the licence |
 | The model failed after saving the recommendation (rate limit), so the reply was lost | The final reply is written from the tool results that already exist, without running any tool again (`agent._finish_reply`) | unit test `test_reply_is_finished_from_existing_results_after_an_action` |
 
 ## Remaining observations
 
-- In the previous reviewed run one follow-up stated a gap correctly and then reversed it in its wording ("its sadness
-  sits a bit below your target"); no reply in this run does so.
-- In the screenshot sequence (`docs/figures/screenshots/`, a separate request on the published images) the export reply says
-  the licence requires the credit to appear on screen; CC BY 4.0 asks for credit in any reasonable manner, of which an
-  on-screen credit is one. Stating the licence's own wording for credit placement in the prompt could reduce this.
+- One follow-up (scenario 6, third round) names the right track with the right values, then says the other picks are 0.15–0.16
+  above the target in arousal; one of them, Breeze On The Meadow, is 0.13 above. Numbers that the model works out itself
+  across several picks are the remaining weak spot; checking every number in a follow-up against the saved record would catch it.
+- One export reply adds, without a citation, that CC BY 4.0 requires attribution. That is correct, but the prompt asks for a
+  citation or no licence statement there; an automatic check for uncited licence statements could be added.
 - DeepSeek fails over to another vendor: its other models cannot read images, so `gemini-3.5-flash-lite` on the Gemini API
   is its fallback. Checked by pointing the DeepSeek client at an unreachable address: image reading and a full agent run
   (licence question with a cited search) completed on Gemini, in 17 s and 37 s including the retries.

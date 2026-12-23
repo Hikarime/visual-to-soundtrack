@@ -68,7 +68,7 @@ def sections(markdown: str) -> list[tuple[str, str]]:
 
 
 def split_long(text: str) -> list[str]:
-    """Split a section into pieces of at most MAX_WORDS words at paragraph boundaries."""
+    """Split a section into pieces of about MAX_WORDS words at paragraph boundaries (a longer paragraph stays whole)."""
     pieces, current = [], []
     for para in [p for p in re.split(r"\n\s*\n", text) if p.strip()]:
         words = para.split()

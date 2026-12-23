@@ -96,7 +96,7 @@ CC BY 4.0; the others are public domain or CC0.
 
 | Image | Creator | Kind | Licence | Source |
 |---|---|---|---|---|
-| Melancholy | Edvard Munch, 1892 | painting | Public domain (painting); photograph CC BY 4.0, Nasjonalmuseet | <https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_-_NG.M.02813_-_National_Museum_of_Art,_Architecture_and_Design.jpg> |
+| Melancholy | Edvard Munch, 1892 | painting | Public domain (painting); photograph CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Nasjonalmuseet | <https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_-_NG.M.02813_-_National_Museum_of_Art,_Architecture_and_Design.jpg> |
 | Bal du moulin de la Galette | Pierre-Auguste Renoir, 1876 | painting | Public domain | <https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg> |
 | Fireworks display at night | IIP Photo Archive | photograph | CC0 1.0 | <https://commons.wikimedia.org/wiki/File:Fireworks_display_at_night.jpg> |
 

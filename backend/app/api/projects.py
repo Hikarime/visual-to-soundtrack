@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import shutil
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -30,6 +31,8 @@ async def create_project(
     image: UploadFile = File(..., description="JPG, PNG or WebP, up to 10 MB"),
     intent: str = Form("", max_length=500, description="Optional: the mood or feeling you want"),
     use: str = Form("personal", description="personal, noncommercial or commercial"),
+    image_credit: str = Form("", max_length=500, description="Optional: the image's own credit (creator, source, "
+                             "license), written into the credits file of an exported video"),
 ) -> dict:
     """Stores the image (sent for analysis to the configured chat model: the DeepSeek API, OpenRouter or the
     Gemini API, as `/api/health` reports) and returns the target emotion."""
@@ -40,21 +43,24 @@ async def create_project(
     data = await image.read(media.MAX_IMAGE_BYTES + 1)  # never read more than the limit
     try:
         img_bytes, mime = await run_in_threadpool(media.save_image, data, folder / "image.jpg")
-    except media.MediaError as e:
-        raise HTTPException(422, str(e)) from e
-    try:
         analysis = await run_in_threadpool(image_analysis.analyze, img_bytes, mime, intent)
-    except llm.LLMUnavailable as e:
-        raise HTTPException(502, f"LLM unavailable: {e}") from e
-    doc = {"_id": project_id, "created_at": db.now(), "intent": intent, "use": use,
-           "image": f"/api/projects/{project_id}/image", "analysis": analysis}
-    await db.database().projects.insert_one(doc)
+        doc = {"_id": project_id, "created_at": db.now(), "intent": intent, "use": use,
+               "image": f"/api/projects/{project_id}/image", "image_credit": " ".join(image_credit.split()),
+               "analysis": analysis}
+        await db.database().projects.insert_one(doc)
+    except Exception as e:  # no project was created, so its image is not kept either
+        shutil.rmtree(folder, ignore_errors=True)
+        if isinstance(e, media.MediaError):
+            raise HTTPException(422, str(e)) from e
+        if isinstance(e, llm.LLMUnavailable):
+            raise HTTPException(502, f"LLM unavailable: {e}") from e
+        raise
     return _public(doc)
 
 
 @router.get("", summary="List recent projects")
-async def list_projects(limit: int = 20) -> list[dict]:
-    cursor = db.database().projects.find({}, sort=[("created_at", -1)], limit=min(limit, 100))
+async def list_projects(limit: int = Query(20, ge=1, le=100)) -> list[dict]:
+    cursor = db.database().projects.find({}, sort=[("created_at", -1)], limit=limit)
     return [_public(d) async for d in cursor]
 
 
@@ -129,8 +135,10 @@ async def project_image(project_id: str) -> FileResponse:
 async def project_file(project_id: str, name: str) -> FileResponse:
     if name not in {"video.mp4", "attribution.txt"}:
         raise HTTPException(404, "unknown file")
-    path = _project_dir(project_id) / name
-    if not path.is_file():
+    video = (await _project(project_id)).get("video") or {}
+    files = media.export_files(_project_dir(project_id), video.get("export_id"))
+    path = files[0] if name == "video.mp4" else files[1]
+    if not video or not path.is_file():
         raise HTTPException(404, "file not created yet")
     media_type = "video/mp4" if name.endswith(".mp4") else "text/plain; charset=utf-8"
     return FileResponse(path, media_type=media_type, filename=name)

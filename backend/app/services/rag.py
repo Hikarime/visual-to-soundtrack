@@ -1,7 +1,7 @@
 """Retrieval-augmented answers about Creative Commons licenses.
 
 Index: rag/index/chunks.jsonl (chunks + precomputed Gemini embeddings) is loaded into Qdrant on
-first start. Query: embed the question -> cosine top-k in Qdrant -> Gemini answers only from the
+first start. Query: embed the question -> cosine top-k in Qdrant -> the chat model answers only from the
 retrieved passages plus the app's labelled export rules, citing passages by number.
 """
 

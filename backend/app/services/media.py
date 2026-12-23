@@ -196,16 +196,32 @@ def _ffmpeg_command(work: Path, audio: Path, start_s: float, duration_s: float, 
             str(Path(out).resolve())]
 
 
-def attribution_text(track: dict, start_s: float, duration_s: float, on_screen: bool = True) -> str:
+def export_files(folder: Path, export_id: str | None) -> tuple[Path, Path]:
+    """The video and credits file of one export (records without an id use the plain names)."""
+    part = f".{export_id}" if export_id else ""
+    return folder / f"video{part}.mp4", folder / f"attribution{part}.txt"
+
+
+def remove_files(paths: tuple[Path, ...]) -> None:
+    for path in paths:
+        try:
+            path.unlink(missing_ok=True)
+        except OSError as e:  # e.g. still being downloaded on Windows; a leftover file is harmless
+            log.warning("could not remove %s: %s", path.name, e)
+
+
+def attribution_text(track: dict, start_s: float, duration_s: float, on_screen: bool = True,
+                     image_credit: str = "") -> str:
     lic = track["license"]
     return (
-        "Visual-to-Soundtrack: music credits\n\n"
+        "Visual-to-Soundtrack: credits\n\n"
         f"{track['attribution']}\n\n"
         f"Title: {track['title']}\nArtist: {track['artist']}\nSource: {track['source_page']}\n"
         f"License: {lic['name']} ({lic['url']})\n"
         f"Changes: excerpt {start_s:.0f}s-{start_s + duration_s:.0f}s, synchronized with a still image, "
         "fade-in and fade-out added" + ("; the video shows this credit at the end" if on_screen else "") + ".\n"
         + ("" if on_screen else "The video has no on-screen credit: publish this credit with it.\n") + "\n"
-        "Image: provided by the user.\n"
+        + (f"Image: {image_credit}\nImage changes: fitted to the video frame, slow push-in, fades.\n" if image_credit
+           else "Image: provided by the user; add its credit here if its license asks for one.\n") +
         "License checks in this app are an aid, not legal advice.\n"
     )

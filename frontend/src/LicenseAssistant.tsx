@@ -1,7 +1,7 @@
 // License Q&A over the Creative Commons documents (RAG): answer, numbered sources, retrieved passages.
 
 import { useState } from 'react'
-import { api, explain, type QAResult } from './api'
+import { api, APP_RULES, explain, type QAResult } from './api'
 import { Markdown } from './Markdown'
 
 const EXAMPLES = [
@@ -30,7 +30,7 @@ export function LicenseAssistant() {
   return (
     <main className="page license">
       <h1>Ask about a music license</h1>
-      <p className="lede">Answers come only from 14 official Creative Commons documents, and every claim names its source. They are an aid, not legal advice.</p>
+      <p className="lede">Answers are drawn from 14 official Creative Commons documents and this app’s export rules, with numbered sources you can open. They are an aid, not legal advice.</p>
       <form className="ask big" onSubmit={(e) => { e.preventDefault(); void ask(question) }}>
         <label htmlFor="question">Your question</label>
         <div className="row">
@@ -53,6 +53,7 @@ export function LicenseAssistant() {
             {result.citations.map((c) => (
               <li key={c.ref}>[{c.ref}] <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.section}</li>
             ))}
+            {result.answer.includes('[APP RULES]') && <li>[APP RULES] {APP_RULES}</li>}
           </ul>
           <details className="retrieved">
             <summary>Passages the answer was drawn from ({result.retrieved.length})</summary>

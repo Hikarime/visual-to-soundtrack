@@ -67,7 +67,9 @@ export const exportUrl = (url: string, v: Video) =>
 
 export type Health = { chat_provider: string; chat_model: string; chat_fallbacks?: string[]; video_credit: boolean }
 
-export type Step = { tool: string; args: Record<string, unknown>; ok: boolean; ms: number; error?: string }
+export type Step = { tool: string; args: Record<string, unknown>; ok: boolean; ms: number; error?: string
+  start_ms?: number  // since the run began; missing in records saved before it was kept
+}
 
 export type LicenseAnswer = { answer: string; citations: Citation[]; licenses: string[]; insufficient_context: boolean }
 
@@ -88,6 +90,7 @@ export type Project = {
   intent: string
   use: Use
   image: string
+  image_credit?: string
   analysis: Analysis
   recommendation?: {
     summary: string
@@ -165,11 +168,12 @@ export const api = {
   moods: () => call<Record<string, VA>>('/api/moods'),
   predict: (track_ids: string[]) =>
     call<{ predictions: (VA & { track_id: string })[] }>('/api/predict', json({ track_ids })),
-  createProject: (image: File, intent: string, use: Use) => {
+  createProject: (image: File, intent: string, use: Use, imageCredit: string) => {
     const form = new FormData()
     form.append('image', image)
     form.append('intent', intent)
     form.append('use', use)
+    form.append('image_credit', imageCredit)
     return call<Project>('/api/projects', { method: 'POST', body: form })
   },
   project: (id: string) => call<Project>(`/api/projects/${encodeURIComponent(id)}`),
@@ -188,6 +192,9 @@ export const USES: { id: Use; label: string }[] = [
   { id: 'noncommercial', label: 'Non-commercial' },
   { id: 'commercial', label: 'Commercial' },
 ]
+
+/** The app's export rules (backend licensing.py), shown as the source behind [APP RULES]. */
+export const APP_RULES = 'This app’s own export rules: CC BY and CC0 tracks for any use; CC BY-NC tracks for personal or non-commercial use only, personal use counting as non-commercial. CC BY and CC BY-NC tracks need attribution, and CC0 tracks are credited too. Tracks under other licenses are explained but not exported. Setting music to a still image is treated as making an adaptation.'
 
 export const licenseLabel = (code: string) =>
   ({ 'CC-BY-4.0': 'CC BY 4.0', 'CC-BY-NC-4.0': 'CC BY-NC 4.0', 'CC0-1.0': 'CC0 1.0' })[code] ?? code

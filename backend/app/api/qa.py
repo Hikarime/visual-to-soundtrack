@@ -18,8 +18,8 @@ log = logging.getLogger(__name__)
 async def qa(req: QARequest) -> QAResponse:
     """Answer a Creative Commons licensing question from the official CC documents.
 
-    The question is embedded, the 5 most similar passages are retrieved from Qdrant, and the chat model
-    answers using only those passages (cited as [n]) and the app's labelled export rules.
+    The question is embedded, 5 passages are retrieved from Qdrant (when a license is named, from its
+    own deed and legal code plus general guidance; otherwise the 5 most similar), and the chat model answers using only those passages (cited as [n]) and the app's labelled export rules.
     """
     try:
         result = await run_in_threadpool(rag.answer, req.question)
