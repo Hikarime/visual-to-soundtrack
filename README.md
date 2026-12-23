@@ -106,7 +106,7 @@ backend/     FastAPI app, agent, tests
 frontend/    React app
 scripts/     catalog audio download, attribution list, architecture diagram, release checks, screenshots
 eval/        evaluation scripts and their results
-docs/        figures and result tables
+docs/        figures, result tables and context from published studies
 ```
 
 The implementation plan is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
