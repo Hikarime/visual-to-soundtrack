@@ -11,24 +11,36 @@ Course project for **SWE402 Data Mining**.
 ## Architecture
 
 ```
-┌────────────┐  /api   ┌──────────────────────────────────────────────┐
-│  frontend  │ ──────► │  backend (FastAPI)                           │
-│ React+nginx│         │   /api/predict  music-emotion model (joblib) │
-└────────────┘         │   /api/qa       RAG ───────────────► qdrant  │
-                       │   /api/agent    LangGraph agent ─► LLM API   │
-                       │   /api/projects /api/tracks /api/moods       │
-                       │   /api/health                                │
-                       │   FFmpeg (image + music → MP4)               │
-                       └───────────────────────┬──────────────────────┘
-                                               ▼
-                                             mongo
+browser
+   │  http://localhost:8080
+   ▼
+┌──────────────────────────┐
+│ frontend (nginx + React) │
+└──┬───────────────────────┘
+   │  /api, /docs
+   ▼
+┌────────────────────────────────────────────────────────────────┐
+│ backend (FastAPI)                                              │
+│                                                                │
+│ /api/projects  image analysis: mood words, target              ├─► LLM API
+│                                                                │
+│ /api/agent     LangGraph agent                                 ├─► LLM API
+│   ├─ recommend_music ──────────► /api/predict, joblib model    │
+│   ├─ search_license_knowledge ─► RAG, shared with /api/qa      ├─► qdrant, LLM API
+│   ├─ save_project ─────────────► project record                ├─► mongo
+│   └─ create_video ─────────────► FFmpeg, MP4 and credits       ├─► media volume
+│                                                                │
+│ /api/predict, /api/qa, /api/agent: requests and results        ├─► mongo
+└────────────────────────────────────────────────────────────────┘
 ```
+
+The LLM API is a hosted service outside Docker: DeepSeek, Gemini or OpenRouter. Gemini also embeds the questions for the search in Qdrant.
 
 | Container | Role |
 |---|---|
-| `frontend` | React + Vite + TypeScript UI served by nginx; proxies `/api` to the backend |
+| `frontend` | React + Vite + TypeScript UI served by nginx; proxies `/api` and `/docs` to the backend |
 | `backend` | FastAPI: prediction, RAG, agent, media rendering |
-| `mongo` | Application data: projects, agent runs, predictions |
+| `mongo` | Application data: projects, agent runs, predictions, license answers |
 | `qdrant` | Vector database for the license-document index |
 
 Offline steps, which are not part of the running app: DEAM feature extraction, model training (notebook), catalog feature extraction, and document collection.
