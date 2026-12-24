@@ -105,6 +105,8 @@ def test_empty_model_output_raises_llm_unavailable(monkeypatch):
     ("CC BY 4.0", {"CC-BY-4.0"}), ("CC-BY-NC-4.0", {"CC-BY-NC-4.0"}), ("Can I use CC BY-ND music?", {"CC-BY-ND-4.0"}),
     ("CC BY-SA vs CC BY", {"CC-BY-SA-4.0", "CC-BY-4.0"}), ("a CC0 track", {"CC0-1.0"}), ("What is fair use?", set()),
     ("CC BY-NC-SA 4.0", {"CC-BY-NC-4.0", "CC-BY-SA-4.0"}), ("CC BY-NC-ND", {"CC-BY-NC-4.0", "CC-BY-ND-4.0"}),
+    ("Is CC BY safe for commercial use?", {"CC-BY-4.0"}), ("Can I use CC BY samples?", {"CC-BY-4.0"}),
+    ("CC BY4.0", {"CC-BY-4.0"}), ("CC BY-NC4.0", {"CC-BY-NC-4.0"}), ("CC-BY-NC-SA4.0", {"CC-BY-NC-4.0", "CC-BY-SA-4.0"}),
 ])
 def test_detect_licenses(text, codes):
     assert rag.detect_licenses(text) == codes
@@ -128,6 +130,18 @@ def test_retrieve_filters_by_licence_but_keeps_general_documents(monkeypatch):
     rag.retrieve("BY vs BY-NC?", licenses={"CC-BY-4.0", "CC-BY-NC-4.0"})
     assert [(f.must[0].match.any, n) for f, n in filters[:2]] == [(["CC-BY-4.0"], 2), (["CC-BY-NC-4.0"], 2)]
     assert filters[2][1] == 1
+
+
+def test_naming_all_five_licences_never_searches_with_a_limit_of_zero(monkeypatch):
+    monkeypatch.undo()  # the real retrieve()
+    monkeypatch.setattr(rag, "_ready", True)
+    monkeypatch.setattr(llm, "embed", lambda texts, task_type=None: [[0.0] * 768])
+    limits = []
+    monkeypatch.setattr(rag, "_search", lambda vector, flt, limit: limits.append(limit) or [{"score": 1.0}] * limit)
+    question = "Compare CC BY, CC BY-SA, CC BY-NC, CC BY-ND and CC0."
+    codes = rag.detect_licenses(question)
+    assert codes == set(rag.LICENSE_NAMES)
+    assert len(rag.retrieve(question, licenses=codes)) == rag.TOP_K and limits == [1] * 5
 
 
 def test_answer_reports_the_licence_it_searched(monkeypatch):

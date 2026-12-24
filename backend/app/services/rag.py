@@ -158,20 +158,21 @@ def ensure_index(attempts: int = 10, wait_s: float = 3.0) -> int:
 
 # The legal codes of the CC licences are nearly identical, so a question about one licence must only
 # retrieve that licence's own documents (plus general documents such as the FAQ).
+# "(?![a-z])" ends a name before a version ("BY-NC4.0") but not inside a word ("CC BY samples").
 LICENSE_PATTERNS = {
     # NC-SA / NC-ND have no documents of their own here: they match both of their parts.
-    "CC-BY-NC-4.0": r"\bBY[ -]?NC\b|non-?commercial licen[cs]e",
-    "CC-BY-SA-4.0": r"\bBY[ -]?SA\b|\bNC[ -]?SA\b|share-?alike",
-    "CC-BY-ND-4.0": r"\bBY[ -]?ND\b|\bNC[ -]?ND\b|no-?deriv",
+    "CC-BY-NC-4.0": r"\bBY[ -]?NC(?![a-z])|non-?commercial licen[cs]e",
+    "CC-BY-SA-4.0": r"\bBY[ -]?SA(?![a-z])|\bNC[ -]?SA(?![a-z])|share-?alike",
+    "CC-BY-ND-4.0": r"\bBY[ -]?ND(?![a-z])|\bNC[ -]?ND(?![a-z])|no-?deriv",
     "CC0-1.0": r"\bCC[ -]?0\b|\bCC[ -]?zero\b",
-    "CC-BY-4.0": r"\bCC[ -]?BY\b(?![ -]?(NC|SA|ND))|\battribution 4\.0\b",
+    "CC-BY-4.0": r"\bCC[ -]?BY(?![a-z])(?![ -]?(NC|SA|ND)(?![a-z]))|\battribution 4\.0\b",
 }
 
 
 LICENSE_NAMES = {"CC-BY-4.0": "CC BY 4.0", "CC-BY-NC-4.0": "CC BY-NC 4.0", "CC-BY-SA-4.0": "CC BY-SA 4.0",
                  "CC-BY-ND-4.0": "CC BY-ND 4.0", "CC0-1.0": "CC0 1.0"}
 OWN_DOCS_K = 3  # with a licence named: passages from its own deed/legal code, plus general guidance
-COMPOUND = re.compile(r"\bNC[ -]?(SA|ND)\b", re.I)  # licences without their own documents in this index
+COMPOUND = re.compile(r"\bNC[ -]?(SA|ND)(?![a-z])", re.I)  # licences without their own documents in this index
 
 
 def detect_licenses(text: str) -> set[str]:
@@ -205,8 +206,11 @@ def retrieve(question: str, k: int = TOP_K, licenses: set[str] | None = None) ->
     for code in codes:
         flt = models.Filter(must=[models.FieldCondition(key="license", match=models.MatchAny(any=[code]))])
         own += _search(vector, flt, per_licence)
+    rest = k - len(codes) * per_licence
+    if rest <= 0:  # all five licences named: one passage each fills every slot, and Qdrant rejects a limit of 0
+        return own[:k]
     general = models.Filter(must=[models.IsNullCondition(is_null=models.PayloadField(key="license"))])
-    return own + _search(vector, general, k - per_licence * len(codes))
+    return own + _search(vector, general, rest)
 
 
 def licence_query(question: str, license_code: str | None = None) -> tuple[str, set[str]]:

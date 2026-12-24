@@ -2,8 +2,9 @@
 
 Chat requests go to the native DeepSeek API, the native Gemini API or OpenRouter (DeepSeek and OpenRouter are
 OpenAI-compatible), as LLM_PROVIDER selects. Each call tries the configured models in order (with DeepSeek, its
-Gemini fallback goes to the Gemini API); a model is retried twice with growing back-off on 429/5xx before moving
-to the next one. Callers get the same response attributes (text, parsed, model_version) from all of them.
+Gemini fallback goes to the Gemini API). A model is retried twice with growing back-off on 429/5xx or a lost
+connection; after a timeout the next model is tried at once. Callers get the same response attributes (text,
+parsed, model_version) from all of them.
 Embeddings always use the native Gemini API, so the RAG index does not depend on the chat provider.
 """
 
@@ -21,6 +22,7 @@ from functools import lru_cache
 from typing import Any
 
 import httpx
+import httpx2
 import openai
 from google import genai
 from google.genai import errors, types
@@ -32,6 +34,7 @@ log = logging.getLogger(__name__)
 RETRIES_PER_MODEL = 2
 BACKOFF_SECONDS = (2, 5)
 CHAT_TIMEOUT_S = 120
+AGENT_TIMEOUT_S = 60  # one step of the agent; its client repeats a timed-out request, and a run has several steps
 # Output cap per request (OpenRouter and DeepSeek). OpenRouter checks each in-flight request against the remaining credit using an
 # estimate based on max_tokens (a fixed estimate without it), so with a low balance parallel requests were
 # refused (HTTP 402) although each costs a few cents. Replies here are short (JSON image reading, a cited
@@ -80,7 +83,7 @@ def client() -> genai.Client:
     key = get_settings().gemini_api_key
     if not key:
         raise LLMUnavailable("GEMINI_API_KEY is not set")
-    return genai.Client(api_key=key)
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=CHAT_TIMEOUT_S * 1000))  # milliseconds
 
 
 @shared
@@ -107,6 +110,9 @@ def deepseek_client() -> openai.OpenAI:
 DEEPSEEK_EXTRA = {"thinking": {"type": "disabled"}}
 
 RETRYABLE = {408, 409, 429}
+# The Gemini SDK passes on its HTTP library's own errors for a timeout or a lost connection.
+TRANSPORT_ERRORS = (httpx.TransportError, httpx2.TransportError)
+TIMEOUTS = (httpx.TimeoutException, httpx2.TimeoutException, openai.APITimeoutError)
 
 
 _catalogue: dict[str, frozenset[str]] | None = None
@@ -140,7 +146,7 @@ def _status(e: Exception) -> int:
         return e.code or 0
     if isinstance(e, openai.APIStatusError):
         return e.status_code
-    if isinstance(e, openai.APIConnectionError):  # includes timeouts
+    if isinstance(e, (openai.APIConnectionError, *TRANSPORT_ERRORS)):
         return 503
     return 0
 
@@ -151,8 +157,10 @@ def _with_fallback(call, models: list[str]):
         for attempt in range(RETRIES_PER_MODEL + 1):
             try:
                 return call(model)
-            except (errors.APIError, openai.APIError, EmptyReply) as e:
+            except (errors.APIError, openai.APIError, EmptyReply, *TRANSPORT_ERRORS) as e:
                 last = e
+                if isinstance(e, TIMEOUTS):
+                    break  # waiting again could outlast the proxy's limit (600 s): try the next model
                 code = _status(e)
                 if not (code in RETRYABLE or 500 <= code < 600):
                     break  # e.g. 400/404: this model cannot serve the request, try the next one
@@ -291,7 +299,10 @@ def generate(contents, config: types.GenerateContentConfig | None = None):
             return _openrouter_generate(model, contents, config)
         if provider == "deepseek":
             return _deepseek_generate(model, contents, config)
-        return client().models.generate_content(model=model, contents=contents, config=config)
+        resp = client().models.generate_content(model=model, contents=contents, config=config)
+        if config and config.response_schema and resp.parsed is None:  # cut off or malformed: use another model
+            raise EmptyReply("the reply does not match the expected structure", code=400)
+        return resp
 
     return _with_fallback(call, settings.chat_models)
 

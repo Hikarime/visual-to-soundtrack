@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import subprocess
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -257,6 +258,23 @@ def test_license_tool_numbers_citations_across_searches(monkeypatch):
     assert [c["ref"] for c in a["citations"]] == [1, 2] and a["answer"].endswith("[1]; see [2].")
     assert [c["ref"] for c in b["citations"]] == [3, 4] and b["answer"] == "CC-BY-NC-4.0 needs credit [3]; see [4]."
     assert b["licenses"] == ["CC-BY-NC-4.0"]
+
+
+def test_parallel_licence_lookups_never_share_a_citation_number(monkeypatch):
+    import concurrent.futures
+
+    class SlowState(dict):
+        """Widens the moment between reading the last number and writing the next one."""
+        def get(self, key, default=None):
+            value = super().get(key, default)
+            time.sleep(0.005)
+            return value
+
+    monkeypatch.setattr(rag, "answer", _fake_rag)
+    lookup = _tools(None, [], SlowState())["search_license_knowledge"]
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        answers = list(pool.map(lambda i: lookup.invoke({"question": f"q{i}", "license_code": "CC-BY-4.0"}), range(6)))
+    assert sorted(c["ref"] for a in answers for c in a["citations"]) == list(range(1, 13))
 
 
 def test_create_video_refuses_license_that_does_not_fit_use(fake_db):
@@ -698,7 +716,8 @@ def test_run_reports_unsaved_when_the_target_moved_before_it_finished(monkeypatc
     assert agent.NOT_CURRENT_NOTE in out["reply"] and agent.SAVED_NOTE not in out["reply"]
 
 
-def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch):
+@pytest.mark.parametrize("reason", ["length", "MAX_TOKENS"])  # OpenAI-compatible APIs, Gemini API
+def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch, reason):
     two_models = get_settings().model_copy(update={"llm_provider": "gemini", "gemini_model": "first",
                                                    "gemini_fallback_models": "second"})
     monkeypatch.setattr(agent, "get_settings", lambda: two_models)
@@ -706,7 +725,7 @@ def test_a_reply_cut_off_at_the_output_limit_moves_to_the_next_model(monkeypatch
 
     def factory(model):
         used.append(model)
-        cut = AIMessage(content="Half an ans", response_metadata={"finish_reason": "length"})
+        cut = AIMessage(content="Half an ans", response_metadata={"finish_reason": reason})
         return _ScriptedModel(messages=iter([cut] if len(used) == 1 else [AIMessage(content="A whole answer.")]))
 
     monkeypatch.setattr(agent, "_chat_model", factory)

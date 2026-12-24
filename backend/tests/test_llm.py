@@ -4,6 +4,7 @@ import time
 from types import SimpleNamespace
 
 import httpx
+import httpx2
 import openai
 import pytest
 from google.genai import types
@@ -170,7 +171,7 @@ def test_agent_uses_an_openai_compatible_model_for_openrouter(monkeypatch):
     assert isinstance(model, agent.ChatOpenAI)
     assert model.model_name == "google/gemini-3.5-flash-lite"
     assert str(model.openai_api_base) == "https://openrouter.ai/api/v1"
-    assert model.request_timeout == llm.CHAT_TIMEOUT_S
+    assert model.request_timeout == llm.AGENT_TIMEOUT_S
 
 
 def test_agent_reports_a_missing_openrouter_key(monkeypatch):
@@ -341,3 +342,74 @@ def test_gemini_fallback_of_deepseek_needs_the_gemini_key():
     odd = Settings(_env_file=None, deepseek_api_key="d", gemini_api_key="g", deepseek_model="gemini-x")
     assert odd.provider_of("gemini-x") == "deepseek"
 
+
+def _hanging_server():
+    """A local server that accepts connections and never answers."""
+    import socket
+    server = socket.create_server(("127.0.0.1", 0), backlog=16)
+    return server, f"http://127.0.0.1:{server.getsockname()[1]}"
+
+
+def test_a_hanging_gemini_request_times_out_and_the_next_model_is_tried(monkeypatch):
+    from google import genai
+    server, url = _hanging_server()
+    with server:
+        hanging = genai.Client(api_key="test", http_options=types.HttpOptions(
+            base_url=url, timeout=200, client_args={"trust_env": False}))  # never through a proxy
+        tried = []
+
+        class Models:
+            def generate_content(self, model, **kw):
+                tried.append(model)
+                if model == "gemini-3.5-flash-lite":
+                    return hanging.models.generate_content(model=model, **kw)
+                return SimpleNamespace(text="ok", parsed=None, model_version=model)
+
+        monkeypatch.setattr(llm, "get_settings", lambda: _settings(
+            llm_provider="gemini", gemini_api_key="g", gemini_model="gemini-3.5-flash-lite",
+            gemini_fallback_models="gemini-3.1-flash-lite"))
+        monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(models=Models()))
+        monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+        assert llm.generate("hi").model_version == "gemini-3.1-flash-lite"
+        assert tried == ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]  # no second wait on the same model
+
+
+@pytest.mark.parametrize("error", [httpx.ConnectError("refused"), httpx2.ReadTimeout("timed out")])
+def test_a_lost_gemini_connection_is_reported_as_unavailable(monkeypatch, error):
+    def fail(**kw):
+        raise error
+    monkeypatch.setattr(llm, "get_settings", lambda: _settings(llm_provider="gemini", gemini_api_key="g"))
+    monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(models=SimpleNamespace(embed_content=fail)))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    with pytest.raises(llm.LLMUnavailable):
+        llm.embed(["question"])
+
+
+def test_an_unusable_structured_gemini_reply_goes_to_the_next_model(monkeypatch):
+    class Shape(BaseModel):
+        word: str
+
+    tried = []
+
+    def reply(model, contents, config):
+        tried.append(model)
+        parsed = None if len(tried) == 1 else Shape(word="calm")  # the SDK gives None for JSON it cannot parse
+        return SimpleNamespace(text="{", parsed=parsed, model_version=model)
+
+    monkeypatch.setattr(llm, "get_settings", lambda: _settings(
+        llm_provider="gemini", gemini_api_key="g", gemini_model="first", gemini_fallback_models="second"))
+    monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(models=SimpleNamespace(generate_content=reply)))
+    config = types.GenerateContentConfig(response_mime_type="application/json", response_schema=Shape)
+    assert llm.generate("hi", config).parsed.word == "calm" and tried == ["first", "second"]
+
+
+def test_gemini_clients_have_a_request_timeout(monkeypatch):
+    settings = _settings(llm_provider="gemini", gemini_api_key="g")
+    monkeypatch.setattr(llm, "get_settings", lambda: settings)
+    monkeypatch.setattr(agent, "get_settings", lambda: settings)
+    llm.client.cache_clear()
+    try:
+        assert llm.client()._api_client._http_options.timeout == llm.CHAT_TIMEOUT_S * 1000
+        assert agent._chat_model("gemini-3.5-flash-lite").timeout == llm.AGENT_TIMEOUT_S
+    finally:
+        llm.client.cache_clear()

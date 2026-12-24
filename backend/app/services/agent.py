@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 import time
 import uuid
 from collections.abc import Callable
@@ -103,6 +104,7 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
                 predict_fn: Callable[[list[str]], list[dict]] | None = None, image_rights: bool = True) -> list:
     predict_fn = predict_fn or _http_predict
     run_start = time.perf_counter()
+    ref_lock = threading.Lock()  # licence lookups can run in parallel and share one citation count
 
     def traced(name: str, args: dict, fn):
         start = time.perf_counter()
@@ -156,9 +158,10 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
             ans = rag.answer(question, license_code or None)
             # Renumber citations so numbers stay unique across all searches in this run.
             mapping = {}
-            for c in ans["citations"]:
-                state["next_ref"] = state.get("next_ref", 0) + 1
-                mapping[c["ref"]] = state["next_ref"]
+            with ref_lock:
+                for c in ans["citations"]:
+                    state["next_ref"] = state.get("next_ref", 0) + 1
+                    mapping[c["ref"]] = state["next_ref"]
 
             def renumber(m: re.Match) -> str:
                 nums = [mapping[int(n)] for n in m.group(1).split(",") if int(n) in mapping]
@@ -365,7 +368,7 @@ def _chat_model(model: str):
         if not s.deepseek_api_key:
             raise llm.LLMUnavailable("DEEPSEEK_API_KEY is not set")
         return ChatOpenAI(model=model, api_key=s.deepseek_api_key, base_url=s.deepseek_base_url, temperature=0.2,
-                          max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2, timeout=llm.CHAT_TIMEOUT_S,
+                          max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2, timeout=llm.AGENT_TIMEOUT_S,
                           extra_body=llm.DEEPSEEK_EXTRA)
     if provider == "openrouter":
         if not s.openrouter_api_key:
@@ -374,8 +377,9 @@ def _chat_model(model: str):
         return ChatOpenAI(model=model_id, api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
                           temperature=0.2 if llm.openrouter_supports(model_id, "temperature") else None,
                           max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2,
-                          timeout=llm.CHAT_TIMEOUT_S)
-    return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2)
+                          timeout=llm.AGENT_TIMEOUT_S)
+    return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2,
+                                  timeout=llm.AGENT_TIMEOUT_S)
 
 
 def _keep_supported_citations(reply: str, state: dict) -> str:
@@ -474,7 +478,7 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
             reply = _text(final).strip()
             if not reply:
                 raise RuntimeError("the model returned an empty answer")
-            if (getattr(final, "response_metadata", None) or {}).get("finish_reason") == "length":
+            if (getattr(final, "response_metadata", None) or {}).get("finish_reason") in ("length", "MAX_TOKENS"):
                 raise RuntimeError("the reply was cut off at the output limit")  # never save a partial reply
             served = (getattr(final, "response_metadata", None) or {}).get("model_name", model)
             return _keep_explanation(project, state, _result(reply, trace, state, served))

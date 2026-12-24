@@ -615,11 +615,11 @@ function Caption({ track }: { track: Rec }) {
     if (p >= 1) { a.pause(); a.currentTime = track.segment_start_s; setPos(0); return }
     setPos(Math.max(0, p))
   }
-  const seek = (i: number) => {
+  const seek = (to: number) => {  // to: share of the excerpt, 0 to 1
     const a = audio.current
     if (!a) return
-    a.currentTime = track.segment_start_s + (i / Math.max(peaks.length, 1)) * track.segment_seconds
-    setPos(i / Math.max(peaks.length, 1))
+    a.currentTime = track.segment_start_s + to * track.segment_seconds
+    setPos(to)
   }
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
@@ -635,7 +635,7 @@ function Caption({ track }: { track: Rec }) {
         </button>
         <div className="wave" aria-hidden="true">
           {(peaks.length ? peaks : Array.from({ length: 96 }, () => 0.08)).map((p, i, all) => (
-            <span key={i} onClick={() => seek(i)} className={i / all.length < pos ? 'played' : ''} style={{ height: `${Math.round(10 + p * 90)}%` }} />
+            <span key={i} onClick={() => seek(i / all.length)} className={i / all.length < pos ? 'played' : ''} style={{ height: `${Math.round(10 + p * 90)}%` }} />
           ))}
         </div>
         <span className="num time">{fmt(pos * track.segment_seconds)} / {fmt(track.segment_seconds)}</span>
