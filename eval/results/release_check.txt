@@ -1,6 +1,6 @@
 Release acceptance of the published images (fresh folder: docker-compose.yml + .env only, images pulled from Docker Hub without signing in, empty volumes)
-hikarime/visual-to-soundtrack-backend "sha256:0e2c7a852a92e08aa8fda605ff42bd08eb11e0cc5df7707c0f2a27492e941625"
-hikarime/visual-to-soundtrack-frontend "sha256:06025ac50d3e078bde3081c3fb693db30ae3d2239863667621fcd6b78b747d71"
+hikarime/visual-to-soundtrack-backend "sha256:c17e77e4f86d9ac46955c26bb79de7dfa2bf68c7e458d70d402dcc0c68718f92"
+hikarime/visual-to-soundtrack-frontend "sha256:16bb006bdbe03db9dd772d6edbd3e4ec512ac197dc882441f139d6c7dd39d86a"
 --- full check
 PASS  health  {"model": true, "catalog_tracks": 37, "chat_provider": "DeepSeek API", "chat_model": "deepseek-flash", "chat_fallbacks": ["Gemini API (gemini-3.5-flash-lite)"], "video_credit": true, "mongo": true, "rag_chunks": 245}
 PASS  OpenAPI documents predict, qa, agent
@@ -15,12 +15,12 @@ PASS  audio preview answers range requests
 PASS  create noncommercial project
       target (noncommercial): {'valence': -0.1, 'arousal': -0.5}
 PASS  create commercial project
-      target (commercial): {'valence': -0.1, 'arousal': -0.5}
-PASS  agent recommends and saves (noncommercial)  6.0 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (noncommercial)  6 numbers used, 6 returned
+      target (commercial): {'valence': -0.087, 'arousal': -0.503}
+PASS  agent recommends and saves (noncommercial)  5.7 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (noncommercial)  6 numbers used, 8 returned
 PASS  non-commercial project keeps BY-NC tracks eligible  37 eligible
-PASS  agent recommends and saves (commercial)  5.6 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (commercial)  3 numbers used, 3 returned
+PASS  agent recommends and saves (commercial)  5.5 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (commercial)  4 numbers used, 4 returned
 PASS  commercial project excludes every BY-NC track  3 of 3 excluded, 34 eligible
 PASS  target moved on the map (old matches cleared)
 PASS  matches found for the moved target  {'valence': 0.45, 'arousal': -0.4}
