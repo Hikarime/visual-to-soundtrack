@@ -22,13 +22,15 @@ browser
 ┌────────────────────────────────────────────────────────────────┐
 │ backend (FastAPI)                                              │
 │                                                                │
-│ /api/projects  image analysis: mood words, target              ├─► LLM API
+│ /api/projects  image analysis: weighted mood words             ├─► LLM API
+│                target and project                              ├─► mongo
+│                uploaded image                                  ├─► media volume
 │                                                                │
 │ /api/agent     LangGraph agent                                 ├─► LLM API
 │   ├─ recommend_music ──────────► /api/predict, joblib model    │
 │   ├─ search_license_knowledge ─► RAG, shared with /api/qa      ├─► qdrant, LLM API
 │   ├─ save_project ─────────────► project record                ├─► mongo
-│   └─ create_video ─────────────► FFmpeg, MP4 and credits       ├─► media volume
+│   └─ create_video ─────────────► FFmpeg, MP4 and credits       ├─► media volume, mongo
 │                                                                │
 │ /api/predict, /api/qa, /api/agent: requests and results        ├─► mongo
 └────────────────────────────────────────────────────────────────┘
@@ -103,7 +105,7 @@ Image reading (`eval/image_emotion_eval.py`): on 108 photos from OASIS (Kurdi, L
 
 RAG evaluation (`eval/rag_eval.py`, 12 questions, 3 answer runs each): licence-aware retrieval and plain top-5 retrieval both reach a Recall@5 of 0.95 (mean per question; 15 of the 16 predefined evidence groups found; a group counts as found when any of its passages is retrieved, so it does not guarantee every point of the answer: the question on credit wording has full recall, yet the passage that says to note changes was not among the five), but on the eight questions that name a licence plain retrieval fills 3 of the 40 passages (7.5%) with another licence's near-identical text, while licence-aware retrieval returns none. Answers (`deepseek-flash`) score 1.92/2 for correctness with no unacceptable errors (33 of 36 full marks; the three others omit that changes must be noted when crediting), 151 of 154 citations support their sentence (the three others attach the true statement that CC0 needs no credit to the deed's passage on endorsement), and all out-of-scope runs say the documents do not cover the question. Claude Sonnet 5.5 scored the same 1.92/2 on the same questions, with 157 of 159 citations supported under the same standard (`eval/results/rag_sonnet/`).
 
-Full analysis with all charts: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Result tables: `docs/`.
+Full DEAM analysis with its charts: [`notebooks/VisualToSoundtrack_DEAM.ipynb`](notebooks/VisualToSoundtrack_DEAM.ipynb). Result tables: `docs/`. Evaluation results: `eval/results/`.
 
 ---
 

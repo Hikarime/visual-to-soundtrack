@@ -49,6 +49,6 @@ listening and choosing.
 - Berklee Emerging Artistic Technology Lab, *In Sync: Music and Video 2026 — Creators, Musicians, and the Age of AI*,
   2026. Conducted by Praxia Insights with support from Adobe; no weighting applied (pages 48–51).
   <https://www.berklee.edu/beatl/in-sync-music-and-video-2026>
-- N. Hammad, A. Fraser, E. Harpstead, J. Hammer and M. Dontcheva, "'It's more of a vibe I'm going for': Designing
+- N. Hammad, C. A. Fraser, E. Harpstead, J. Hammer and M. Dontcheva, "'It's more of a vibe I'm going for': Designing
   Text-to-Music Generation Interfaces for Video Creators," *ACM Designing Interactive Systems Conference (DIS)*, 2025.
   DOI 10.1145/3715336.3735814. <https://research.adobe.com/publication/its-more-of-a-vibe-im-going-for-designing-text-to-music-generation-interfaces-for-video-creators/> (abstract)
