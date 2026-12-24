@@ -1,4 +1,4 @@
-"""Screen chat models through OpenRouter on the agent scenarios (PROJECT_PLAN.md §5).
+"""Screen chat models through OpenRouter on the agent scenarios.
 
 For each model: start the API on a spare port with LLM_PROVIDER=openrouter and that model alone (no fallback,
 so failures show), run eval/agent_scenarios.py once per scenario, record pass rate, latency and the cost

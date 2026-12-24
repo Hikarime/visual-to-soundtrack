@@ -1,9 +1,9 @@
 # Agent scenario review
 
 Manual review of `agent_scenarios.json` (8 scenarios × 3 rounds = 24 runs, default configuration: `deepseek-flash` on the
-native DeepSeek API, thinking mode off, run on the current code), in addition to the automatic checks in `eval/agent_scenarios.py`. Scenarios as in
-`PROJECT_PLAN.md` §5. The same review of the earlier default, `anthropic/claude-sonnet-5.5` through OpenRouter, is kept in
-`agent_scenarios_sonnet.json` (run on an earlier build, commit `5069060`, before the last fixes in the table of issues); its results are in the second column.
+native DeepSeek API, thinking mode off, run on the evaluated build), in addition to the automatic checks in `eval/agent_scenarios.py`. The
+scenarios are listed in `eval/agent_scenarios.py`. The same review of the earlier default, `anthropic/claude-sonnet-5.5` through OpenRouter, is kept in
+`agent_scenarios_sonnet.json` (run on an earlier build, before the last fixes in the table of issues); its results are in the second column.
 
 ## Result
 
@@ -66,8 +66,8 @@ that it allows noncommercial use). Its 24 runs cost $0.61, about $0.026 per requ
 (six of them full soundtrack requests). Through OpenRouter (`LLM_PROVIDER=openrouter`) it remains available, with Gemini 4
 Hydrogen and Claude Haiku 5.5 as its fallbacks.
 
-Sonnet was then compared with `deepseek-flash` on the native DeepSeek API (its only model that reads images), on the
-current code: the agent scenarios over three rounds with the manual review above, and the RAG answers
+Sonnet was then compared with `deepseek-flash` on the native DeepSeek API (its only model that reads images):
+the agent scenarios over three rounds with the manual review above, and the RAG answers
 (`rag_scores.json`). DeepSeek matched Sonnet on the checks, took about 44% less time for a full soundtrack request
 (12.2 s against 21.8 s; 10.5 s in its first run, before the tag rule and the licence list added to its context), and its RAG answers scored the same (1.92/2; 151 of 154 citations supported, against Sonnet's 157 of 159
 under the same standard). All its test requests together (24 scenario runs, 48 RAG answers, three sample images) cost
@@ -78,7 +78,7 @@ thinking mode, on by default, is turned off, because the replies are short and, 
 its reasoning back on every turn.
 
 Without a DeepSeek or OpenRouter key the app uses `gemini-3.5-flash-lite` on the native Gemini API, with its fallbacks, which a
-free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`, commit `f00e199`; 20 runs served by
+free-tier key can run: the same scenarios pass 24/24 there too (`agent_scenarios_gemini_free.json`; 20 runs served by
 `gemini-3.5-flash-lite`, 4 by the fallback `gemini-3.1-flash-lite`; median 3.9 s, soundtrack requests 20 s at the median).
 That run predates the latest prompt and tool changes in the table below; with the later check for tool fields in replies, two of its export replies would fail (they name `track_id`).
 

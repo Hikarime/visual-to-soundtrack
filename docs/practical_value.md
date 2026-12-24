@@ -1,6 +1,6 @@
 # Practical value: the problem in published studies, and what the system does about it
 
-Report §4.1. The need is shown with published studies; the system's side is measured on the published images
+The need is shown with published studies; the system's side is measured on the published images
 (`eval/results/worked_example.md`).
 
 ## The problem

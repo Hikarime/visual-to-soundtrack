@@ -1,6 +1,6 @@
 # Published results on DEAM static emotion, for context
 
-Report §4.3 (Task 1, findings and model results). Numbers were read from the papers themselves; R² is the common
+Numbers were read from the papers themselves; R² is the common
 metric because it does not depend on how the 1–9 ratings are rescaled. The protocols differ, so the table places our
 results among published ones without ranking them.
 
@@ -24,12 +24,6 @@ results among published ones without ranking them.
 - Differences that rule out a ranking: data (1,744 clips vs 1,802 items including the 58 full-length 2015 songs; the
   2013 task used a different, earlier collection), split (artist-grouped vs random vs official), models and features
   (deep sequence models vs our two regressors on time-averaged features).
-
-Suggested wording for the report: "On the test set of held-out artist groups (disjoint by artist credits) the eGeMAPS + MERT models reach R² 0.528 for
-valence and 0.622 for arousal. For context, Yang (2023) reports 0.558 and 0.623 with a CNN–BiLSTM–attention model on
-eGeMAPS features, and Kang and Herremans report 0.513 and 0.603 with MERT and chord features, both on random splits of
-DEAM; in the MediaEval 2013 static task, an SVR on the ComParE features reached 0.421 and 0.646 on the official test set. Our results are in the same range, obtained with a
-stricter split; the protocols differ too much for a ranking."
 
 ## References
 

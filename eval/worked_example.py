@@ -1,4 +1,4 @@
-"""One soundtrack request followed end to end through the public API, for the report's worked example.
+"""One soundtrack request followed end to end through the public API.
 
     python eval/worked_example.py [--api http://localhost:8000] [--image frontend/public/samples/melancholy.jpg]
 

@@ -1,4 +1,4 @@
-"""Write the system architecture diagram as a draw.io file and export it for the report.
+"""Write the system architecture diagram as a draw.io file and export it as images.
 
     python scripts/make_architecture_diagram.py
 

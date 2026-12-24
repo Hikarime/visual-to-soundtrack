@@ -1,4 +1,4 @@
-"""Screenshot sequence of one real request in the running app, for the report (PROJECT_PLAN.md §4.4).
+"""Screenshot sequence of one real request in the running app.
 
 Runs the Studio's Munch sample (non-commercial) end to end in a headless browser: start page, working state,
 mood reading, emotion map and matches, the agent's note with sources and tool timeline, video export, the video's
