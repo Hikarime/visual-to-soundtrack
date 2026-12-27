@@ -65,7 +65,7 @@ export type Video = {
 export const exportUrl = (url: string, v: Video) =>
   `${url}?v=${encodeURIComponent(v.created_at ?? `${v.track_id}-${v.duration_s}`)}`
 
-export type Health = { chat_provider: string; chat_model: string; chat_fallbacks?: string[]; video_credit: boolean }
+export type Health = { chat_provider: string; chat_model: string; chat_fallbacks?: string[]; missing_keys?: string[]; video_credit: boolean }
 
 export type Step = { tool: string; args: Record<string, unknown>; ok: boolean; ms: number; error?: string
   start_ms?: number  // since the run began; missing in records saved before it was kept
@@ -125,6 +125,8 @@ export class ApiError extends Error {
 /** A message a person can act on: what happened and what to do. */
 export function explain(e: unknown): string {
   if (e instanceof ApiError) {
+    if (e.message.startsWith('API key ')) return e.message  // missing or refused: waiting would not help
+    if (e.status === 413) return 'The image is larger than 10 MB. Choose a smaller one.'
     if (e.status === 502) return 'The language model did not answer (it may be busy or over its free quota). Wait a minute and try again.'
     if (e.status === 503) return 'The license knowledge base is not reachable. Check that Qdrant is running, then try again.'
     if (e.status === 422) return e.message

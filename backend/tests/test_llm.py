@@ -7,7 +7,7 @@ import httpx
 import httpx2
 import openai
 import pytest
-from google.genai import types
+from google.genai import errors, types
 from pydantic import BaseModel
 
 from app.config import Settings
@@ -178,6 +178,64 @@ def test_agent_reports_a_missing_openrouter_key(monkeypatch):
     monkeypatch.setattr(agent, "get_settings", lambda: _settings(openrouter_api_key=""))
     with pytest.raises(llm.LLMUnavailable):
         agent._chat_model("gemini-3.5-flash-lite")
+
+
+def test_a_refused_key_is_named_instead_of_reported_as_a_busy_model(monkeypatch):
+    _use_openrouter(monkeypatch, [_error(openai.AuthenticationError, 401)] * 3)
+    with pytest.raises(llm.KeyProblem, match="refused OPENROUTER_API_KEY"):
+        llm.generate("Hi.")
+
+
+def test_a_wrong_gemini_key_is_recognised(monkeypatch):
+    body = {"error": {"code": 400, "message": "API key not valid.", "status": "INVALID_ARGUMENT",
+                      "details": [{"reason": "API_KEY_INVALID"}]}}
+    assert llm.refused_key(errors.ClientError(400, body)) == "GEMINI_API_KEY"
+    assert llm.refused_key(errors.ClientError(400, {"error": {"code": 400, "message": "bad image"}})) is None
+    assert llm.refused_key(errors.ClientError(429, {"error": {"code": 429, "message": "quota"}})) is None
+    disabled = {"error": {"code": 403, "message": "Generative Language API is disabled", "status": "PERMISSION_DENIED"}}
+    assert llm.refused_key(errors.ClientError(403, disabled)) is None  # a new key would not help
+    for code, reason in ((400, "API_KEY_INVALID"), (403, "API_KEY_SERVICE_BLOCKED")):
+        body = {"error": {"code": code, "message": "Request refused.", "details": [{"reason": reason}]}}
+        assert llm.refused_key(errors.ClientError(code, body)) == "GEMINI_API_KEY"
+    blocked = {"error": {"code": 403, "message": "Your API key was reported as leaked.", "status": "PERMISSION_DENIED"}}
+    try:
+        raise RuntimeError("agent client error") from errors.ClientError(403, blocked)
+    except RuntimeError as wrapped:
+        assert llm.refused_key(wrapped) == "GEMINI_API_KEY"
+
+
+def test_a_malformed_key_is_reported_without_repeating_it():
+    for bad in ("SECRET\nVALUE", "SECRET\u201d"):
+        with pytest.raises(llm.KeyProblem, match="GEMINI_API_KEY") as e:
+            llm.require_key(_settings(gemini_api_key=bad), "gemini")
+        assert "SECRET" not in str(e.value)
+
+
+def test_a_missing_deepseek_key_falls_back_to_gemini(monkeypatch):
+    s = _settings(llm_provider="deepseek", gemini_api_key="g", openrouter_api_key="")
+    monkeypatch.setattr(llm, "get_settings", lambda: s)
+    llm.deepseek_client.cache_clear()
+    reply = SimpleNamespace(text="ok", parsed=None)
+    monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: reply)))
+    assert llm.generate("Hi.").text == "ok"
+
+
+@pytest.mark.parametrize("kw, missing", [
+    (dict(llm_provider="auto"), ["GEMINI_API_KEY"]),
+    (dict(llm_provider="auto", gemini_api_key="  "), ["GEMINI_API_KEY"]),
+    (dict(llm_provider="auto", gemini_api_key="g"), []),
+    (dict(llm_provider="auto", deepseek_api_key="d"), ["GEMINI_API_KEY"]),
+    (dict(llm_provider="deepseek", gemini_api_key="g"), ["DEEPSEEK_API_KEY"]),
+])
+def test_missing_keys_name_what_the_person_must_fill_in(kw, missing):
+    assert _settings(**{"openrouter_api_key": "", **kw}).missing_keys == missing
+
+
+def test_agent_names_a_missing_key(monkeypatch):
+    s = _settings(llm_provider="gemini", openrouter_api_key="")
+    monkeypatch.setattr(agent, "get_settings", lambda: s)
+    with pytest.raises(llm.KeyProblem, match="GEMINI_API_KEY is empty"):
+        agent.run("Hi there", None)
 
 
 def test_temperature_is_left_out_for_models_that_do_not_take_it(monkeypatch):

@@ -13,11 +13,13 @@ import warnings
 from pathlib import Path
 from urllib.parse import urlparse
 
+import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps, UnidentifiedImageError
 
-ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
+ALLOWED_FORMATS = {"JPEG", "MPO", "PNG", "WEBP"}  # MPO: a JPEG with extra pictures, as many phones save
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
-MAX_PIXELS = 40_000_000  # about 8000 x 5000; larger images are refused before decoding
+MAX_PIXELS = 52_000_000  # room for 50-megapixel phone photos; larger images are refused before decoding
+TOO_MANY_PIXELS = "The image has too many pixels (the limit is about 50 megapixels). Choose a smaller one."
 MAX_SIDE = 1920
 MIN_SECONDS, MAX_SECONDS = 5, 45
 
@@ -29,22 +31,38 @@ class MediaError(ValueError):
     pass
 
 
+def _shrunk_rgb(img: Image.Image) -> Image.Image:
+    """The picture in RGB, at most MAX_SIDE wide or high: transparent areas become white, and 16-bit grey is
+    scaled down instead of clipped to white. Shrinking comes before the white background to save memory."""
+    if img.mode.startswith("I"):
+        img = Image.fromarray((np.asarray(img).clip(0, 65535) // 257).astype("uint8"))
+    mode = "RGBA" if img.has_transparency_data else "RGB"
+    if img.mode != mode:
+        img = img.convert(mode)
+    img.thumbnail((MAX_SIDE, MAX_SIDE))
+    if mode == "RGBA":
+        img = Image.alpha_composite(Image.new("RGBA", img.size, "white"), img).convert("RGB")
+    return img
+
+
 def save_image(data: bytes, out_path: Path) -> tuple[bytes, str]:
     """Validate an uploaded image, fix its orientation, shrink it and store it as JPEG."""
     if len(data) > MAX_IMAGE_BYTES:
-        raise MediaError("image is larger than 10 MB")
+        raise MediaError("The image is larger than 10 MB. Choose a smaller one.")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             img = Image.open(io.BytesIO(data))  # reads only the header
             if img.format not in ALLOWED_FORMATS:
-                raise MediaError(f"unsupported image format {img.format}; use JPG, PNG or WebP")
+                raise MediaError(f"{img.format} images are not supported. Use a JPG, PNG or WebP image.")
             if img.width * img.height > MAX_PIXELS:
-                raise MediaError("image has too many pixels (max about 40 megapixels)")
-            img = ImageOps.exif_transpose(img).convert("RGB")
-    except (UnidentifiedImageError, OSError, Image.DecompressionBombWarning, Image.DecompressionBombError) as e:
-        raise MediaError("file is not a readable image") from e
-    img.thumbnail((MAX_SIDE, MAX_SIDE))
+                raise MediaError(TOO_MANY_PIXELS)
+            ImageOps.exif_transpose(img, in_place=True)
+            img = _shrunk_rgb(img)
+    except (Image.DecompressionBombWarning, Image.DecompressionBombError) as e:
+        raise MediaError(TOO_MANY_PIXELS) from e
+    except (UnidentifiedImageError, OSError) as e:
+        raise MediaError("This file could not be read as an image. Use a JPG, PNG or WebP image.") from e
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, "JPEG", quality=90)
     return out_path.read_bytes(), "image/jpeg"

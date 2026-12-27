@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage
@@ -64,6 +65,35 @@ def test_save_image_rejects_too_many_pixels(tmp_path, monkeypatch):
     monkeypatch.setattr(media, "MAX_PIXELS", 1000)
     with pytest.raises(media.MediaError, match="pixels"):
         media.save_image(_png_bytes((64, 48)), tmp_path / "image.jpg")
+
+
+def test_save_image_accepts_phone_jpegs_with_extra_pictures(tmp_path):
+    buf = io.BytesIO()
+    main = Image.new("RGB", (64, 48), (200, 120, 40))
+    main.save(buf, "MPO", save_all=True, append_images=[Image.new("RGB", (32, 24), "blue")])
+    assert Image.open(io.BytesIO(buf.getvalue())).format == "MPO"
+    data, _ = media.save_image(buf.getvalue(), tmp_path / "image.jpg")
+    out = Image.open(io.BytesIO(data))
+    assert out.format == "JPEG" and out.size == (64, 48) and out.getpixel((5, 5))[0] > 150  # the main picture
+
+
+def test_save_image_puts_transparent_areas_on_white(tmp_path):
+    buf = io.BytesIO()
+    Image.new("RGBA", (64, 48), (0, 0, 0, 0)).save(buf, "PNG")
+    data, _ = media.save_image(buf.getvalue(), tmp_path / "image.jpg")
+    assert min(Image.open(io.BytesIO(data)).getpixel((10, 10))) > 250
+
+
+def test_save_image_keeps_the_tones_of_16_bit_images(tmp_path):
+    buf = io.BytesIO()
+    Image.fromarray(np.full((48, 64), 128 * 257, "uint16")).save(buf, "PNG")
+    data, _ = media.save_image(buf.getvalue(), tmp_path / "image.jpg")
+    assert abs(Image.open(io.BytesIO(data)).convert("RGB").getpixel((10, 10))[0] - 128) <= 2
+
+
+def test_save_image_names_the_pixel_limit_for_very_large_pictures(tmp_path):
+    with pytest.raises(media.MediaError, match="pixels"):  # Pillow itself refuses to open it
+        media.save_image(_png_bytes((12000, 9000)), tmp_path / "image.jpg")
 
 
 @pytest.mark.parametrize("seconds", [2, 60])
@@ -454,6 +484,17 @@ def _call(name, args, i):
     return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": f"call{i}", "type": "tool_call"}])
 
 
+def test_agent_reports_a_key_problem_met_by_a_tool(monkeypatch):
+    def no_key(*a, **k):
+        raise llm.KeyProblem("GEMINI_API_KEY")
+
+    monkeypatch.setattr(rag, "answer", no_key)
+    script = lambda: iter([_call("search_license_knowledge", {"question": "CC BY?"}, 1), AIMessage(content="No evidence.")])
+    monkeypatch.setattr(agent, "_chat_model", lambda m: _ScriptedModel(messages=script()))
+    with pytest.raises(llm.KeyProblem, match="GEMINI_API_KEY"):
+        agent.run("What does CC BY need?", None)
+
+
 def test_agent_loop_runs_prediction_then_answers(monkeypatch):
     monkeypatch.setattr(agent, "_http_predict", _local_predict)
     script = [_call("recommend_music", {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"}, 1),
@@ -602,6 +643,40 @@ def test_reply_is_finished_from_existing_results_after_an_action(monkeypatch, fa
         assert f"valence {r['predicted_valence']:.2f}, arousal {r['predicted_arousal']:.2f}" in reply
     others = {t["title"] for t in catalog.tracks().values()} - {r["title"] for r in recs}
     assert not any(f"- {t} by" in reply for t in others)
+
+
+@pytest.mark.parametrize("failure, named", [(llm.KeyProblem("GEMINI_API_KEY", refused=True), True), (RuntimeError("timeout"), False)])
+def test_reply_after_an_action_names_only_the_key_that_stopped_it(monkeypatch, fake_db, failure, named):
+    """The first model's key is refused, the second one saves and is then stopped by `failure`."""
+    monkeypatch.setattr(agent, "_http_predict", _local_predict)
+    monkeypatch.setattr(rag, "answer", _fake_rag)
+    ids = [r["track_id"] for r in
+           _tools(None, [], {})["recommend_music"].invoke({"target_valence": -0.4, "target_arousal": -0.5,
+                                                          "use": "personal"})["recommendations"]]
+
+    def answer(question, license_code=None):
+        if question == "one more":
+            raise failure
+        return _fake_rag(question, license_code)
+
+    monkeypatch.setattr(rag, "answer", answer)
+    script = [_call("recommend_music", {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"}, 1),
+              *[_call("search_license_knowledge", {"question": "conditions?", "license_code": c}, 10 + i)
+                for i, c in enumerate(sorted({catalog.get(t)["license"]["code"] for t in ids}))],
+              _call("save_project", {"summary": "s", "track_ids": ids}, 2),
+              _call("search_license_knowledge", {"question": "one more"}, 3)]
+
+    def factory(model):
+        if model == "first":
+            raise llm.KeyProblem("DEEPSEEK_API_KEY", refused=True)
+        return _ScriptedModel(messages=iter(list(script)))  # a tool error other than a key leaves the script empty: it stops
+
+    monkeypatch.setattr(agent, "get_settings", lambda: SimpleNamespace(chat_models=["first", "second"], api_base_url=""))
+    monkeypatch.setattr(agent, "_chat_model", factory)
+    out = agent.run("Recommend and save", {"_id": "p11", "use": "personal", "analysis": {}})
+    assert "saved" in out["reply"] and ("refused GEMINI_API_KEY" in out["reply"]) == named
+    assert "DEEPSEEK" not in out["reply"]
+    assert len([u for u in fake_db.updates if "recommendation" in u[1]["$set"]]) == 1  # saved once
 
 
 def test_reply_keeps_only_citations_returned_by_searches():

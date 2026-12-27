@@ -1,6 +1,6 @@
 // The Studio: image + brief -> image analysis -> agent recommendation with license notes -> preview -> video.
 
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import {
   api, APP_RULES, explain, exportUrl, licenseLabel, signed, USES,
   type AgentResult, type Citation, type Project, type Rec, type Track, type Use, type VA, type Video,
@@ -127,6 +127,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
   const choose = (f: File, credit = '') => {
     if (busy) return
+    const problem = imageProblem(f)
+    if (problem) { setError(problem); return }  // the current image and its matches stay
     generation.current += 1
     setFile(f)
     setRights(false)
@@ -522,6 +524,16 @@ function Trace({ steps }: { steps: AgentResult['trace'] }) {
   )
 }
 
+/** Why a chosen file cannot be used, checked before it is shown or uploaded; null when it can. */
+function imageProblem(f: File): string | null {
+  if (/\.hei[cf]$/i.test(f.name)) return 'HEIC photos are not supported. Save the photo as a JPG first, then choose it again.'
+  // some systems give no type for a file: its name is checked then, and its content by the server
+  if (f.type ? !IMAGE_TYPES.includes(f.type) : !/\.(jpe?g|png|webp)$/i.test(f.name)) return 'This file type is not supported. Use a JPG, PNG or WebP image.'
+  if (f.size > 10 * 1024 * 1024) return 'The image is larger than 10 MB. Choose a smaller one.'
+  return null
+}
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
 type StageProps = {
   imageUrl: string | null
   video: Video | null
@@ -550,6 +562,11 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
     const f = e.dataTransfer.files[0]
     if (f) onFile(f)
   }
+  const pick = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''  // so the same file can be chosen again
+    if (f) onFile(f)
+  }
   const showVideo = video && track && video.track_id === track.track_id
 
   if (!imageUrl) {
@@ -567,7 +584,7 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
             </button>
           ))}
         </div>
-        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+        <input ref={input} type="file" accept={IMAGE_TYPES.join(',')} hidden onChange={pick} />
       </div>
     )
   }
@@ -577,7 +594,7 @@ function Stage({ imageUrl, video, track, busy, status, elapsed, onFile, onSample
         ? <video key={exportUrl(video.video_url, video)} src={exportUrl(video.video_url, video)} controls poster={imageUrl} />
         : <img src={imageUrl} alt="Your image" />}
       {!busy && <button type="button" className="replace" onClick={() => input.current?.click()}>Replace image</button>}
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+      <input ref={input} type="file" accept={IMAGE_TYPES.join(',')} hidden onChange={pick} />
       {busy && <div className="caption"><span className="status">{status} <span className="num">({elapsed} s)</span></span></div>}
       {!busy && track && !showVideo && <Caption key={track.track_id} track={track} />}
     </div>

@@ -56,6 +56,8 @@ async def health() -> dict:
               "chat_model": s.provider_model(s.chat_models[0]),
               # tried in order when the chat model keeps failing, e.g. "Gemini API (gemini-3.5-flash-lite)"
               "chat_fallbacks": [f"{PROVIDERS[s.provider_of(m)]} ({s.provider_model(m)})" for m in s.chat_models[1:]],
+              # required keys that are empty: the page then shows how to add them
+              "missing_keys": s.missing_keys,
               # whether exported videos can show the end credit (the Docker image can)
               "video_credit": await run_in_threadpool(media.drawtext_supported)}
     try:

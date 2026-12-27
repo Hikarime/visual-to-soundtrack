@@ -47,6 +47,38 @@ class LLMUnavailable(RuntimeError):
     """Raised when every configured model failed."""
 
 
+class KeyProblem(LLMUnavailable):
+    """An API key is missing or refused. The page shows this message as it is, because only a new key helps."""
+
+    def __init__(self, name: str, refused: bool = False):
+        what = f"not accepted: the provider refused {name}. Check it" if refused else f"missing: {name} is empty. Add it"
+        super().__init__(f"API key {what} in the .env file, run docker compose up -d again, then reload this page.")
+
+
+def require_key(settings, provider: str) -> str:
+    """The provider's key. An empty key, or one with characters that cannot be sent in a request header, is
+    reported here: the HTTP client's own error would repeat the key."""
+    name, key = f"{provider.upper()}_API_KEY", getattr(settings, f"{provider}_api_key")
+    if not key:
+        raise KeyProblem(name)
+    if not (key.isascii() and key.isprintable()):
+        raise KeyProblem(name, refused=True)
+    return key
+
+
+def refused_key(e: BaseException | None) -> str | None:
+    """The environment variable of the key a provider refused, or None for any other failure. The agent's
+    client wraps provider errors, so the causes are checked too."""
+    while e is not None:
+        if isinstance(e, openai.AuthenticationError):
+            return "OPENROUTER_API_KEY" if get_settings().provider == "openrouter" else "DEEPSEEK_API_KEY"
+        # Google answers 400 for a wrong key and 403 for a blocked one, but also 403 for other permissions.
+        if isinstance(e, errors.APIError) and (e.code == 401 or e.code in (400, 403) and re.search("api[ _]key", str(e), re.I)):
+            return "GEMINI_API_KEY"
+        e = e.__cause__
+    return None
+
+
 class EmptyReply(RuntimeError):
     """A completion without usable content: retried (status 503), or, for a refusal, the next model is tried."""
 
@@ -80,28 +112,22 @@ def shared(fn):
 
 @shared
 def client() -> genai.Client:
-    key = get_settings().gemini_api_key
-    if not key:
-        raise LLMUnavailable("GEMINI_API_KEY is not set")
+    key = require_key(get_settings(), "gemini")
     return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=CHAT_TIMEOUT_S * 1000))  # milliseconds
 
 
 @shared
 def openrouter_client() -> openai.OpenAI:
     s = get_settings()
-    if not s.openrouter_api_key:
-        raise LLMUnavailable("OPENROUTER_API_KEY is not set")
     # Retries are handled by _with_fallback, so the SDK's own retries are turned off.
-    return openai.OpenAI(api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
+    return openai.OpenAI(api_key=require_key(s, "openrouter"), base_url=s.openrouter_base_url,
                          max_retries=0, timeout=CHAT_TIMEOUT_S)
 
 
 @shared
 def deepseek_client() -> openai.OpenAI:
     s = get_settings()
-    if not s.deepseek_api_key:
-        raise LLMUnavailable("DEEPSEEK_API_KEY is not set")
-    return openai.OpenAI(api_key=s.deepseek_api_key, base_url=s.deepseek_base_url,
+    return openai.OpenAI(api_key=require_key(s, "deepseek"), base_url=s.deepseek_base_url,
                          max_retries=0, timeout=CHAT_TIMEOUT_S)
 
 
@@ -153,12 +179,18 @@ def _status(e: Exception) -> int:
 
 def _with_fallback(call, models: list[str]):
     last: Exception | None = None
+    key_problem: KeyProblem | None = None
     for model in models:
         for attempt in range(RETRIES_PER_MODEL + 1):
             try:
                 return call(model)
+            except KeyProblem as e:
+                last, key_problem = e, key_problem or e
+                break  # another provider may still have its key
             except (errors.APIError, openai.APIError, EmptyReply, *TRANSPORT_ERRORS) as e:
                 last = e
+                if name := refused_key(e):
+                    key_problem = key_problem or KeyProblem(name, refused=True)
                 if isinstance(e, TIMEOUTS):
                     break  # waiting again could outlast the proxy's limit (600 s): try the next model
                 code = _status(e)
@@ -167,6 +199,8 @@ def _with_fallback(call, models: list[str]):
                 if attempt < RETRIES_PER_MODEL:
                     time.sleep(BACKOFF_SECONDS[attempt])
         log.warning("model %s failed: %s", model, last)
+    if key_problem:
+        raise key_problem
     raise LLMUnavailable(f"All models failed: {last}")
 
 

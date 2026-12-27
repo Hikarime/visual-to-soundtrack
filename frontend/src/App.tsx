@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { KeyGuide } from './KeyGuide'
 import { LicenseAssistant } from './LicenseAssistant'
 import { SavedProjects } from './SavedProjects'
 import { Studio } from './Studio'
@@ -35,6 +36,7 @@ export default function App() {
           ))}
         </nav>
       </header>
+      {view !== 'saved' && <KeyGuide />}
       {view === 'license' ? <LicenseAssistant /> : view === 'saved' ? <SavedProjects /> : <Studio key={key} projectId={projectId} onProject={(id) => replace(`#/project/${id}`)} />}
     </>
   )

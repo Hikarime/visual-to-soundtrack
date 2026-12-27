@@ -24,7 +24,7 @@ async def qa(req: QARequest) -> QAResponse:
     try:
         result = await run_in_threadpool(rag.answer, req.question)
     except llm.LLMUnavailable as e:
-        raise HTTPException(502, f"LLM unavailable: {e}") from e
+        raise HTTPException(502, str(e) if isinstance(e, llm.KeyProblem) else f"LLM unavailable: {e}") from e
     except rag.RAGUnavailable as e:
         raise HTTPException(503, f"knowledge base unavailable: {e}") from e
     try:

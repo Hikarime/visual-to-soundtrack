@@ -53,7 +53,7 @@ async def create_project(
         if isinstance(e, media.MediaError):
             raise HTTPException(422, str(e)) from e
         if isinstance(e, llm.LLMUnavailable):
-            raise HTTPException(502, f"LLM unavailable: {e}") from e
+            raise HTTPException(502, str(e) if isinstance(e, llm.KeyProblem) else f"LLM unavailable: {e}") from e
         raise
     return _public(doc)
 

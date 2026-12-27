@@ -114,6 +114,8 @@ def build_tools(project: dict | None, trace: list[dict], state: dict,
             trace.append({"tool": name, "args": args, "ok": True, "result": _short(result), "start_ms": start_ms,
                           "ms": round((time.perf_counter() - start) * 1000)})
             return result
+        except llm.KeyProblem:
+            raise  # only a new key helps, so the request says so instead of answering without the evidence
         except Exception as e:
             log.warning("tool %s failed: %s", name, e)
             trace.append({"tool": name, "args": args, "ok": False, "error": str(e)[:300], "start_ms": start_ms,
@@ -365,21 +367,17 @@ def _chat_model(model: str):
     s = get_settings()
     provider = s.provider_of(model)
     if provider == "deepseek":
-        if not s.deepseek_api_key:
-            raise llm.LLMUnavailable("DEEPSEEK_API_KEY is not set")
-        return ChatOpenAI(model=model, api_key=s.deepseek_api_key, base_url=s.deepseek_base_url, temperature=0.2,
+        return ChatOpenAI(model=model, api_key=llm.require_key(s, "deepseek"), base_url=s.deepseek_base_url, temperature=0.2,
                           max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2, timeout=llm.AGENT_TIMEOUT_S,
                           extra_body=llm.DEEPSEEK_EXTRA)
     if provider == "openrouter":
-        if not s.openrouter_api_key:
-            raise llm.LLMUnavailable("OPENROUTER_API_KEY is not set")
         model_id = s.provider_model(model)
-        return ChatOpenAI(model=model_id, api_key=s.openrouter_api_key, base_url=s.openrouter_base_url,
+        return ChatOpenAI(model=model_id, api_key=llm.require_key(s, "openrouter"), base_url=s.openrouter_base_url,
                           temperature=0.2 if llm.openrouter_supports(model_id, "temperature") else None,
                           max_tokens=llm.CHAT_MAX_TOKENS, max_retries=2,
                           timeout=llm.AGENT_TIMEOUT_S)
-    return ChatGoogleGenerativeAI(model=model, google_api_key=s.gemini_api_key, temperature=0.2, max_retries=2,
-                                  timeout=llm.AGENT_TIMEOUT_S)
+    return ChatGoogleGenerativeAI(model=model, google_api_key=llm.require_key(s, "gemini"), temperature=0.2,
+                                  max_retries=2, timeout=llm.AGENT_TIMEOUT_S)
 
 
 def _keep_supported_citations(reply: str, state: dict) -> str:
@@ -466,6 +464,7 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
     """
     s = get_settings()
     last_error: Exception | None = None
+    key_problem: llm.KeyProblem | None = None
     for model in s.chat_models:
         trace: list[dict] = []
         state: dict = {}
@@ -484,11 +483,15 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
             return _keep_explanation(project, state, _result(reply, trace, state, served))
         except Exception as e:
             last_error = e
+            name = llm.refused_key(e)
+            this_key = e if isinstance(e, llm.KeyProblem) else llm.KeyProblem(name, refused=True) if name else None
+            key_problem = key_problem or this_key
             log.warning("agent run with %s failed: %s", model, str(e)[:200])
             done = [t["tool"] for t in trace if t["ok"] and t["tool"] in ACTION_TOOLS]
             if done or isinstance(e, GraphRecursionError):
                 if done:
-                    result = _keep_explanation(project, state, _result(_finish_reply(trace, state), trace, state, model))
+                    reply = _finish_reply(trace, state) + (f"\n\n{this_key}" if this_key else "")
+                    result = _keep_explanation(project, state, _result(reply, trace, state, model))
                     if not result["saved"]:
                         result["reply"] = result["reply"].replace(SAVED_NOTE, NOT_CURRENT_NOTE)
                     return result
@@ -496,4 +499,6 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
                 note = f" Completed before stopping: {', '.join(done)}." if done else ""
                 return _result(f"The request could not be finished because {reason}.{note} Please try again.",
                                trace, state, model)
+    if key_problem:
+        raise key_problem
     raise RuntimeError(f"agent failed with every model: {last_error}")

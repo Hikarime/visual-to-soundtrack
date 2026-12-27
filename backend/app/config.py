@@ -13,7 +13,8 @@ REPO_ROOT = APP_DIR.parent.parent
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", ".env"), extra="ignore")
+    model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", ".env"), extra="ignore",
+                                      str_strip_whitespace=True)  # a key pasted with a space still works
 
     gemini_api_key: str = ""
     # Native Gemini API chat models (LLM_PROVIDER=gemini): the free tier's Flash-Lite, then fallbacks tried in
@@ -64,6 +65,12 @@ class Settings(BaseSettings):
                 return "deepseek"
             return "openrouter" if self.openrouter_api_key else "gemini"
         return self.llm_provider
+
+    @property
+    def missing_keys(self) -> list[str]:
+        """Environment variables of the required keys that are empty: Gemini's always (licence search uses its
+        embeddings), and the chat provider's."""
+        return [f"{p.upper()}_API_KEY" for p in dict.fromkeys(("gemini", self.provider)) if not getattr(self, f"{p}_api_key")]
 
     @property
     def chat_models(self) -> list[str]:
