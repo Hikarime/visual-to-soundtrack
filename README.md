@@ -155,6 +155,8 @@ Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, includ
 
 If the key is missing, the page shows these steps; if it is refused, the error message names the key to correct. After changing `.env`, run `docker compose up -d` again and reload the page.
 
+If port 8080 is already in use, or the address opens another program, change `127.0.0.1:8080:8080` to `127.0.0.1:8090:8080` in `docker-compose.yml`, run `docker compose up -d` again and open <http://localhost:8090>.
+
 The images come from Docker Hub without a Docker account. If an earlier copy is already on the computer, `docker compose pull` fetches the current one first. The API documentation, with runnable examples of the prediction, question answering and agent endpoints, is at <http://localhost:8080/docs>. The port is bound to this computer only.
 
 To check that it is ready: `docker compose ps` shows all four services up and `backend` and `frontend` as healthy (about a minute on first start), and <http://localhost:8080/api/health> reports `"mongo": true`, `"rag_chunks": 245` and the chat provider in use (`"Gemini API"` with only a Gemini key, `"DeepSeek API"` with a DeepSeek key). The same provider and model are named under the upload box on the Studio page.
