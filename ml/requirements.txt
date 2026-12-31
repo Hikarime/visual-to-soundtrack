@@ -14,7 +14,7 @@ ipykernel==7.4.0
 requests==2.34.2
 # RAG index build (rag/build_index.py)
 trafilatura==2.4.0
-# Environment checks (scripts/)
+# Gemini API, .env loading and image handling (rag/, eval/ and scripts/)
 google-genai==3.7.0
 python-dotenv==1.2.4
 pillow==13.0.0

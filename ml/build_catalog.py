@@ -71,7 +71,7 @@ def main() -> None:
             feats = old["features"]
         else:
             if mert is None:
-                from extract_mert_features import Mert  # needs torch; only for new tracks
+                from extract_mert_features import Mert  # needs torch; only when features are computed
                 mert = Mert()
             feats = {k: float(v) for k, v in extract_features(audio, start, SEGMENT_SECONDS).items()}
             feats |= dict(zip(MERT_FEATURE_NAMES, mert.embed(audio, start, SEGMENT_SECONDS)[MERT_LAYER].tolist()))
