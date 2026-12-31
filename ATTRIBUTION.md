@@ -102,12 +102,13 @@ CC BY 4.0; the others are public domain or CC0.
 
 ## Other material
 
-- Creative Commons licence deeds, legal code, FAQ and guidance pages (RAG knowledge base): the legal code is
-  dedicated to the public domain (CC0); other creativecommons.org content is licensed under CC BY 4.0.
+- Creative Commons licence deeds, legal code, FAQ and guidance pages (RAG knowledge base): the legal code and
+  the deeds are dedicated to the public domain (CC0); other creativecommons.org content is licensed under
+  CC BY 4.0 unless marked otherwise.
   <https://creativecommons.org/>
 - Fonts: Instrument Serif and Instrument Sans, SIL Open Font License 1.1, through Fontsource.
 - Emotion model features: openSMILE eGeMAPSv02 (audEERING) and MERT-v1-95M (m-a-p, CC BY-NC 4.0 weights),
-  used offline; the trained regressors were fitted on DEAM (CC BY-NC, non-commercial research), which is
-  not included in this repository or the images.
+  used offline; the trained regressors were fitted on DEAM (CC BY-NC, non-commercial research); the
+  original dataset is not bundled with this repository or the images.
 
 License checks in this app are an aid, not legal advice.

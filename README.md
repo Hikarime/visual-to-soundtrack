@@ -236,10 +236,20 @@ Then open <http://localhost:5173> for the app, or <http://localhost:8000/docs> f
 
 ## Data and licensing
 
-- **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. It is not included in this repository or in the Docker images; download it from the official site.
+- **DEAM** (training): <https://cvml.unige.ch/databases/DEAM/>. Released under CC BY-NC for non-commercial research. The original dataset is not bundled with this repository or the Docker images; download it from the official site.
 - **OASIS** (evaluation of the image reading only): <https://www.benedekkurdi.com/#oasis>; the images may be used free of charge for research. They are not included in this repository or the images.
 - **Catalog music**: CC BY 4.0 tracks by Kevin MacLeod (incompetech.com) and Scott Buckley, plus a few CC BY-NC 4.0 tracks used to demonstrate license filtering. Per-track credits are listed in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 - **Sample images** on the Studio page: two public-domain paintings (Edvard Munch, *Melancholy*; Pierre-Auguste Renoir, *Bal du moulin de la Galette*) (the Munch reproduction is the Nasjonalmuseet's own photograph, CC BY 4.0) and a CC0 photograph, from Wikimedia Commons; credits in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 - **Fonts**: Instrument Serif and Instrument Sans (SIL Open Font License 1.1), self-hosted through Fontsource.
-- **Creative Commons documents** (RAG): the license legal code is dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0.
+- **Creative Commons documents** (RAG): the legal code and the deeds are dedicated to the public domain (CC0), and other creativecommons.org content is licensed under CC BY 4.0 unless marked otherwise.
 - License checks in this app are an aid only, **not legal advice**.
+
+---
+
+## Academic notice
+
+© 2026 Hikarime. All rights reserved in my original work.
+
+This repository is my individual coursework for SWE402 Data Mining. Viewing is permitted, and assessors may download and run the project for assessment. Except as permitted by law or GitHub's Terms of Service, no permission is granted to copy, reuse or redistribute my work. Do not submit it as your own.
+
+Third-party material remains subject to its respective licences.
