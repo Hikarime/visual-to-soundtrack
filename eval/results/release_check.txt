@@ -1,6 +1,6 @@
 Release acceptance of the published images (fresh folder: docker-compose.yml + .env only, images pulled from Docker Hub without signing in, empty volumes)
 hikarime/visual-to-soundtrack-backend "sha256:98614906e06ffe53e1c8c0f2a1ac35146e6fe1a2def8e457ec6fe2544340e1a7"
-hikarime/visual-to-soundtrack-frontend "sha256:5a2650c7124b67eb7552499d7c983094b7c97460d640ce60acb98d154163c763"
+hikarime/visual-to-soundtrack-frontend "sha256:1dc0646c4f94b9deb53090886567a44353db2b7b2c2c1791887357d1f3740720"
 --- full check
 PASS  health  {"model": true, "catalog_tracks": 37, "chat_provider": "DeepSeek API", "chat_model": "deepseek-flash", "chat_fallbacks": ["Gemini API (gemini-3.5-flash-lite)"], "missing_keys": [], "video_credit": true, "mongo": true, "rag_chunks": 245}
 PASS  OpenAPI documents predict, qa, agent
@@ -13,14 +13,14 @@ PASS  served catalog matches the release (37 tracks, 3 BY-NC)
 PASS  served predictions match the local model  max difference 0.0e+00 over 37 tracks
 PASS  audio preview answers range requests
 PASS  create noncommercial project
-      target (noncommercial): {'valence': -0.087, 'arousal': -0.503}
+      target (noncommercial): {'valence': -0.1, 'arousal': -0.5}
 PASS  create commercial project
-      target (commercial): {'valence': -0.087, 'arousal': -0.503}
+      target (commercial): {'valence': -0.1, 'arousal': -0.5}
 PASS  agent recommends and saves (noncommercial)  5.6 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (noncommercial)  4 numbers used, 5 returned
+PASS  reply cites only passages it retrieved (noncommercial)  8 numbers used, 8 returned
 PASS  non-commercial project keeps BY-NC tracks eligible  37 eligible
-PASS  agent recommends and saves (commercial)  5.0 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (commercial)  3 numbers used, 3 returned
+PASS  agent recommends and saves (commercial)  4.7 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (commercial)  4 numbers used, 4 returned
 PASS  commercial project excludes every BY-NC track  3 of 3 excluded, 34 eligible
 PASS  target moved on the map (old matches cleared)
 PASS  matches found for the moved target  {'valence': 0.45, 'arousal': -0.4}
@@ -33,6 +33,7 @@ PASS  video answers range requests (seeking in the player)
 PASS  attribution file names the track and licence
 PASS  video, attribution and image served with their types
 28/28 checks passed
+--- image contents
 /app/ATTRIBUTION.md
 no .env, no key literals in /app
 --- after docker compose down and up (volumes kept)

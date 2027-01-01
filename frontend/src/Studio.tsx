@@ -224,7 +224,9 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
   const selectedRec = recs.find((r) => r.track_id === selected) ?? null
   // Matches and exports follow the saved brief; after the brief changes they must be found again.
-  const stale = Boolean(project && (use !== project.use || intent.trim() !== project.intent))
+  // A form upload sends line breaks as CRLF, so they are compared in one form.
+  const text = (s: string) => s.replace(/\r\n?/g, '\n').trim()
+  const stale = Boolean(project && (use !== project.use || text(intent) !== text(project.intent)))
 
   const createVideo = async () => {
     if (!project || !selectedRec || stale || !saved) return
