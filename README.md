@@ -153,7 +153,7 @@ Requirements: Docker with Compose v2 (Docker Desktop on Windows or macOS, includ
    docker compose up -d
    ```
 
-If the key is missing, the page shows these steps; if it is refused, the error message names the key to correct. After changing `.env`, run `docker compose up -d` again and reload the page.
+If `.env` exists but the key is missing, the page shows these steps. If the key is refused, the error message names the key to correct. After changing `.env`, run `docker compose up -d` again and reload the page.
 
 If port 8080 is already in use, or the address opens another program, change `127.0.0.1:8080:8080` to `127.0.0.1:8090:8080` in `docker-compose.yml`, run `docker compose up -d` again and open <http://localhost:8090>. Use the new port instead of 8080 in all addresses and commands below.
 
@@ -165,7 +165,7 @@ To check that it is ready: `docker compose ps` shows all four services up and `b
 
 On first start the backend loads the precomputed licence-document vectors into Qdrant (no embedding calls), so it is ready in about a minute. Projects, uploaded images and videos persist in Docker volumes; `docker compose down` keeps them, `docker compose down -v` deletes them. The upload box shows which provider and model images are sent to (`/api/health`).
 
-To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download; needs the development environment below for the local model comparison). The run on the published images in a fresh folder, with the image digests, is in `eval/results/release_check.txt` (28/28 checks, and 5/5 after the containers were recreated). `scripts/capture_screenshots.py` captures screenshots of one request in the running app.
+To check a deployment, `python scripts/release_check.py --base http://localhost:8080` runs the release checks through the public API (health, the three documented endpoints, predictions against the trained model, licence filtering for commercial use, video export and download). Run it with the Python of the development environment below (`.\.venv\Scripts\python.exe` on Windows). The run on the published images in a fresh folder, with the image digests, is in `eval/results/release_check.txt` (28/28 checks, and 5/5 after the containers were recreated). `scripts/capture_screenshots.py` captures screenshots of one request in the running app.
 
 To build the images from source: `python scripts/fetch_catalog_audio.py` (downloads the catalog audio and verifies its checksums), then `docker build -f backend/Dockerfile -t hikarime/visual-to-soundtrack-backend .` and `docker build -t hikarime/visual-to-soundtrack-frontend frontend`, fetch the two database images with `docker compose pull mongo qdrant`, and start everything with `docker compose up -d --pull never` so that the local images are used.
 
@@ -178,7 +178,7 @@ Requirements: Python 3.13, Node 24, FFmpeg, Docker Desktop.
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r ml\requirements.txt -r backend\requirements.txt
-Copy-Item .env.example .env   # then set GEMINI_API_KEY
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }   # then set GEMINI_API_KEY
 docker compose -f docker-compose.dev.yml up -d   # MongoDB and Qdrant for development
 .\.venv\Scripts\python.exe ml\build_catalog.py    # downloads the catalog audio (not stored in Git)
 ```

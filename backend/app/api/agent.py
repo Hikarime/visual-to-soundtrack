@@ -16,8 +16,10 @@ log = logging.getLogger(__name__)
 
 
 class AgentRequest(BaseModel):
-    message: str = Field(min_length=2, max_length=1000,
-                         examples=["Find a calm, melancholic soundtrack for my photo. It may be published publicly."])
+    model_config = {"json_schema_extra": {"examples": [
+        {"message": "Find a calm, melancholic soundtrack for my photo. It may be published publicly."}]}}
+
+    message: str = Field(min_length=2, max_length=1000)
     project_id: str | None = Field(default=None, description="Project created via POST /api/projects")
     image_rights_confirmed: bool = Field(default=False, description="The user confirms they may use the image; "
                                          "create_video refuses without it")

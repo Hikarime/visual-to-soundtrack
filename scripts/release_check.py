@@ -54,13 +54,25 @@ def local_predictions(track_ids: list[str]) -> dict[str, dict]:
 
 
 def openapi_example(spec: dict, path: str) -> dict:
-    """The request body Swagger UI offers for an endpoint: the schema's own example, else one per field."""
+    """Use the schema's example, or fill every field as Swagger UI does, including placeholders."""
     schema = spec["paths"][path]["post"]["requestBody"]["content"]["application/json"]["schema"]
     if "$ref" in schema:
         schema = spec["components"]["schemas"][schema["$ref"].rsplit("/", 1)[1]]
     if schema.get("examples"):
         return schema["examples"][0]
-    return {k: p["examples"][0] for k, p in schema.get("properties", {}).items() if p.get("examples")}
+
+    placeholders = {"string": "string", "boolean": True, "integer": 0, "number": 0, "array": [], "object": {}}
+
+    def value(field: dict):
+        if field.get("examples"):
+            return field["examples"][0]
+        if "default" in field:
+            return field["default"]
+        options = field.get("anyOf", [field])
+        kind = next((p["type"] for p in options if p.get("type") in placeholders), None)
+        return placeholders.get(kind)
+
+    return {name: value(field) for name, field in schema.get("properties", {}).items()}
 
 
 def cited_numbers(text: str) -> set[int]:
@@ -94,7 +106,7 @@ def video_seconds(data: bytes) -> float | None:
         Path(f.name).unlink(missing_ok=True)
 
 
-def full(c: httpx.Client) -> dict:
+def full(c: httpx.Client) -> dict | None:
     h = c.get("/api/health").json()
     check(h.get("model") and h.get("mongo") and h.get("catalog_tracks") == 37 and h.get("rag_chunks") == 245,
           "health", json.dumps(h))
@@ -144,7 +156,9 @@ def full(c: httpx.Client) -> dict:
     for use in ("noncommercial", "commercial"):
         with open(IMAGE, "rb") as f:
             r = c.post("/api/projects", files={"image": ("dusk.jpg", f, "image/jpeg")}, data={"intent": INTENT, "use": use})
-        check(r.status_code == 200, f"create {use} project")
+        ok = r.status_code == 200
+        if not check(ok, f"create {use} project", "" if ok else f"{r.status_code} {r.text}"):
+            return None
         projects[use] = r.json()
         print(f"      target ({use}): {projects[use]['analysis']['target']}")
     for use, p in projects.items():
@@ -242,8 +256,10 @@ def main() -> int:
         if args.reopen:
             reopen(c, json.loads(STATE.read_text(encoding="utf-8")))
         else:
-            STATE.parent.mkdir(parents=True, exist_ok=True)
-            STATE.write_text(json.dumps(full(c), indent=1), encoding="utf-8")
+            state = full(c)
+            if state is not None:
+                STATE.parent.mkdir(parents=True, exist_ok=True)
+                STATE.write_text(json.dumps(state, indent=1), encoding="utf-8")
     failed = [n for ok, n in results if not ok]
     print(f"{len(results) - len(failed)}/{len(results)} checks passed")
     return 1 if failed else 0
