@@ -20,20 +20,24 @@ function inline(text: string, sourcesId: string): ReactNode[] {
 
 export function Markdown({ text, sourcesId }: { text: string; sourcesId: string }) {
   const blocks: ReactNode[] = []
-  let list: { ordered: boolean; items: string[] } | null = null
+  let list: { ordered: boolean; start: number; items: string[] } | null = null
   const flush = () => {
     if (!list) return
     const items = list.items.map((it, i) => <li key={i}>{inline(it, sourcesId)}</li>)
-    blocks.push(list.ordered ? <ol key={blocks.length}>{items}</ol> : <ul key={blocks.length}>{items}</ul>)
+    blocks.push(list.ordered ? <ol key={blocks.length} start={list.start}>{items}</ol> : <ul key={blocks.length}>{items}</ul>)
     list = null
   }
   for (const raw of text.split('\n')) {
     const line = raw.trim()
-    const ordered = /^\d+[.)]\s+/.exec(line)
+    const ordered = /^(\d+)[.)]\s+/.exec(line)
     const bullet = /^[-*•]\s+/.exec(line)
     if (ordered || bullet) {
       const isOrdered = Boolean(ordered)
-      if (!list || list.ordered !== isOrdered) { flush(); list = { ordered: isOrdered, items: [] } }
+      if (!list || list.ordered !== isOrdered) {
+        flush()
+        // A list interrupted by bullets or a blank line goes on with the number in the text.
+        list = { ordered: isOrdered, start: Number(ordered?.[1] ?? 1), items: [] }
+      }
       list.items.push(line.slice((ordered ?? bullet)![0].length))
     } else if (!line) {
       flush()

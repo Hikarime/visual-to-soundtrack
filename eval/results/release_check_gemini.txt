@@ -1,6 +1,6 @@
 Release acceptance of the published images with only a free-tier Gemini key (fresh folder: docker-compose.yml + .env with GEMINI_API_KEY only, images pulled from Docker Hub without signing in, empty volumes)
 hikarime/visual-to-soundtrack-backend "sha256:98614906e06ffe53e1c8c0f2a1ac35146e6fe1a2def8e457ec6fe2544340e1a7"
-hikarime/visual-to-soundtrack-frontend "sha256:1dc0646c4f94b9deb53090886567a44353db2b7b2c2c1791887357d1f3740720"
+hikarime/visual-to-soundtrack-frontend "sha256:17a408302041e4dadf1ea011cb889e857b66dfadde622c7f997d061282e8e8f2"
 --- full check
 PASS  health  {"model": true, "catalog_tracks": 37, "chat_provider": "Gemini API", "chat_model": "gemini-3.5-flash-lite", "chat_fallbacks": ["Gemini API (gemini-3.1-flash-lite)", "Gemini API (gemini-3.5-flash)"], "missing_keys": [], "video_credit": true, "mongo": true, "rag_chunks": 245}
 PASS  OpenAPI documents predict, qa, agent
@@ -13,13 +13,13 @@ PASS  served catalog matches the release (37 tracks, 3 BY-NC)
 PASS  served predictions match the local model  max difference 0.0e+00 over 37 tracks
 PASS  audio preview answers range requests
 PASS  create noncommercial project
-      target (noncommercial): {'valence': -0.1, 'arousal': -0.5}
+      target (noncommercial): {'valence': -0.087, 'arousal': -0.503}
 PASS  create commercial project
       target (commercial): {'valence': -0.1, 'arousal': -0.5}
-PASS  agent recommends and saves (noncommercial)  13.2 s, tools ['recommend_music', 'save_project', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (noncommercial)  3 numbers used, 3 returned
+PASS  agent recommends and saves (noncommercial)  6.8 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (noncommercial)  4 numbers used, 4 returned
 PASS  non-commercial project keeps BY-NC tracks eligible  37 eligible
-PASS  agent recommends and saves (commercial)  9.5 s, tools ['recommend_music', 'search_license_knowledge', 'save_project', 'save_project']
+PASS  agent recommends and saves (commercial)  4.9 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
 PASS  reply cites only passages it retrieved (commercial)  1 numbers used, 1 returned
 PASS  commercial project excludes every BY-NC track  3 of 3 excluded, 34 eligible
 PASS  target moved on the map (old matches cleared)

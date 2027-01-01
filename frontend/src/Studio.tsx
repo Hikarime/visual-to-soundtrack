@@ -21,6 +21,7 @@ const SAMPLES = [
 ]
 
 const RECOMMEND = 'Please recommend a soundtrack for this image and explain the license conditions of your picks.'
+const RIGHTS_NEEDED = 'Confirm that you have the right to use this image before exporting.'
 
 /** Whole seconds since `since` while running (shown during the slow model calls). */
 function useElapsed(running: boolean, since: number) {
@@ -230,7 +231,7 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
 
   const createVideo = async () => {
     if (!project || !selectedRec || stale || !saved) return
-    if (!rights) { setError('Confirm that you have the right to use this image before exporting.'); return }
+    if (!rights) { setError(RIGHTS_NEEDED); return }
     const gen = generation.current
     setError(null)
     setPhase('rendering')
@@ -413,6 +414,8 @@ export function Studio({ projectId, onProject }: { projectId?: string; onProject
                 <input id="rights" type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} />
                 <span>I own this image or have the right to use it.</span>
               </label>
+              {/* repeated next to the tick box: the message at the top of the page is out of sight from here */}
+              {error === RIGHTS_NEEDED && !rights && <p className="error">{error}</p>}
               <button className="primary" type="button" onClick={() => void createVideo()} disabled={busy || stale || !saved}>
                 {phase === 'rendering' ? `Rendering… ${elapsed} s` : 'Create video'}
               </button>
