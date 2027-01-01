@@ -16,7 +16,7 @@ from langchain_core.messages import AIMessage
 from PIL import Image
 
 from app.config import get_settings
-from app.services.recommend import compare_to_target
+from app.services.recommend import compare_to_target, recommend
 from app.services import agent, catalog, db, emotion_model, llm, media, mood, rag
 
 
@@ -601,6 +601,59 @@ def test_project_context_lists_saved_recommendation():
                "analysis": {"target": {"valence": -0.4, "arousal": -0.5}}}
     assert "than the target; larger gap" in agent.project_context(project)
     assert first["vs_target"] == compare_to_target(first["predicted_valence"], first["predicted_arousal"], -0.4, -0.5)
+
+
+def test_misplaced_decimal_points_of_predictions_are_restored():
+    picks = [{"predicted_valence": -0.3292, "predicted_arousal": -0.4367},
+             {"predicted_valence": -0.6502, "predicted_arousal": -0.1036},
+             {"predicted_valence": -0.0783, "predicted_arousal": 0.0508}]
+    for written, right in (("Predicted valence -32.92, arousal -43.67; valence 0.08 lower (sadder)",
+                            "Predicted valence -0.33, arousal -0.44; valence 0.08 lower (sadder)"),
+                           ("(Valence -65, arousal -10.36)", "(Valence -0.65, arousal -0.10)"),
+                           ("valence -3.29.", "valence -0.33."),
+                           ("valence -32.92 / arousal -43.67", "valence -0.33 / arousal -0.44"),
+                           ("valence -8", "valence -0.08")):
+        assert agent._restore_decimal_point(written, picks) == right
+    # right numbers, other scales and everything that is not a prediction on this axis times 10 or 100
+    for text in ("valence -0.33, arousal -0.44", "arousal 1.04 lower (calmer)", "arousal -1.04", "valence 33 %",
+                 "valence -33%", "valence -33 per cent", "valence -33 / 100", "valence -33 out of 100", "valence -34",
+                 "valence -32.925", "valence 32.92", "arousal -32.92", "closest on valence\n-33. Title"):
+        assert agent._restore_decimal_point(text, picks) == text
+
+
+def test_only_the_note_for_the_page_is_corrected(monkeypatch):
+    page = Path(__file__).parents[2] / "frontend" / "src" / "Studio.tsx"
+    assert f"'{agent.PAGE_REQUEST}'" in page.read_text(encoding="utf-8")
+    monkeypatch.setattr(agent, "_http_predict", _local_predict)
+    pick = recommend(-0.4, -0.5, "personal", _local_predict)["recommendations"][0]
+    written = f"valence {pick['predicted_valence'] * 100:.2f}, arousal {pick['predicted_arousal'] * 100:.2f}"
+    right = f"valence {pick['predicted_valence']:.2f}, arousal {pick['predicted_arousal']:.2f}"
+    call = _call("recommend_music", {"target_valence": -0.4, "target_arousal": -0.5, "use": "personal"}, 1)
+    monkeypatch.setattr(agent, "_chat_model",
+                        lambda m: _ScriptedModel(messages=iter([call, AIMessage(content=written)])))
+    first = agent.run(agent.PAGE_REQUEST, None)
+    assert first["reply"] == right
+    # other requests and later questions may ask for another scale, so their answers stay as written
+    assert agent.run("Recommend music, with values from -100 to 100", None)["reply"] == written
+    monkeypatch.setattr(agent, "_chat_model", lambda m: _ScriptedModel(messages=iter([AIMessage(content=written)])))
+    project = {"_id": "p9", "use": "personal", "recommendation": {"recommendations": first["recommendations"]}}
+    assert agent.run("Show the values as percentages", project)["reply"] == written
+
+
+def test_project_context_states_the_license_check_for_saved_and_excluded_tracks():
+    for use in ("personal", "noncommercial", "commercial"):
+        project, state = {"_id": "p8", "use": use}, {}
+        _tools(project, [], state)["recommend_music"].invoke(
+            {"target_valence": -0.25, "target_arousal": -0.45, "use": use})
+        text = agent.project_context({**project, "recommendation": state})
+        allowed = "CC-BY-4.0" if use == "commercial" else "CC-BY-4.0, CC-BY-NC-4.0"
+        line = f"license check for {use} use: all saved picks passed ({allowed}: {use} use allowed); excluded tracks: "
+        if use == "commercial":
+            assert line in text and line + "none" not in text
+            assert ("The Lake (Instrumental) (track_id cc_the_lake_instrumental), because CC-BY-NC-4.0 does not allow "
+                    "commercial use") in text
+        else:
+            assert line + "none" in text
 
 
 def test_comparison_with_the_target_states_direction_and_larger_gap():

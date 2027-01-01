@@ -1,5 +1,5 @@
 Release acceptance of the published images (fresh folder: docker-compose.yml + .env only, images pulled from Docker Hub without signing in, empty volumes)
-hikarime/visual-to-soundtrack-backend "sha256:7ff836ec6637ff4458fa20c891ee3ed5f16e4b44c83c86ecaf70960e9febe21a"
+hikarime/visual-to-soundtrack-backend "sha256:8223a25996ef3a4834988a180479428d9dd287683ae7ff18cf2957f666391a97"
 hikarime/visual-to-soundtrack-frontend "sha256:17a408302041e4dadf1ea011cb889e857b66dfadde622c7f997d061282e8e8f2"
 --- full check
 PASS  health  {"model": true, "catalog_tracks": 37, "chat_provider": "DeepSeek API", "chat_model": "deepseek-flash", "chat_fallbacks": ["Gemini API (gemini-3.5-flash-lite)"], "missing_keys": [], "video_credit": true, "mongo": true, "rag_chunks": 245}
@@ -15,12 +15,12 @@ PASS  audio preview answers range requests
 PASS  create noncommercial project
       target (noncommercial): {'valence': -0.1, 'arousal': -0.5}
 PASS  create commercial project
-      target (commercial): {'valence': -0.1, 'arousal': -0.5}
-PASS  agent recommends and saves (noncommercial)  5.3 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (noncommercial)  7 numbers used, 7 returned
+      target (commercial): {'valence': -0.087, 'arousal': -0.503}
+PASS  agent recommends and saves (noncommercial)  5.7 s, tools ['recommend_music', 'search_license_knowledge', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (noncommercial)  6 numbers used, 8 returned
 PASS  non-commercial project keeps BY-NC tracks eligible  37 eligible
-PASS  agent recommends and saves (commercial)  4.9 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
-PASS  reply cites only passages it retrieved (commercial)  4 numbers used, 4 returned
+PASS  agent recommends and saves (commercial)  5.8 s, tools ['recommend_music', 'search_license_knowledge', 'save_project']
+PASS  reply cites only passages it retrieved (commercial)  3 numbers used, 3 returned
 PASS  commercial project excludes every BY-NC track  3 of 3 excluded, 34 eligible
 PASS  target moved on the map (old matches cleared)
 PASS  matches found for the moved target  {'valence': 0.45, 'arousal': -0.4}

@@ -63,6 +63,8 @@ How to work:
 - When answering from the saved recommendation in PROJECT DATA, take each pick's comparison with the target and its
   license exactly as listed there (copy "higher"/"lower" and the license code); do not restate them from memory.
   For the calmest, most energetic, saddest or happiest pick, copy the extremes line instead of comparing numbers.
+  When the user only asks whether a track can be exported, treat it as a licensing question; if the user says that the
+  image rights are not confirmed, say that this comes first.
 - After an export, say what was made: the track, the length and where the music credit appears (at the end of the
   video and in the credits file, or only in the file). Showing the credit on screen is this app's own choice: never
   say that a license requires it. In an export reply, state license conditions only with a citation from a search
@@ -344,6 +346,11 @@ def project_context(project: dict | None) -> str:
             by_license.setdefault(r["license"]["code"], []).append(r["title"])
         lines.append("licenses of the saved picks: " + "; ".join(f"{code}: {', '.join(titles)}"
                                                                 for code, titles in sorted(by_license.items())))
+        excluded = "; ".join(f"{e['title']} (track_id {e['track_id']}), because {e['reason']}"
+                             for e in saved_rec.get("excluded", []))
+        lines.append(f"license check for {project['use']} use: all saved picks passed "
+                     f"({', '.join(sorted(by_license))}: {project['use']} use allowed); "
+                     f"excluded tracks: {excluded or 'none'}")
         lines.append("extremes among the saved picks: " + extremes(saved))
     if project.get("video"):
         lines.append(f"existing video: {project['video']['title']}")
@@ -378,6 +385,25 @@ def _chat_model(model: str):
                           timeout=llm.AGENT_TIMEOUT_S)
     return ChatGoogleGenerativeAI(model=model, google_api_key=llm.require_key(s, "gemini"), temperature=0.2,
                                   max_retries=2, timeout=llm.AGENT_TIMEOUT_S)
+
+
+# The request behind "Find a soundtrack" on the page (RECOMMEND in frontend/src/Studio.tsx).
+PAGE_REQUEST = "Please recommend a soundtrack for this image and explain the license conditions of your picks."
+# An axis word followed by a negative number that is not given in percent or out of 100.
+NEGATIVE_VALUE = re.compile(r"\b(valence|arousal) (-\d{1,2}(?:\.\d\d)?)"
+                            r"(?!\.?\d|\s*/\s*\d|[\s*(]*(?:[%\uff05]|per ?cent|out of))", re.I)
+
+
+def _restore_decimal_point(reply: str, picks: list[dict]) -> str:
+    """gemini-3.5-flash-lite sometimes copies a negative prediction with a misplaced or missing decimal point
+    ("valence -53.62" or "valence -54" for -0.5362). Nothing on these axes can be below -2, so such a number is
+    corrected if it is a pick's prediction times 10 or 100, rounded. All other text stays as the model wrote it."""
+    def fix(m: re.Match) -> str:
+        values = [p[f"predicted_{m[1].lower()}"] for p in picks]
+        right = {f"{v:.2f}" for v in values if m[2] in (f"{v * 100:.2f}", f"{v * 100:.0f}", f"{v * 10:.2f}")}
+        return f"{m[1]} {right.pop()}" if float(m[2]) < -2 and len(right) == 1 else m[0]
+
+    return NEGATIVE_VALUE.sub(fix, reply)
 
 
 def _keep_supported_citations(reply: str, state: dict) -> str:
@@ -479,6 +505,9 @@ def run(message: str, project: dict | None, image_rights: bool = False) -> dict:
                 raise RuntimeError("the model returned an empty answer")
             if (getattr(final, "response_metadata", None) or {}).get("finish_reason") in ("length", "MAX_TOKENS"):
                 raise RuntimeError("the reply was cut off at the output limit")  # never save a partial reply
+            # only the note written for the page: in a free request the user may have asked for another scale
+            if message == PAGE_REQUEST and "recommendations" in state:
+                reply = _restore_decimal_point(reply, state["recommendations"]["recommendations"])
             served = (getattr(final, "response_metadata", None) or {}).get("model_name", model)
             return _keep_explanation(project, state, _result(reply, trace, state, served))
         except Exception as e:
